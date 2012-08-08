@@ -6,5 +6,5 @@ Brief instructions to install the microbiome R package from GitHub. In case of p
    * library(devtools)
    * install_github(repo = "microbiome", username = "microbiome")
 1. Test the installation:
-   * library("sorvi")
+   * library("microbiome")
 
