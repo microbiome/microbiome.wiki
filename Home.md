@@ -1,1 +1,4 @@
-Welcome to the microbiome wiki!
+Welcome to the microbiome project wiki!
+
+* [R package installation instructions](Installation)
+* [Contact information](Contact)
