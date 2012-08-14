@@ -1,5 +1,21 @@
-Analysis functions - documentation coming soon:
+# Analysis functions
 
+
+### Stability analysis
+
+* calculate.stability: 
+
+Give input data 'dat' as phylotypes vs. samples matrix and calculate
+stability as average Pearson correlation between the samples:
+
+<pre><code>
+library(microbiome)
+data("toydata-hitchip")
+stability <- calculate.stability(species.matrix)$stability
+</pre></code>
+
+
+## Documentation coming soon:
 
 * distance.matrix: correlation-based distance matrix
 
@@ -8,8 +24,6 @@ Analysis functions - documentation coming soon:
 * check.wilcoxon: check.wilcoxon
 
 * cross.correlate: Cross-correlate input variables
-
-* calculate.stability: calculate.stability
 
 * estimate.diversity: Estimate diversities for each sample (column)
 
