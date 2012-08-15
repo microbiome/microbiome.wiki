@@ -1,16 +1,12 @@
 # Data preprocessing and I/O
 
+### Standard routines
+[Preprocessing data from MySQL database](profiling)
+[Reading preprocessed data](reading)
+[Visualization](visualization)
 
-
-* FetchHITChipAtlas: Preprocessing pipeline for the HITChip atlas; to fetch and preprocess HITChip atlas on one go, use the following (check MySQL database (db) parameters; expect 30-60 minutes processing time). Only for internal use. Usage example:
-
-<pre><code>
-library(microbiome)
-atlas <- FetchHITChipAtlas(allowed.projects = my.projects, 
-		  dbuser = 'username', dbpwd = 'passu', dbname = 'Phyloarray', 
-		  result.path = "results")
-
-</pre></code>
+### HITChip atlas
+[Preprocessing HITChip atlas collection](atlas)
 
 
 ## Documentation coming soon

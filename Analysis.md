@@ -15,27 +15,64 @@ stability <- calculate.stability(species.matrix)$stability
 </pre></code>
 
 
-## Documentation coming soon:
+### Diversity analysis
 
-* distance.matrix: correlation-based distance matrix
+Estimate diversity, richness, and evenness for the samples:
 
-* pairwise.comparisons: pairwise comparison between factor levels
+<pre><code>
+div <- estimate.diversity(read.profiling("oligo"), diversity.index = "shannon", det.th = NULL)
+</pre></code>
 
-* check.wilcoxon: check.wilcoxon
+Calculate and plot diversity indices:
 
-* cross.correlate: Cross-correlate input variables
+<pre><code>
+div <- PlotDiversity(read.profiling("oligo"), "shannon")
+</pre></code>
 
-* estimate.diversity: Estimate diversities for each sample (column)
+Calculate abundancies:
 
-* make.abundancy.table: Calculate abundancies
+* make.abundancy.table
 
-* nmf.R, lm.R: JSa
 
-* Phylogeneticenrichments: higher phylogenetic level enrichments
+### Phylogeny
 
-* calculate.hclust: Calculate hierarchical clustering for standard selections in profiling script
+Enrichment of higher phylogenetic levels among given phylotype list:
 
-* project.data: Project high-dimensional data on two-dimensional plane by various methods
+* Phylogeneticenrichments
+
+
+Calculate HITChip phylogenetic tree for a given level using (assuming you have the required data files):
+
+<pre><code>
+f.phylomap  <- "HCphylogeny.tab.gz"
+f.phylodist <- "HITChip.dismat.gz"
+pd <- hitchip.phylodistance("level 2", f.phylomap, f.phylodist)
+</pre></code>
+
+
+### Distance matrices
+
+Calculate distance matrix between input matrix columns:
+
+<pre><code>
+library(microbiome)
+data("toydata-hitchip")
+d <- distance.matrix(genus.matrix, method = "pearson")
+</pre></code>
+
+
+### Correlation analysis
+
+Cross-correlate input variables between two data sets (samples x features matrices; matched samples assumed; correlations calculated between features):
+
+<pre><code>
+library(microbiome)
+data("toydata-hitchip")
+cc <- cross.correlate(metadata.df, t(genus.matrix))
+</pre></code>
+
+
+
 
 
 
