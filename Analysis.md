@@ -3,8 +3,6 @@
 
 ### Stability analysis
 
-* calculate.stability: 
-
 Give input data 'dat' as phylotypes vs. samples matrix and calculate
 stability as average Pearson correlation between the samples:
 
