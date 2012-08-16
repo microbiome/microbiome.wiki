@@ -1,0 +1,142 @@
+\subsection{Short instructions}
+
+The profiling script is executed with a single R command which depends
+on the Chip. The program will then guide you through the data and
+parameter selection. The following examples require that the phylochip
+MySQL database is installed on the system. For HITChip, use:
+
+<<profiling,results=hide,eval=FALSE>>=
+library(microbiome) 
+params <- run.profiling.script("root", "array", "Phyloarray") 
+@
+
+For PITChip and MITChip replace dbname with Phyloarray\_PIT or Phyloarray\_MIT, respectively.
+
+%params <- run.profiling.script(dbuser, dbpwd, dbname = "pitchipdb")  # PITChip Linux
+
+\subsection{Detailed protocol for the Windows database computer}
+
+Profiling is conducted with R program using ready-made scripts. To
+analyse chip data, carry out the following steps on the WUR database
+computer. This will take you through parameter selection steps; the
+default options are highlighted, you can keep the defaults unless
+there are specific reasons for changes.
+
+\begin{enumerate}
+
+\item Open R (currently version Rx64 2.12.2 at WUR)
+
+\item Type in R the following commands to analyze HITChip data (for
+PITChip and MITChip, replace dbname (Phyloarray) with Phyloarray\_PIT
+(old generation), pitchipdb (new PITChip), or Phyloarray\_MIT,
+respectively):
+
+<<profiling,results=hide,eval=FALSE>>=
+library(microbiome)
+params <- run.profiling.script("root", "array", "Phyloarray")
+@
+
+
+\item Choose whether to input parameters manually, or read them from an R file.
+
+\item Select the folder for output files produced by the Script.
+
+\item Select the data for the analyses: (a) New data from database
+(when starting the analysis): (b) Existing data in the workspace (to
+reanalyse data that you were working during this R session).
+
+\item Select Study
+\item Select Samples (two or more)
+\item Select phylogeny used for profiling if multiple options are available for your Chip (standard: 16S)
+\item Select whether to remove ("Yes") or keep ("No") non-specific oligos. Keeping non-specific oligos by default.
+\item Select scaling method (standard selection is Minimum/Maximum. For more information, see below)
+\item Select default plotting parameters or define them by yourself: 
+  \begin{itemize}
+    \item Colour scale (standard: white/blue)
+    \item Taxonomic level to display in the graph (standard: level 1)
+    \item Clustering metric (standard: Pearson correlation coefficient)
+    \item Whether to display tree in graph
+    \item Percentage of tree height to total figure (standard 12)
+    \item Font size (standard 12)
+ \end{itemize}
+\item Wait until the calculations are completed (typically within 5-30 minutes). Please do not interrupt the calculations.
+\item Your profiling is finished. You get 2 versions of clusters: raw and log 10. To save these, right click on the picture and save as metafile. 
+\item Output files are in your selected folder (from step 4), including:
+
+  \begin{itemize}
+
+    \item Profiling log (txt file)
+
+    \item Phylotypes x samples data matrices at absolute scale for two alternative oligo summarization methods
+    (sum, rpa) and taxonomic levels (species, level 2, level 1). For MITChip, also level 0 is provided. The data matrices are
+    in the *.tab files which can also be opened with Excel. By default, you
+    can use the sum version. For details, see Probe summarization
+    section below. If you need logarithmized scale, this has to be done separately. 
+
+    \item oligoprofile.tab (oligos vs. samples data matrix in the original scale)
+
+    \item phylogenyinfo.tab 
+
+    \item oligoprofileClustering.png
+
+  \end{itemize}
+
+\item The “Existing data in the workspace” has been removed. The
+      run.profiling.script is provided solely for preprocessing
+      purposes and it should not be mixed with downstream analysis of
+      the data. To preprocess the data with different parameters,
+      rerun the complete run.profiling.script
+
+\end{enumerate}
+
+\subsubsection{Scaling: additional notes}
+
+Scaling is used to correct for technical differences in sample
+intensities. The standards options are available, corresponding to
+different background assumptions:
+
+\begin{itemize}
+
+\item {\bf Min/max:} The default option. Aims to normalize the samples
+to comparable scales without affecting the phylotype distribution
+within a sample. Particularly useful when there are considerable
+systematic differences between samples, for instance due to
+antiobiotic treatment. Sets the minimum and maximum values of each
+sample to the same value by shifting and scaling the samples
+accordingly. These values are selected as the 0.5\% 99.5\% quantiles
+of the data to improve robustness.
+
+\item {\bf Quantile:} Quantile normalization may be more efficient in
+removing technical biases from the data but it assumes that the
+overall phylotype distribution is approximately same for the different
+samples (ie. there are no antiobiotic treatments, and the
+samples/subjects are also otherwise similar). The quantile
+normalization forces the same phylotype distribution on all samples,
+which is calculated based on the average over all samples.
+
+\item {\bf None:} skip normalization 
+
+\end{itemize}
+
+\subsubsection{Probe summarization: additional notes}
+
+Each phylotype is targeted by multiple oligos. The probe-level
+information is summarized to obtain the final abundancy estimates for
+the phylotypes. Three different summary measures are included in the ouput:
+
+\begin{itemize}
+
+\item {\bf sum:} Use this as default option. Phylotype abundancy is
+calculated as a sum of the matching oligos. Cross-hybridizing oligos
+that target multiple phylotypes are downweighted by the number of
+targets.
+
+\item {\bf rpa:} Robust Probabilistic Averaging method quantifies
+oligo-specific noise and downweights more noisy oligos.  Oligos with
+multiple targets are also downweighted automatically.
+
+\item {\bf ave:} Average of the oligos. Does not take into account
+cross-hybridization of the oligos with multiple targets. Provided for
+backward compatibility.
+
+\end{itemize}

@@ -1,0 +1,30 @@
+Analysis functions - documentation coming soon:
+
+
+\begin{itemize}
+
+\item distance.matrix: correlation-based distance matrix
+
+\item pairwise.comparisons: pairwise comparison between factor levels
+
+\item check.wilcoxon: check.wilcoxon
+
+\item cross.correlate: Cross-correlate input variables
+
+\item calculate.stability: calculate.stability
+
+\item estimate.diversity: Estimate diversities for each sample (column)
+
+\item make.abundancy.table: Calculate abundancies
+
+\item nmf.R, lm.R: JSa
+
+\item Phylogeneticenrichments: higher phylogenetic level enrichments
+
+\item calculate.hclust: Calculate hierarchical clustering for standard selections in profiling script
+
+\item project.data: Project high-dimensional data on two-dimensional plane by various methods
+
+\end{itemize}
+
+
