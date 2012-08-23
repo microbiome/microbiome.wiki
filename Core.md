@@ -1,5 +1,8 @@
 Core analysis examples:
 
+Reference: Salonen A, et al. (2012) The adult intestinal core microbiota is determined by analysis depth and health status, Clinical Microbiology and Infection 18:16–20.
+
+
 ### Load toy data
 <pre><code>
 library(microbiome)
