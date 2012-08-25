@@ -26,11 +26,14 @@ data to tune visualization parameters:
 
 <pre><code>
 library(microbiome)
-oligodata <- read.profiling("datadirectory/", "oligo")
+data("toydata-hitchip") # get oligo.matrix from toy data
+# oligo.matrix <- read.profiling("datadirectory/", "oligo") # read oligo.matrix
 phylogeny <- read.profiling("datadirectory/", "phylogeny")
-png(filename = "oligoprofileClustering.png", width = max(trunc(ppcm*21), 
-      trunc(ppcm*21*ncol(oligodata)/70)), height = trunc(ppcm*29.7))
-tmp <- PlotPhylochipHeatmap(oligodata, phylogeny)
+ppcm <- 150
+png(filename = "oligoprofileClustering.png", 
+     width = max(trunc(ppcm*21), trunc(ppcm*21*ncol(oligodata)/70)), 
+     height = trunc(ppcm*29.7))
+tmp <- PlotPhylochipHeatmap(oligo.matrix, phylogeny)
 dev.off()
 </pre></code>
 
@@ -43,11 +46,13 @@ Calculate and visualize hierarchical clustering:
 library(microbiome)
 oligodata <- read.profiling("datadirectory/", "oligo")
 hc <- calculate.hclust(oligodata, hclust.method = "complete", metric = "correlation")
+
 png("hclust.log10.png")
-plot(hc$log10, hang=-1, main = "Hierarchical clustering, oligolevel, log10")
+plot(hc$log10, hang=-1, main = "Hierarchical clustering (log scale)")
 dev.off()
+
 png("hclust.abs.png")
-plot(hc$raw, hang=-1, main = "Hierarchical clustering, oligolevel, raw")
+plot(hc$raw, hang=-1, main = "Hierarchical clustering (absolute scale)")
 dev.off()
 </pre></code>
 

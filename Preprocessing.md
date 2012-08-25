@@ -8,6 +8,8 @@
 ### HITChip atlas
 [Preprocessing HITChip atlas collection](atlas)
 
+### Probe summarization
+[Probe summarization](Probe-summarization)
 
 ## Documentation coming soon
 
