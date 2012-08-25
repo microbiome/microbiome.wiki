@@ -7,3 +7,4 @@
 * fetch.projects: Fetch projects from the phyloarray database
 * fetch.samples: Fetch samples from the phyloarray database
 * fetch.sample.info: Fetch sample information from HITChip atlas
+

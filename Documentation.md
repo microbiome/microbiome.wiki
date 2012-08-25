@@ -5,6 +5,7 @@
 [Visualization](visualization)  
 [Preprocessing HITChip atlas collection](atlas)  
 [Miscellaneous preprocessing functions](preprocessing-misc)  
+[Probe summarization](Probe-summarization)
 
 ## Analysis 
 
