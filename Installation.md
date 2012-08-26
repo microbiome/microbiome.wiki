@@ -1,4 +1,4 @@
-Brief instructions to install the microbiome R package from GitHub. In case of problems, please contact [admins](wiki/Contact).
+Installation instructions for the microbiome R package. Kindly report any problems for [admins](wiki/Contact).
 
 1. Install [R](http://www.r-project.org/) (>=R-2.15.0)
 

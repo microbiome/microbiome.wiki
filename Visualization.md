@@ -15,7 +15,7 @@ Project high-dimensional data on two-dimensional plane by various methods includ
 <pre><code>
 library(microbiome)
 data("toydata-hitchip")
-proj <- project.data(genus.matrix, type = "MDS")
+proj <- project.data(genus.matrix, type = "MDS.nonmetric")
 </pre></code>
 
 ### Heatmap for oligo profiles
@@ -28,10 +28,10 @@ data to tune visualization parameters:
 library(microbiome)
 data("toydata-hitchip") # get oligo.matrix from toy data
 # oligo.matrix <- read.profiling("datadirectory/", "oligo") # read oligo.matrix
-phylogeny <- read.profiling("datadirectory/", "phylogeny")
+# phylogeny <- read.profiling("datadirectory/", "phylogeny")
 ppcm <- 150
 png(filename = "oligoprofileClustering.png", 
-     width = max(trunc(ppcm*21), trunc(ppcm*21*ncol(oligodata)/70)), 
+     width = max(trunc(ppcm*21), trunc(ppcm*21*ncol(oligo.matrix)/70)), 
      height = trunc(ppcm*29.7))
 tmp <- PlotPhylochipHeatmap(oligo.matrix, phylogeny)
 dev.off()
@@ -44,16 +44,20 @@ Calculate and visualize hierarchical clustering:
 
 <pre><code>
 library(microbiome)
-oligodata <- read.profiling("datadirectory/", "oligo")
-hc <- calculate.hclust(oligodata, hclust.method = "complete", metric = "correlation")
-
-png("hclust.log10.png")
-plot(hc$log10, hang=-1, main = "Hierarchical clustering (log scale)")
-dev.off()
+data("toydata-hitchip") # get oligo.matrix from toy data
+# oligo.matrix <- read.profiling("datadirectory/", "oligo") # read oligo data matrix (abs. scale)
 
 png("hclust.abs.png")
-plot(hc$raw, hang=-1, main = "Hierarchical clustering (absolute scale)")
+hc <- calculate.hclust(oligo.matrix, hclust.method = "complete", metric = "correlation")
+plot(hc, hang=-1, main = "Hierarchical clustering (absolute scale)")
 dev.off()
+
+png("hclust.log10.png")
+hc <- calculate.hclust(log10(oligo.matrix), hclust.method = "complete", metric = "correlation")
+plot(hc, hang=-1, main = "Hierarchical clustering (log scale)")
+dev.off()
+
+
 </pre></code>
 
 

@@ -1,21 +1,18 @@
 # Reading the profiling results in R
 
-Assuming you have stored the output of the profiling script in
-'datadirectory/' output directory, read the preprocessed data as follows. 
-If you do not provide data directory, the GUI will ask for the file:
-
+Read preprocessed H/M/PitChip data from 'run.profiling.script':
 
 ### Read preprocessed phylotype-level data (level2, sum)
 <pre><code>
-dat <- read.profiling("level2", "sum", "datadirectory/") 
+dat <- read.profiling("level2", "sum", data.dir = "datadirectory/") 
 </pre></code>
 
 ### Oligo level data in original domain
 <pre><code>
-oligodata <- read.profiling("datadirectory/", "oligo")
+oligodata <- read.profiling("oligo", data.dir = "datadirectory/")
 </pre></code>
 
 ### Oligo-phylogeny mappings
 <pre><code>
-phylogeny <- read.profiling("datadirectory/", "phylogeny")
+phylogeny <- read.profiling("phylogeny", data.dir = "datadirectory/")
 </pre></code>

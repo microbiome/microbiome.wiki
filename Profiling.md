@@ -1,4 +1,3 @@
-
 ## Fetching data from the MySQL database
 
 The profiling script is executed with a single R command. 
@@ -49,20 +48,13 @@ params <- run.profiling.script("root", "array", "Phyloarray")
 * After preprocessing is finished, 2 raw and log 10 clustering results will be displayed.
 * Output files are in your selected folder (from step 4), including:
     * Profiling log (txt file)
-    * Phylotypes x samples data matrices at absolute scale for two alternative oligo summarization methods
-    (sum, rpa) and taxonomic levels (species, level 2, level 1). For MITChip, also level 0 is provided. The data matrices are
-    in the *.tab files which can also be opened with Excel. By default, you
-    can use the sum version. For details, see Probe summarization
-    section below. If you need logarithmized scale, this has to be done separately. 
+    * Phylotypes x samples data matrices at absolute scale for alternative oligo summarization methods (sum, rpa, nmf, ave) and taxonomic levels (species, level 2, level 1). For MITChip, also level 0 is provided. The data matrices are
+    in the *.tab files (can be opened with Excel). The 'sum' is the recommended default method. For details, see Probe summarization section. 
     * oligoprofile.tab (oligos vs. samples data matrix in the original scale)
     * phylogenyinfo.tab 
     * oligoprofileClustering.png
 
-* To preprocess the data with different parameters, rerun the complete 
-  run.profiling.script
+* To preprocess the data with different parameters, rerun the complete run.profiling.script
 
-* Use other functions to 
-    * [read output data](Reading.md)    
-    * [analyze output data](Analysis.md)
-    * [visualize output data](Visualization.md)
+* See [further analysis routines](documentation)
 
