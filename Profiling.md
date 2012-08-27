@@ -41,7 +41,7 @@ params <- run.profiling.script("root", "array", "Phyloarray")
 * Select [normalization method](normalization) (Default: Min/Max. For details, see below)
 * Select default plotting parameters: 
     * Colour scale (standard: white/blue)
-    * Taxonomic level to display in the graph (standard: level 1)
+    * Taxonomic level to display in the graph (standard: L1)
     * Clustering metric (standard: Pearson correlation coefficient)
     * Whether to display tree in graph
     * Percentage of tree height to total figure (standard 12)
@@ -50,7 +50,7 @@ params <- run.profiling.script("root", "array", "Phyloarray")
 * After preprocessing is finished, 2 raw and log 10 clustering results will be displayed.
 * Output files are in your selected folder (from step 4), including:
     * Profiling log (txt file)
-    * Phylotypes x samples data matrices at absolute scale for alternative oligo summarization methods (sum, rpa, nmf, ave) and taxonomic levels (species, level 2, level 1). For MITChip, also level 0 is provided. The data matrices are
+    * Phylotypes x samples data matrices at absolute scale for alternative oligo summarization methods (sum, rpa, nmf, ave) and taxonomic levels (species, L2, L1). For MITChip, also level 0 is provided. The data matrices are
     in the *.tab files (can be opened with Excel). The 'sum' is the recommended default method. For details, see Probe summarization section. 
     * oligoprofile.tab (oligos vs. samples data matrix in the original scale)
     * phylogenyinfo.tab 

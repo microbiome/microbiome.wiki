@@ -2,12 +2,12 @@
 
 Read preprocessed H/M/PitChip data from 'run.profiling.script':
 
-### Read preprocessed phylotype-level data (level2, sum)
+### Read preprocessed phylotype-level data (L2, sum)
 
 * Read [run.profiling.script](profiling) output into R
 
 <pre><code>
-level2.matrix <- read.profiling("level2", "sum", data.dir = "datadirectory/") 
+level2.matrix <- read.profiling("L2", "sum", data.dir = "datadirectory/") 
 </pre></code>
 
 ### Oligo level data in original domain

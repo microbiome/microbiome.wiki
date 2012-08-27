@@ -4,7 +4,7 @@ Each phylotype is targeted by multiple oligos. The probe-level
 information is summarized to obtain the final abundancy estimates for
 the phylotypes. Various summary measures are included in the ouput:
 
-* **sum** Default option. Phylotype abundancy is
+* **sum** Default option. Phylotype abundance is
 calculated as a sum of the matching oligos. Cross-hybridizing oligos
 that target multiple phylotypes are downweighted by the number of
 targets.
@@ -17,4 +17,4 @@ multiple targets are also downweighted automatically.
 cross-hybridization of the oligos with multiple targets. Provided for
 backward compatibility.
 
-* **nmf** Non-negative matrix factorization. Removes cross-hybridization effects based on oligo-phylotype mappings. Works on genus- and phylum levels (levels 1-2).
+* **nmf** Non-negative matrix factorization. Removes cross-hybridization effects based on oligo-phylotype mappings. Works on genus- and phylum levels (levels L1-L2).
