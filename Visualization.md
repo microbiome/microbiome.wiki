@@ -1,8 +1,6 @@
 # Visualization
 
-### Matrix visualization
-
-Matrix heatmaps:
+### Matrix visualization heatmap
 
 <pre><code>
 library(microbiome)
@@ -10,15 +8,7 @@ data("toydata-hitchip")
 tmp <- PlotMatrix(genus.matrix, type = "twoway")
 </pre></code>
 
-Project high-dimensional data on two-dimensional plane by various methods including PCA, MDS, Sammons mapping etc. (for visualization purposes; see ?project.data for details):  
-
-<pre><code>
-library(microbiome)
-data("toydata-hitchip")
-proj <- project.data(genus.matrix, type = "MDS.nonmetric")
-</pre></code>
-
-### Heatmap for oligo profiles
+### Oligo profile heatmap
 
 Produced by the H/M/Pitchip preprocessing script. Plots heatmap of the oligo 
 profiles together with phylotype grouping and sample clustering. Reload the 
@@ -37,31 +27,21 @@ tmp <- PlotPhylochipHeatmap(oligo.matrix, phylogeny)
 dev.off()
 </pre></code>
 
+### Data projections
 
-### Hierarchical clustering
-
-Calculate and visualize hierarchical clustering:
+Project high-dimensional data on two-dimensional plane by various methods including PCA, MDS, Sammons mapping etc. (for visualization purposes; see ?project.data for details):  
 
 <pre><code>
 library(microbiome)
-data("toydata-hitchip") # get oligo.matrix from toy data
-# oligo.matrix <- read.profiling("datadirectory/", "oligo") # read oligo data matrix (abs. scale)
-
-png("hclust.abs.png")
-hc <- calculate.hclust(oligo.matrix, hclust.method = "complete", metric = "correlation")
-plot(hc, hang=-1, main = "Hierarchical clustering (absolute scale)")
-dev.off()
-
-png("hclust.log10.png")
-hc <- calculate.hclust(log10(oligo.matrix), hclust.method = "complete", metric = "correlation")
-plot(hc, hang=-1, main = "Hierarchical clustering (log scale)")
-dev.off()
-
-
+data("toydata-hitchip")
+proj <- project.data(genus.matrix, type = "MDS.nonmetric")
 </pre></code>
 
+## Clustering
 
-## Utility functions:
+[Hierarchical clustering](clustering)  
+
+## Utility functions
 
 * theme_bottom_border: ggplot2 theme
 

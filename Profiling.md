@@ -10,7 +10,9 @@ library(microbiome)
 params <- run.profiling.script("root", "array", "Phyloarray") 
 </pre></code>
 
-For PITChip and MITChip use Phyloarray_PIT or Phyloarray_MIT, respectively.
+* For PITChip and MITChip use Phyloarray_PIT or Phyloarray_MIT, respectively.
+* See [read.profiling](reading) function to read the output files.
+
 
 
 ### Detailed protocol

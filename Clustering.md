@@ -1,15 +1,20 @@
-### Hierarchical clustering
+## Hierarchical clustering
 
 Calculate and visualize hierarchical clustering:
 
 <pre><code>
 library(microbiome)
-oligodata <- read.profiling("datadirectory/", "oligo")
-hc <- calculate.hclust(oligodata, hclust.method = "complete", metric = "correlation")
-png("hclust.log10.png")
-plot(hc$log10, hang=-1, main = "Hierarchical clustering, oligolevel, log10")
-dev.off()
+data("toydata-hitchip") # get oligo.matrix from toy data
+# oligo.matrix <- read.profiling("datadirectory/", "oligo") # read oligo data matrix (abs. scale)
+
 png("hclust.abs.png")
-plot(hc$raw, hang=-1, main = "Hierarchical clustering, oligolevel, raw")
+hc <- calculate.hclust(oligo.matrix, hclust.method = "complete", metric = "correlation")
+plot(hc, hang=-1, main = "Hierarchical clustering (absolute scale)")
 dev.off()
+
+png("hclust.log10.png")
+hc <- calculate.hclust(log10(oligo.matrix), hclust.method = "complete", metric = "correlation")
+plot(hc, hang=-1, main = "Hierarchical clustering (log scale)")
+dev.off()
+
 </pre></code>

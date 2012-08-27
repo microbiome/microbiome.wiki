@@ -1,11 +1,9 @@
 ## Data preprocessing and I/O
 
 [Preprocessing data from MySQL database](profiling)  
+[Preprocessing functions](preprocessing)  
 [Reading preprocessed data](reading)  
 [Visualization](visualization)  
-[Preprocessing HITChip atlas collection](atlas)  
-[Miscellaneous preprocessing functions](preprocessing-misc)  
-[Probe summarization](Probe-summarization)
 
 ## Analysis 
 
@@ -14,12 +12,9 @@
 [Phylogeny analysis](phylogeny)  
 [Distances and correlation](metrics)  
 [Core microbiota](core)  
-
-## Visualization
-
-[Heatmaps](heatmap)  
 [Clustering](clustering)  
-[Utilities](visualization-utilities)  
+[Comparisons](comparisons)  
+
 
 ## Miscellaneous
 [Utilities](utilities)  

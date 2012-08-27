@@ -1,11 +1,5 @@
-Experimental functions - documentation coming later:
+Experimental functions - documentation coming:
 
-* pairwise.comparisons: pairwise comparison between factor levels
+* nmf.R
+* lm.R: JSa
 
-* check.wilcoxon: check.wilcoxon
-
-* nmf.R, lm.R: JSa
-
-* top.barplots: Barplot of top findings from pairwise.comparisons function
-
-* PlotTopComparisons: Visualize top findings from pairwise.comparisons 

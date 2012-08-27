@@ -2,13 +2,21 @@
 
 Enrichment of higher phylogenetic levels among given phylotype list:
 
-* Phylogeneticenrichments
+<pre><code>
+library(microbiome)
+data("toydata-hitchip")
+#phylogeny <- read.profiling("datadirectory/", "phylogeny")
+mylist <- sample(phylogeny$species, 10) # random list -> most likely no enrichments
+enr <- Phylogeneticenrichments(mylist, phylogeny, origlevel = "species", maplevel = "level.1", onlyEnriched = T, p.th = 0.05)
+print(enr$pvalues)
+</pre></code>
 
 
-Calculate HITChip phylogenetic tree for a given level using (assuming you have the required data files):
+### Miscellaneous
+
+Map phylotypes between hierarchy levels:
 
 <pre><code>
-f.phylomap  <- "HCphylogeny.tab.gz"
-f.phylodist <- "HITChip.dismat.gz"
-pd <- hitchip.phylodistance("level 2", f.phylomap, f.phylodist)
+#phylogeny <- read.profiling("datadirectory/", "phylogeny")
+m <- levelmap(phylotypes = NULL, level.from = "species", level.to = "level.2", phylogeny)
 </pre></code>

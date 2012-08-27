@@ -11,7 +11,9 @@ d <- distance.matrix(genus.matrix, method = "pearson")
 
 ### Correlation analysis
 
-Cross-correlate input variables between two data sets (samples x features matrices; matched samples assumed; correlations calculated between features):
+Cross-correlate input variables between two data sets 
+(samples x features matrices; matched samples assumed; correlations calculated 
+between features):
 
 <pre><code>
 library(microbiome)

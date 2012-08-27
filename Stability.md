@@ -1,7 +1,7 @@
 ### Stability analysis
 
-Give input data 'dat' as phylotypes vs. samples matrix and calculate
-stability as average Pearson correlation between the samples:
+Calculate stability (average Pearson correlation) 
+between the samples for phylotypes vs. samples matrix:
 
 <pre><code>
 library(microbiome)
