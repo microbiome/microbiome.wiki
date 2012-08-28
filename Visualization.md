@@ -1,5 +1,6 @@
 # Visualization
 
+
 ### Matrix visualization heatmap
 
 <pre><code>
@@ -7,6 +8,7 @@ library(microbiome)
 data("toydata-hitchip")
 tmp <- PlotMatrix(genus.matrix, type = "twoway")
 </pre></code>
+
 
 ### Oligo profile heatmap
 
@@ -27,6 +29,7 @@ tmp <- PlotPhylochipHeatmap(oligo.matrix, oligomap)
 dev.off()
 </pre></code>
 
+
 ### Data projections
 
 Project high-dimensional data on two-dimensional plane by various methods including PCA, MDS, Sammons mapping etc. (for visualization purposes; see ?project.data for details):  
@@ -37,9 +40,11 @@ data("toydata-hitchip")
 proj <- project.data(genus.matrix, type = "MDS.nonmetric")
 </pre></code>
 
+
 ## Clustering
 
 [Hierarchical clustering](clustering)  
+
 
 ## Utility functions
 
