@@ -20,7 +20,7 @@ tmp <- Core2D(core, nam, writedir)
 ### Bootstrap, cumulative plot and core frequencies 
 <pre><code>
 bs <- bootstrap.microbes(dat, Nsample = ncol(dat), minPrev = 2, I.thr = low.thresh, Nboot = nb, ncore = 1)
-fnam <- plot_cumulative(bs, writedir, nam, ylim = c(-1,1), phylogeny = phylogeny)
+fnam <- plot_cumulative(bs, writedir, nam, ylim = c(-1,1), oligomap = oligomap)
 write.table(bs, file = "CoreFrequencies", sep = "\t", row.names = F, quote = F)
 </pre></code>
 

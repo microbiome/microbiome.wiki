@@ -13,8 +13,8 @@ example with simulated data:
 <pre><code>
 library(microbiome)
 data("toydata-hitchip")
-phylogeny <- read.profiling("datadirectory/", "phylogeny")
-dat <- summarize.probesets(phylogeny, log10(oligo.matrix), "sum", "species", verbose = TRUE, phylotype.rm.list("HITChip"))
+oligomap <- read.profiling("datadirectory/", "oligomap")
+dat <- summarize.probesets(oligomap, log10(oligo.matrix), "sum", "species", verbose = TRUE, phylotype.rm.list("HITChip"))
 </pre></code>
 
 
@@ -29,11 +29,11 @@ splitted.data <- pick.training.samples(metadata.df, training.fraction = 0.80, rs
 ### Miscellaneous utility functions
 
 <pre><code>
-sets <- retrieve.probesets(phylogeny, level = "species", name = NULL)
+sets <- retrieve.probesets(oligomap, level = "species", name = NULL)
 </pre></code>
 
 Get probeset data matrix/matrices:
 
 <pre><code>
-set <- get.probeset("Actinomyces naeslundii", "species", phylogeny, oligo.matrix, log10 = TRUE)
+set <- get.probeset("Actinomyces naeslundii", "species", oligomap, oligo.matrix, log10 = TRUE)
 </pre></code>

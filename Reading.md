@@ -17,5 +17,5 @@ oligo.matrix <- read.profiling("oligo", data.dir = "datadirectory/")
 
 ### Oligo-phylogeny mappings
 <pre><code>
-phylogeny <- read.profiling("phylogeny", data.dir = "datadirectory/")
+oligomap <- read.profiling("oligomap", data.dir = "datadirectory/")
 </pre></code>

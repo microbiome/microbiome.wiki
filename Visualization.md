@@ -18,12 +18,12 @@ data to tune visualization parameters:
 library(microbiome)
 data("toydata-hitchip") # get oligo.matrix from toy data
 # oligo.matrix <- read.profiling("datadirectory/", "oligo") # read oligo.matrix
-# phylogeny <- read.profiling("datadirectory/", "phylogeny")
+# oligomap <- read.profiling("datadirectory/", "oligomap")
 ppcm <- 150
 png(filename = "oligoprofileClustering.png", 
      width = max(trunc(ppcm*21), trunc(ppcm*21*ncol(oligo.matrix)/70)), 
      height = trunc(ppcm*29.7))
-tmp <- PlotPhylochipHeatmap(oligo.matrix, phylogeny)
+tmp <- PlotPhylochipHeatmap(oligo.matrix, oligomap)
 dev.off()
 </pre></code>
 

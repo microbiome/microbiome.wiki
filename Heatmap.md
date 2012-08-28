@@ -19,9 +19,9 @@ Produced by the H/M/Pitchip preprocessing script. Plots heatmap of the oligo pro
 <pre><code>
 library(microbiome)
 oligodata <- read.profiling("datadirectory/", "oligo")
-phylogeny <- read.profiling("datadirectory/", "phylogeny")
+oligomap <- read.profiling("datadirectory/", "oligomap")
 png(filename = "oligoprofileClustering.png", width = max(trunc(ppcm*21), 
       trunc(ppcm*21*ncol(oligodata)/70)), height = trunc(ppcm*29.7))     
-tmp <- PlotPhylochipHeatmap(oligodata, phylogeny)
+tmp <- PlotPhylochipHeatmap(oligodata, oligomap)
 dev.off()
 </pre></code>
