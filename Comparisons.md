@@ -1,6 +1,6 @@
 # Comparisons
 
-Compare two groups of samples with Wilcoxon test through graphical user interface:
+Compare two groups of samples with Wilcoxon test (unpaired; BH correction) through graphical user interface:
 
 <pre><code>
 library(microbiome)
