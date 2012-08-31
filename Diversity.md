@@ -1,12 +1,41 @@
 ### Diversity analyses
 
-Estimate diversity, richness, and evenness for the samples:
+Estimate diversity, richness, and evenness for the samples (NOTE: oligo.matrix must be in absolute scale, not log10!):
 
 <pre><code>
 library(microbiome)
 data("toydata-hitchip")
-# oligo.matrix <- read.profiling("oligo", data.dir = "datadirectory/")
-div <- estimate.diversity(oligo.matrix, diversity.index = "shannon", det.th = NULL)
+# oligo.matrix <- read.profiling("oligo", data.dir = "datadirectory/", log10 = FALSE)
+diversity.table <- estimate.diversity(oligo.matrix, diversity.index = "shannon", det.th = NULL)
+</pre></code>
+
+
+Produce diversity boxplot for your selected sample groups (colors and sample groups specified before function call):
+
+<pre><code>
+col.list <- c(Group1 = "black", Group2 = "gray")
+sample.groups <- list(Group1 = rownames(diversity.table)[1:3], 
+	      	      Group2 = rownames(diversity.table)[4:6])
+sample.groups <- diversity.boxplot(diversity.table, diversity.index = "invsimpson", 
+	      	 		   col.list = col.list, sample.groups = sample.groups)
+
+</pre></code>
+
+Write diversity table into file:
+
+<pre><code>
+output.dir <- "./"
+write.table(diversity.table, file = paste(output.dir, "/DiversityTable.tab", sep=""), sep = "\t")
+</pre></code>
+
+
+Save image into PDF file:
+
+<pre><code>
+output.dir <- "./"
+pdf(paste(output.dir, "/diversityboxplot.pdf", sep=""))
+sample.groups <- diversity.boxplot(diversity.table, diversity.index = "invsimpson", col.list = col.list, sample.groups = sample.groups)
+dev.off()
 </pre></code>
 
 
@@ -15,3 +44,5 @@ Calculate abundancies: discretize Hitchip matrix to form abundancy table of form
 <pre><code>
 abu <- make.abundancy.table(log10(oligo.matrix), det.th = 0, discretization.resolution = 1)
 </pre></code>
+
+
