@@ -35,7 +35,9 @@ pval.adj <- p.adjust(pval, method = "fdr")
 \# Sort phylotypes by p-values
 o <- order(pval)  
 \# Arrange ordered results into table 
-tab <- cbind(p.value = pval[o], FDR = pval.adj[o]) 
+tab <- cbind(p.value = pval[o], FDR = pval.adj[o])  
+\# Investigate the results
+head(tab)
 </pre></code>
 
 
