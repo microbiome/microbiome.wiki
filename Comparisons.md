@@ -21,9 +21,9 @@ pval <- check.wilcoxon(fnam = "mypath/L2-sum.tab", p.adjust.method = "BH")
 </pre></code>
 
 
-### Command line version
+### Command line examples
 
-More flexibility with further options for two-group comparisons are available through command line. 
+More flexibility and further options are available through command line. Modify the function arguments as needed:
 
 <pre><code>\# Specify the groups (for paired test: check that the paired values are in the same order in both groups)
 group1 <- colnames(genus.matrix)[1:3] 

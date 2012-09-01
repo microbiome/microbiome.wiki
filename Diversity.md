@@ -22,21 +22,22 @@ Produce diversity boxplot for your selected sample groups (colors and sample gro
 <pre><code>col.list <- c(Group1 = "black", Group2 = "gray")
 sample.groups <- list(Group1 = rownames(diversity.table)[1:3], 
 	      	      Group2 = rownames(diversity.table)[4:6])
-sample.groups <- diversity.boxplot(diversity.table, diversity.index = "invsimpson", 
-	      	 		   col.list = col.list, sample.groups = sample.groups)
+sample.groups <- diversity.boxplot(diversity.table, diversity.index = "invsimpson",
+	      	 	col.list = col.list, sample.groups = sample.groups)
 </pre></code>
 
 Save image into PDF file:
 
 <pre><code>output.dir <- "./"
 pdf(paste(output.dir, "/diversityboxplot.pdf", sep=""))
-sample.groups <- diversity.boxplot(diversity.table, diversity.index = "invsimpson", col.list = col.list, sample.groups = sample.groups)
+sample.groups <- diversity.boxplot(diversity.table, diversity.index = "invsimpson", 
+	      	 col.list = col.list, sample.groups = sample.groups)
 dev.off()
 </pre></code>
 
 ### Abundancy table
 
-Calculate abundancies: discretize Hitchip matrix to form abundancy table of form j, nj where j is number of counts and nj is number of phylotypes with the corresponding counts this format is often required by richness estimation
+Calculate abundancies: discretize matrix to form abundancy table of form j, nj where j is number of counts and nj is number of phylotypes with the corresponding counts. This format is often required by richness estimation:
 
 <pre><code>abu <- make.abundancy.table(log10(oligo.matrix), det.th = 0, discretization.resolution = 1)
 </pre></code>
