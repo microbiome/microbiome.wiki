@@ -1,8 +1,7 @@
 ## Data preprocessing and I/O
 
-[Preprocessing data from MySQL database](profiling)  
+[Reading and preprocessing data from MySQL database](profiling)  
 [Preprocessing functions](preprocessing)  
-[Reading preprocessed data](reading)  
 [Visualization](visualization)  
 
 ## Analysis 

@@ -1,18 +1,13 @@
 ## Fetching data from the MySQL database
 
-The profiling script is executed with a single R command. 
-The program will guide you through data and parameter selection. 
-The following examples require that the phylochip
-MySQL database is installed. For HITChip, use:
+The profiling script will guide you through data and parameter selection. 
+The following examples require that the phylochip MySQL database is installed. For HITChip, use:
 
-<pre><code>
-library(microbiome) 
-params <- run.profiling.script("root", "array", "Phyloarray") 
+<pre><code>library(microbiome) 
+params <- run.profiling.script("root", "array", "Phyloarray") \# PITChip: Phyloarray_PIT; MITChip: Phyloarray_MIT
 </pre></code>
 
-* For PITChip and MITChip use Phyloarray_PIT or Phyloarray_MIT, respectively.
-* See [read.profiling](reading) function to read the output files.
-
+See [read.profiling](reading) function to read the output files.
 
 
 ### Detailed protocol
@@ -28,8 +23,7 @@ PITChip and MITChip, replace dbname (Phyloarray) with Phyloarray_PIT
 (old generation), pitchipdb (new PITChip), or Phyloarray_MIT,
 respectively):
 
-<pre><code>
-library(microbiome)
+<pre><code>library(microbiome)
 params <- run.profiling.script("root", "array", "Phyloarray")
 </pre></code>
 
@@ -60,3 +54,24 @@ params <- run.profiling.script("root", "array", "Phyloarray")
 
 * See [further analysis routines](documentation)
 
+# Reading the profiling results in R
+
+Read preprocessed H/M/PitChip data from 'run.profiling.script':
+
+### Read preprocessed phylotype-level data (L2, sum)
+
+* Read [run.profiling.script](profiling) output into R
+
+<pre><code>
+level2.matrix <- read.profiling("L2", "sum", data.dir = "datadirectory/") 
+</pre></code>
+
+### Oligo level data in original domain
+<pre><code>
+oligo.matrix <- read.profiling("oligo", data.dir = "datadirectory/")
+</pre></code>
+
+### Oligo-phylogeny mappings
+<pre><code>
+oligomap <- read.profiling("oligomap", data.dir = "datadirectory/")
+</pre></code>
