@@ -17,7 +17,7 @@ write.table(diversity.table, file = paste(output.dir, "/DiversityTable.tab", sep
 
 ### Diversity boxplot
 
-Produce diversity boxplot for your selected sample groups (colors and sample groups specified before function call):
+Produce diversity boxplot for your selected sample groups (NOTE: colors and sample groups are specified before function call):
 
 <pre><code>col.list <- c(Group1 = "black", Group2 = "gray")
 sample.groups <- list(Group1 = rownames(diversity.table)[1:3], 
