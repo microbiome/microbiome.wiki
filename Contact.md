@@ -1,1 +1,1 @@
-For requests and feedback, please contact microbiome-admin@googlegroups.com
+For requests and feedback, please contact microbiome-admin@googlegroups.com or use the [Issue Tracker](https://github.com/microbiome/microbiome/issues).

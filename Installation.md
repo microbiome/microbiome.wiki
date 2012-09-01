@@ -11,8 +11,6 @@ install_github(repo = "microbiome", username = "microbiome") \# Install microbio
 </pre></code>
 
 1. Load microbiome package 
-<pre><code>
-library("microbiome")
-</pre></code>
+<pre><code>library("microbiome")</pre></code>
 
 1. Try [examples with simulated data](documentation).
