@@ -38,7 +38,7 @@ params <- run.profiling.script("root", "array", "Phyloarray")
   * Profiling log: details of preprocessing parameters in text file (\<date\>_\<time\>_profiling_log.txt) and RData format (\<date\>_\<time\>_profiling_params.RData)
   * Phylotypes x samples data matrices. At absolute scale with alternative oligo summarization methods (sum, rpa, nmf, ave) and taxonomic levels (species, L2, L1). For MITChip, also L0 is provided. The data matrices are in the tab-separated \<level\>-\<method\>.tab files (for instance, L2-sum.tab). The 'sum' is the recommended default method. For details, see [Probe summarization](summarization) section. 
   * oligoprofile.tab (oligos vs. samples data matrix in the original scale; this file includes only those oligos that have passed the quality filtering steps)
-  * phylogenyinfo.tab (oligo-phylotype mappings and other oligo-specific information)
+  * oligomap.tab (oligo-phylotype mappings and other oligo-specific information)
   * L2-oligoprofileClustering.png (oligos vs. samples heatmap; indicating the associated L2 groups). Reproduce and modify the image further using the [PlotPhylochipHeatmap](heatmap) function.
 
 
