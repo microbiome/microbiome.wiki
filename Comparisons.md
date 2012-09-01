@@ -17,13 +17,23 @@ pval <- check.wilcoxon(file = NULL, p.adjust.method = "BH")
 More flexibility with further options for two-group comparisons are available through command line. 
 
 <pre><code>
-group1 <- colnames(species.matrix)[1:3] \# Specify
-group2 <- colnames(species.matrix)[4:6] \# the groups
-pval <- apply(species.matrix, 1, function (x) {wilcox.test(x[group1], x[group2], paired = FALSE)$p.value}) \# Run Wilcoxon test for each phylotype
-pval.adj <- p.adjust(pval, method = "fdr") \# Get false discovery rates (FDR)
-o <- order(pval) \# Sort phylotypes by p-values
-tab <- cbind(p.value = pval[o], FDR = pval.adj[o]) \# Write results to table (with ordering)
+\# Specify the groups (for paired test: check that the paired values are in the same order in both groups)
+group1 <- colnames(species.matrix)[1:3] 
+group2 <- colnames(species.matrix)[4:6] 
+
+\# Run Wilcoxon test for each phylotype (paired: TRUE/FALSE)
+pval <- apply(species.matrix, 1, function (x) {wilcox.test(x[group1], x[group2], paired = FALSE)$p.value}) 
+
+\# Get false discovery rates (FDR); see help(p.adjust) for further options; defaults to Benjamini-Hochberg fdr
+pval.adj <- p.adjust(pval, method = "fdr") 
+
+\# Sort phylotypes by p-values
+o <- order(pval) 
+
+\# Arrange ordered results into table 
+tab <- cbind(p.value = pval[o], FDR = pval.adj[o]) 
 </pre></code>
+
 
 
    

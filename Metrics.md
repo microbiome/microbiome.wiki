@@ -13,10 +13,9 @@ d <- distance.matrix(genus.matrix, method = "pearson")
 
 Cross-correlate input variables between two data sets 
 (samples x features matrices; matched samples assumed; correlations calculated 
-between features):
+between features). For instance, between phylotypes and environmental variables:
 
 <pre><code>
-library(microbiome)
-data("toydata-hitchip")
-cc <- cross.correlate(metadata.df, t(genus.matrix))
+cc <- cross.correlate(metadata.df, t(genus.matrix), mode = "table")
+print(head(cc))
 </pre></code>
