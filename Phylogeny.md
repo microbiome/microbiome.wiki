@@ -3,11 +3,18 @@
 Enrichment of higher phylogenetic levels among given phylotype list.
 Examples with simulated data. See [read.profiling](reading) to use your own data files:
 
-<pre><code>library(microbiome)
-data("toydata-hitchip")
-mylist <- sample(oligomap$species, 10) # random list -> most likely no enrichments
-enr <- Phylogeneticenrichments(mylist, oligomap, origlevel = "species", maplevel = "L1", onlyEnriched = T, p.th = 0.05)
-print(enr$pvalues) \# No significant findings in the simulated data set
+<pre><code>\# Load the package 
+library(microbiome)  
+\# Load toydata
+data("toydata-hitchip")  
+\# Generate random list of 10 species
+\# (random list -> most likely no enrichments)
+mylist <- sample(oligomap$species, 10)   
+\# Calculate enrichments among the L1 groups for the species list
+\# Keep only enrichments that are significant at 0.05 fdr-adjusted level
+enr <- Phylogeneticenrichments(mylist, oligomap, origlevel = "species", maplevel = "L1", onlyEnriched = T, p.th = 0.05)  
+\# No significant findings in the simulated data set
+print(enr$pval.adj) 
 </pre></code>
 
 
