@@ -40,10 +40,11 @@ recommended default options will be highlighted.
   * Phylotypes x samples data matrices. At absolute scale with alternative oligo summarization methods (sum, rpa, nmf, ave) and taxonomic levels (species, L2, L1). For MITChip, also L0 is provided. The data matrices are in the tab-separated \<level\>-\<method\>.tab files (for instance, L2-sum.tab). The 'sum' is the recommended default method. For details, see [Probe summarization](summarization) section. 
   * oligoprofile.tab (oligos vs. samples data matrix in the original scale; this file includes only those oligos that have passed the quality filtering steps)
   * phylogenyinfo.tab (oligo-phylotype mappings and other oligo-specific information)
-  * L2-oligoprofileClustering.png (oligos vs. samples heatmap; indicating the associated L2 groups). This image can be reproduced with the [PlotPhylochipHeatmap](visualization) function.
+  * L2-oligoprofileClustering.png (oligos vs. samples heatmap; indicating the associated L2 groups). Reproduce and modify the image further using the [PlotPhylochipHeatmap](visualization) function.
 
 
-To extract and preprocess chip data with different parameters, rerun the run.profiling.script. After extraction and preprocessing with run.profiling.script, further routines are available to reproduce and modify the L2-oligoprofileClustering.png and hierarchical clustering images. See also [further analysis routines](documentation).
+To extract and preprocess chip data with different parameters, rerun the run.profiling.script. After extraction and preprocessing with run.profiling.script, further routines are available to reproduce and modify the L2-oligoprofileClustering.png (see [PlotPhylochipHeatmap](visualization)) and hierarchical clustering (see [calculate.hclust](clustering)) images. See also [further analysis routines](documentation).
+
 
 
 

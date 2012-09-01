@@ -1,31 +1,27 @@
 # Visualization
 
 
-### Matrix visualization heatmap
+### General-purpose matrix heatmap
 
-<pre><code>
-library(microbiome)
+<pre><code>library(microbiome)
 data("toydata-hitchip")
 tmp <- PlotMatrix(genus.matrix, type = "twoway")
 </pre></code>
 
 
-### Oligo profile heatmap
+### Oligoprofile heatmap
 
-Produced by the H/M/Pitchip preprocessing script. Plots heatmap of the oligo 
-profiles together with phylotype grouping and sample clustering. Reload the 
-data to tune visualization parameters:
+Reproduce and modify the oligo heatmap of the [run.profiling.script](profiling). Plots heatmap of the oligo profiles together with phylotype groups and sample clusters. Reload and plot preprocessed data from the [run.profiling.script](profiling) by using the [read.profiling](reading) function, assuming you have stored the output in directory "datadirectory/". 
 
 <pre><code>
 library(microbiome)
 data("toydata-hitchip") \# get oligo.matrix from toy data
-\# oligo.matrix <- read.profiling("datadirectory/", "oligo") # read oligo.matrix
-\# oligomap <- read.profiling("datadirectory/", "oligomap")
+\# This will store the image in the file: oligoprofileClustering.png
 ppcm <- 150
 png(filename = "oligoprofileClustering.png", 
      width = max(trunc(ppcm*21), trunc(ppcm*21*ncol(oligo.matrix)/70)), 
      height = trunc(ppcm*29.7))
-tmp <- PlotPhylochipHeatmap(oligo.matrix, oligomap)
+tmp <- PlotPhylochipHeatmap(oligo.matrix, oligomap, level = "L2")
 dev.off()
 </pre></code>
 
