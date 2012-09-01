@@ -1,12 +1,21 @@
-### Diversity analyses
+### Calculate diversity indices
 
-Estimate diversity, richness, and evenness for the samples (NOTE: oligo.matrix must be in absolute scale, not log10!). See [read.profiling](reading) to use your own data files:
+Estimate diversity, richness, and evenness for the samples (NOTE: oligo.matrix must be in absolute scale, not log10!). 
+Examples with simulated data. See [read.profiling](reading) to use your own data files:
 
 <pre><code>library(microbiome)
 data("toydata-hitchip")
 diversity.table <- estimate.diversity(oligo.matrix, diversity.index = "shannon", det.th = NULL)
 </pre></code>
 
+Write diversity table into file:
+
+<pre><code>output.dir <- "./"
+write.table(diversity.table, file = paste(output.dir, "/DiversityTable.tab", sep=""), sep = "\t")
+</pre></code>
+
+
+### Diversity boxplot
 
 Produce diversity boxplot for your selected sample groups (colors and sample groups specified before function call):
 
@@ -17,27 +26,19 @@ sample.groups <- diversity.boxplot(diversity.table, diversity.index = "invsimpso
 	      	 		   col.list = col.list, sample.groups = sample.groups)
 </pre></code>
 
-Write diversity table into file:
-
-<pre><code>output.dir <- "./"
-write.table(diversity.table, file = paste(output.dir, "/DiversityTable.tab", sep=""), sep = "\t")
-</pre></code>
-
-
 Save image into PDF file:
 
-<pre><code>
-output.dir <- "./"
+<pre><code>output.dir <- "./"
 pdf(paste(output.dir, "/diversityboxplot.pdf", sep=""))
 sample.groups <- diversity.boxplot(diversity.table, diversity.index = "invsimpson", col.list = col.list, sample.groups = sample.groups)
 dev.off()
 </pre></code>
 
+### Abundancy table
 
 Calculate abundancies: discretize Hitchip matrix to form abundancy table of form j, nj where j is number of counts and nj is number of phylotypes with the corresponding counts this format is often required by richness estimation
 
-<pre><code>
-abu <- make.abundancy.table(log10(oligo.matrix), det.th = 0, discretization.resolution = 1)
+<pre><code>abu <- make.abundancy.table(log10(oligo.matrix), det.th = 0, discretization.resolution = 1)
 </pre></code>
 
 

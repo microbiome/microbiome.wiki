@@ -1,6 +1,6 @@
 Welcome to the microbiome project wiki!
 
-* [R package installation instructions](wiki/Installation)
+* [Install the package](wiki/Installation)
 * [Function documentation and examples](wiki/Documentation)
 * [Development instructions](wiki/Develop)
 * [Contact information](wiki/Contact)

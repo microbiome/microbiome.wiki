@@ -23,7 +23,8 @@ recommended default options will be highlighted.
 
 * Type in R the following commands to fetch and preprocess HITChip data (for PITChip and MITChip, replace dbname (Phyloarray) with Phyloarray_PIT (old generation), pitchipdb (new PITChip), or Phyloarray_MIT, respectively):
 
-<pre><code>library(microbiome)params <- run.profiling.script("root", "array", "Phyloarray")
+<pre><code>library(microbiome)
+params <- run.profiling.script("root", "array", "Phyloarray")
 </pre></code>
 
 1. Select folder for the output files 

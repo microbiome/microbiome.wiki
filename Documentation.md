@@ -1,5 +1,4 @@
-
-## Overview
+## Overview of H/M/PITChip analysis
 
 Analysis of the H/M/PITChip data includes the following steps. 
 Dedicated routines and example code are provided for each task:
@@ -13,11 +12,12 @@ Dedicated routines and example code are provided for each task:
 
 ## Analysis 
 [Clustering](clustering)  
-[Group-wise comparisons](comparisons)  
 [Core microbiota](core)  
-[Distances and correlations](metrics)  
+[Correlation analysis](metrics)  
+[Group-wise comparisons](comparisons)  
 [Diversity analysis](diversity)  
 [Phylogeny analysis](phylogeny)  
+[Similarity/Dissimilarity matrices](metrics)
 [Stability analysis](stability)  
 
 ## Miscellaneous
