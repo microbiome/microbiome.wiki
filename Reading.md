@@ -1,6 +1,8 @@
 # Reading the profiling results in R
 
-Read preprocessed H/M/PitChip data from [run.profiling.script](profiling) output directory into R:
+The following examples show how to read preprocessed H/M/PitChip data from [run.profiling.script](profiling) output directory into R. 
+The examples assume that you have produced the 'datadirectory' output directory on the shared MySQL database computer using 
+[run.profiling.script](profiling). Copy the output directory on your own computer to carry out [further analysis](analysis).
 
 <pre><code>\# L2 sum
 level2.matrix <- read.profiling(level = "L2", method = "sum", data.dir = "datadirectory/")  
