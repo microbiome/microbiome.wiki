@@ -4,8 +4,7 @@ Examples on determining the common core microbiota for the given profiling data 
 
 <pre><code>library(microbiome)
 data("toydata-hitchip")
-dat <- genus.matrix
-core <- createCore(dat, I.thr = 1.8)
+core <- createCore(genus.matrix, I.thr = 1.8)
 </pre></code>
 
 ### Visualize the core
