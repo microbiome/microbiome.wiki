@@ -1,6 +1,6 @@
 Examples on determining the common core microbiota for the given profiling data set, as in Salonen A, et al. (2012) [The adult intestinal core microbiota is determined by analysis depth and health status](http://onlinelibrary.wiley.com/doi/10.1111/j.1469-0691.2012.03855.x/abstract), Clinical Microbiology and Infection 18:16–20. Examples with simulated data. See [read.profiling](reading) to use your own data files:
 
-### Determine the core
+### Determine the core ('blanket analysis')
 
 <pre><code>library(microbiome)
 data("toydata-hitchip")
@@ -14,12 +14,12 @@ core <- createCore(dat, I.thr = 1.8)
 pdf("Core3D_example.pdf")
 Core3D(core)
 dev.off()  
-
 \# Core 2D visualization
 pdf("Core2D_example.pdf")
 Core2D(core, colnum = 3)
-dev.off()  
+dev.off()
 </pre></code>
+
 
 <!--
 ### Bootstrap, cumulative plot and core frequencies 
