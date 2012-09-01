@@ -6,7 +6,7 @@ The following examples show how to read preprocessed H/M/PitChip data from [run.
 library(microbiome)  
 \# Specify the data directory (produced by run.profiling.script)
 my.data.directory <- "datadirectory/"  
-\#L2 sum matrix
+\# L2 sum matrix
 level2.matrix <- read.profiling(level = "L2", method = "sum", data.dir = my.data.directory, log10 = TRUE)  
 \# Oligo level data in original domain
 oligo.matrix <- read.profiling(level = "oligo", data.dir = my.data.directory, log10 = FALSE)  
