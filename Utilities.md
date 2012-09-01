@@ -11,6 +11,11 @@
 * include.fig
 * include.figs
 
+## ggplot utilities 
+
+* theme_bottom_border: ggplot2 theme
+
+
 ## MySQL database functions
 
 * get.oligomap: from the MySQL db

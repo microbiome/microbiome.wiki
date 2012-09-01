@@ -1,30 +1,25 @@
 ### Diversity analyses
 
-Estimate diversity, richness, and evenness for the samples (NOTE: oligo.matrix must be in absolute scale, not log10!):
+Estimate diversity, richness, and evenness for the samples (NOTE: oligo.matrix must be in absolute scale, not log10!). See [read.profiling](reading) to use your own data files:
 
-<pre><code>
-library(microbiome)
+<pre><code>library(microbiome)
 data("toydata-hitchip")
-# oligo.matrix <- read.profiling("oligo", data.dir = "datadirectory/", log10 = FALSE)
 diversity.table <- estimate.diversity(oligo.matrix, diversity.index = "shannon", det.th = NULL)
 </pre></code>
 
 
 Produce diversity boxplot for your selected sample groups (colors and sample groups specified before function call):
 
-<pre><code>
-col.list <- c(Group1 = "black", Group2 = "gray")
+<pre><code>col.list <- c(Group1 = "black", Group2 = "gray")
 sample.groups <- list(Group1 = rownames(diversity.table)[1:3], 
 	      	      Group2 = rownames(diversity.table)[4:6])
 sample.groups <- diversity.boxplot(diversity.table, diversity.index = "invsimpson", 
 	      	 		   col.list = col.list, sample.groups = sample.groups)
-
 </pre></code>
 
 Write diversity table into file:
 
-<pre><code>
-output.dir <- "./"
+<pre><code>output.dir <- "./"
 write.table(diversity.table, file = paste(output.dir, "/DiversityTable.tab", sep=""), sep = "\t")
 </pre></code>
 
