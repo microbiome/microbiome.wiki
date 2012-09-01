@@ -19,3 +19,5 @@
 * fetch.samples: Fetch samples from the phyloarray MySQL database
 * fetch.sample.info: Fetch sample information from HITChip atlas
 
+## Preprocessing
+[Further preprocessing functions](preprocessing)  
