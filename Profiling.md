@@ -1,8 +1,6 @@
 ## Fetch data from the MySQL database
 
-Executing run.profiling.script will guide you through data and parameter selection to extract and preprocess 
-chip data from the MySQL database. The following examples assume that the phylochip MySQL database is installed. 
-For HITChip, use:
+Executing run.profiling.script will guide you through data and parameter selection to extract and preprocess chip data from the MySQL database. The following examples assume that the phylochip MySQL database is installed. At the moment, this is only available on the shared database computer. Use the database computer to extract and preprocess the data files, then copy the output directory on your computer to use the [downstream analysis tools](documentation). To extract and preprocess the data for HITChip (on the database computer), use:
 
 <pre><code>library(microbiome) 
 \# HITChip: Phyloarray; PITChip new: pitchipdb; PITChip old: Phyloarray_PIT; MITChip: Phyloarray_MIT
