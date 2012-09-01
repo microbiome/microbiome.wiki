@@ -18,9 +18,9 @@ data to tune visualization parameters:
 
 <pre><code>
 library(microbiome)
-data("toydata-hitchip") # get oligo.matrix from toy data
-# oligo.matrix <- read.profiling("datadirectory/", "oligo") # read oligo.matrix
-# oligomap <- read.profiling("datadirectory/", "oligomap")
+data("toydata-hitchip") \# get oligo.matrix from toy data
+\# oligo.matrix <- read.profiling("datadirectory/", "oligo") # read oligo.matrix
+\# oligomap <- read.profiling("datadirectory/", "oligomap")
 ppcm <- 150
 png(filename = "oligoprofileClustering.png", 
      width = max(trunc(ppcm*21), trunc(ppcm*21*ncol(oligo.matrix)/70)), 
