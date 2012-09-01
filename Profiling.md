@@ -36,7 +36,8 @@ recommended default options will be highlighted.
 1. Wait until preprocessing is completed (this can take 5-30 minutes)
 1. As the preprocessing completes, clustering results will be displayed for Euclidean metric and Pearson correlation for oligo-level data at absolute and log10 domains  
 1. Output files are in your selected folder (from step 1), including:
-  * Profiling log file (<date>_<time>_profiling_log.txt file)
+  * Profiling log file: details of preprocessing parameters in text file (\<date\>_\<time\>_profiling_log.txt) and RData format \<date\>_\<time\>_profiling_params.RData)
+
   * Phylotypes x samples data matrices at absolute scale for alternative oligo summarization methods (sum, rpa, nmf, ave) and taxonomic levels (species, L2, L1). For MITChip, also level 0 is provided. The data matrices are
     in the *.tab files (can be opened with Excel). The 'sum' is the recommended default method. For details, see Probe summarization section. 
   * oligoprofile.tab (oligos vs. samples data matrix in the original scale)
