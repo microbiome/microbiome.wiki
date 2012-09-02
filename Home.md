@@ -1,6 +1,6 @@
 Welcome to the microbiome project wiki!
 
-* [Overview](wiki/Overview)
+* [How to get started](wiki/Overview)
 * [Installation instructions](wiki/Installation)
 * [Function documentation and examples](wiki/Documentation)
 * [Development instructions](wiki/Develop)
