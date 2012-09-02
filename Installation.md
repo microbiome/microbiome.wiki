@@ -17,6 +17,6 @@ install_github(repo = "microbiome", username = "microbiome") \# Install microbio
   1. If GitHub installation fails, you can try manual installation: download [zipfile](https://github.com/microbiome/microbiome/zipfile/master), extract the archive and use install.packages("path.to.package.archive/", type = "source", repos = NULL); install manually the dependencies if required; then run the install.packages command again.
   1. Test installation by loading the microbiome package in R
 <pre><code>library("microbiome")</pre></code>
-  1. Try out [examples with simulated data](documentation)
+  1. Try out [examples with simulated data](analysis)
 
 
