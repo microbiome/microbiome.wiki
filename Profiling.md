@@ -11,8 +11,6 @@ The following instructions describe how to extract and preprocess HITChip/MITChi
 
 ## Extracting and preprocessing data from the MySQL database
 
-### Brief instructions
-
 To extract and preprocess HITChip data, give the following commands in R (on the database computer):
 
 <pre><code>library(microbiome) 
@@ -23,9 +21,7 @@ The program will guide you through preprocessing by asking to specify the projec
 
 The program will write the result files (see below for details) into your specified output directory. Copy this output directory to your own computer. You can then read the output files in R with the [read.profiling](reading) function. For further analysis routines, see the [documentation page](analysis).
 
-### Detailed instructions (protocol)
-
-For detailed preprocessing protocol, see the [full instructions](protocol).
+For full details, see the [full instructions](protocol).
 
 
 

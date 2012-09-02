@@ -1,11 +1,8 @@
+## Full preprocessing protocol for HITChip/MITChip/PITChip analysis
 
-### Full instructions (protocol)
-
-To analyse chip data, carry out the following steps on the database computer. This will take you through parameter selection steps. The
-recommended default options will be highlighted. 
+To analyse chip data, carry out the following steps on the database computer. This will take you through parameter selection steps. The recommended default options will be highlighted. 
 
   1. Open R (version Rx64 2.12.2 at WUR)
-
   1. Type the following commands in R to fetch and preprocess HITChip data (for PITChip and MITChip, replace dbname (Phyloarray) with Phyloarray_PIT (old generation), pitchipdb (new PITChip), or Phyloarray_MIT, respectively):
 <pre><code>library(microbiome)
 params <- run.profiling.script("root", "array", "Phyloarray")
@@ -26,3 +23,6 @@ params <- run.profiling.script("root", "array", "Phyloarray")
     * phylogeny.tab (oligo-phylotype mappings and other oligo-specific information)
     * L2-oligoprofileClustering.png (oligos vs. samples heatmap; indicating the associated L2 groups). You can reproduce and modify the image further using the [PlotPhylochipHeatmap](heatmap) function.
   1. If required, rerun the run.profiling.script to preprocess chip data with different parameters
+  1. Copy the output directory (specified in step 3) on your own computer
+  1. To read and analyse the preprocessed data further, see the [documentation page](analysis).
+
