@@ -1,4 +1,4 @@
-Installation instructions for the microbiome R package. Kindly report any problems to [admins](Contact). Note that admin rights may be required to complete the installation.
+Carry out the following steps to install the microbiome R package. Note that admin rights may be required to complete the installation. Kindly report any problems to [developers](Contact).
 
   1. Install [R](http://www.r-project.org/) (NOTE: >=R-2.15.1 is required!)
   1. Consider installing [RStudio](http://rstudio.org); a high-quality graphical user interface to R
@@ -9,8 +9,9 @@ Installation instructions for the microbiome R package. Kindly report any proble
 biocLite(c("affy", "limma", "preprocessCore", "qvalue", "RPA"))  
 </pre></code>
   1. Install microbiome package from GitHub by giving the following installation commands in R:
-<pre><code>install.packages("devtools") \# Install the devtools package
-library(devtools) \# Load devtools  
+<pre><code>\# Install and load the devtools package  
+install.packages("devtools") 
+library(devtools)  
 \# Install the microbiome package
 install_github(repo = "microbiome", username = "microbiome") \# Install microbiome package
 </pre></code>
