@@ -9,13 +9,13 @@ Carry out the following steps to install the microbiome R package. Note that adm
 biocLite(c("affy", "limma", "preprocessCore", "qvalue", "RPA"))  
 </pre></code>
   1. Install microbiome package from GitHub by giving the following installation commands in R:
-<pre><code>\# Install and load the devtools package  
+<pre><code>\# Install and load the devtools package
 install.packages("devtools") 
 library(devtools)  
 \# Install the microbiome package
 install_github(repo = "microbiome", username = "microbiome") \# Install microbiome package
 </pre></code>
-  1. If GitHub installation fails, you can try manual installation: download [zipfile](https://github.com/microbiome/microbiome/zipfile/master), extract the archive and use install.packages("path.to.package.archive/", type = "source", repos = NULL); install manually the dependencies if required; then run the install.packages command again.
+  1. If GitHub installation (above) fails, you can try manual installation: download [zipfile](https://github.com/microbiome/microbiome/zipball/master), extract the archive and use install.packages("path.to.package.archive/", type = "source", repos = NULL); install manually the dependencies if required; then run the install.packages command again.
   1. Test installation by loading the microbiome package in R
 <pre><code>library("microbiome")</pre></code>
   1. Try out [examples with simulated data](analysis)
