@@ -11,7 +11,7 @@ This page lists the available tools for the microbiome R package:
 [Group-wise comparisons](comparisons)  
 [Diversity analysis](diversity)  
 [Phylogeny analysis](phylogeny)  
-[Similarity/Dissimilarity matrices](metrics)
+[Similarity/Dissimilarity matrices](metrics)  
 [Stability analysis](stability)  
 
 ## Miscellaneous

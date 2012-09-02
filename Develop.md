@@ -13,3 +13,5 @@ Development instructions for command line:
    git commit -a -m"my changes"
    git push
 </pre></code>
+
+See also [source code at GitHub](https://github.com/microbiome).
