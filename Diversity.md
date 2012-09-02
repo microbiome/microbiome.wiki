@@ -1,11 +1,10 @@
 ### Calculate diversity indices
 
-Estimate diversity, richness, and evenness for the samples (NOTE: oligo.matrix must be in absolute scale, not log10!). 
-Examples with simulated data. See [read.profiling](reading) to use your own data files:
+Estimate diversity, richness, and evenness for the samples (NOTE: oligo.matrix must be in absolute scale, not log10!). Examples with simulated data. See [read.profiling](reading) to use your own data files:
 
 <pre><code>library(microbiome)
 data("toydata-hitchip")
-diversity.table <- estimate.diversity(oligo.matrix, diversity.index = "shannon", det.th = NULL)
+diversity.table <- estimate.diversity(oligo.matrix.simulated, diversity.index = "shannon", det.th = NULL)
 </pre></code>
 
 Write diversity table into file:
@@ -39,7 +38,7 @@ dev.off()
 
 Calculate abundancies: discretize matrix to form abundancy table of form j, nj where j is number of counts and nj is number of phylotypes with the corresponding counts. This format is often required by richness estimation:
 
-<pre><code>abu <- make.abundancy.table(log10(oligo.matrix), det.th = 0, discretization.resolution = 1)
+<pre><code>abu <- make.abundancy.table(log10(oligo.matrix.simulated), det.th = 0, discretization.resolution = 1)
 </pre></code>
 
 

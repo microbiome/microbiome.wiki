@@ -7,6 +7,8 @@ Examples with simulated data. See [read.profiling](reading) to use your own data
 library(microbiome)  
 \# Load toydata
 data("toydata-hitchip")  
+\# Load phylogeny.info
+data("phylogeny")  
 \# Generate random list of 10 species
 \# (random list -> most likely no enrichments)
 mylist <- sample(phylogeny.info$species, 10)   

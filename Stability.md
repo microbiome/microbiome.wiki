@@ -4,5 +4,5 @@ Calculate stability (average Pearson correlation) across samples in the given ph
 
 <pre><code>library(microbiome)
 data("toydata-hitchip")
-stability <- calculate.stability(genus.matrix)$stability
+stability <- calculate.stability(genus.matrix.simulated)$stability
 </pre></code>

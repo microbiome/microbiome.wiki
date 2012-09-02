@@ -14,7 +14,7 @@
 
 <pre><code>library(microbiome)
 data("toydata-hitchip")
-splitted.data <- pick.training.samples(metadata.df, training.fraction = 0.80, rseed = 1463)
+splitted.data <- pick.training.samples(metadata.simulated, training.fraction = 0.80, rseed = 1463)
 </pre></code>
 
 

@@ -5,7 +5,7 @@ Examples with simulated data. See [read.profiling](reading) to use your own data
 
 <pre><code>library(microbiome)
 data("toydata-hitchip")
-d <- distance.matrix(genus.matrix, method = "pearson")
+d <- distance.matrix(genus.matrix.simulated, method = "pearson")
 </pre></code>
 
 
@@ -13,6 +13,6 @@ d <- distance.matrix(genus.matrix, method = "pearson")
 
 Cross-correlate input variables between two data sets (samples x features matrices; matched samples assumed; correlations calculated between features). For instance, between phylotypes and environmental variables:
 
-<pre><code>cc <- cross.correlate(metadata.df, t(genus.matrix), mode = "table")
+<pre><code>cc <- cross.correlate(metadata.simulated, t(genus.matrix.simulated), mode = "table")
 print(head(cc))
 </pre></code>

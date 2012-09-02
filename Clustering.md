@@ -4,16 +4,16 @@ Calculate, visualize, and save hierarchical clustering image. Examples with simu
 
 <pre><code>\# Load the package
 library(microbiome)  
-\# Load simulated data (including oligo.matrix at absolute scale)
+\# Load simulated data (including oligo.matrix.simulated at absolute scale)
 data("toydata-hitchip")  
 \# Hierarchical clustering plot with absolute scale (write into png file)
 png("hclust.abs.png")
-hc <- calculate.hclust(oligo.matrix, method = "complete", metric = "correlation")
+hc <- calculate.hclust(oligo.matrix.simulated, method = "complete", metric = "correlation")
 plot(hc, hang=-1, main = "Hierarchical clustering (absolute scale)")
 dev.off()  
 \# Hierarchical clustering plot with log10 scale (write into png file)
 png("hclust.log10.png")
-hc <- calculate.hclust(log10(oligo.matrix), method = "complete", metric = "correlation")
+hc <- calculate.hclust(log10(oligo.matrix.simulated), method = "complete", metric = "correlation")
 plot(hc, hang=-1, main = "Hierarchical clustering (log10 scale)")
 dev.off()
 </pre></code>

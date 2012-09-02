@@ -9,7 +9,7 @@ Project high-dimensional data on two-dimensional plane by various methods includ
 
 <pre><code>library(microbiome)
 data("toydata-hitchip")
-proj <- project.data(genus.matrix, type = "MDS.nonmetric")
+proj <- project.data(genus.matrix.simulated, type = "MDS.nonmetric")
 </pre></code>
 
 
