@@ -4,14 +4,16 @@ The HITChip/MITChip/PITChip database is currently installed only on the shared d
 The instructions on this page apply only for the specific database computers, where the 
 MySQL chip database has been installed.  
 
-This page describes how to extract and preprocess HITChip/MITChip/PITChip data from the MySQL database. At the moment, the MySQL database is only available on the shared database computer. Use the database computer to extract and preprocess the data files. The preprocessed data files will be stored into the output directory which you specify during preprocessing (see below). To carry out further analysis on your data, copy the output directory on your own computer and use the tools in the microbiome R package to [read](reading) and [analyse](analysis) the preprocessed chip data.   
+This page describes how to extract and preprocess HITChip/MITChip/PITChip data from the MySQL database. Use the database computer to extract and preprocess the data files. The preprocessed data files will be stored into the output directory which you specify during preprocessing (see below). To carry out further analysis on your data, copy the output directory on your own computer and use the tools in the microbiome R package to [read](reading) and [analyse](analysis) the preprocessed chip data.   
 
 The following instructions describe how to extract and preprocess HITChip/MITChip/PITChip data from the MySQL database on the specific database computers.
 
 
 ## Fetch data from the MySQL database
 
-To extract and preprocess the data for HITChip (on the database computer), give the following commands in R:
+### Brief instructions
+
+To extract and preprocess HITChip data, give the following commands in R (on the database computer):
 
 <pre><code>library(microbiome) 
 params <- run.profiling.script("root", "array", "Phyloarray") 
@@ -19,10 +21,10 @@ params <- run.profiling.script("root", "array", "Phyloarray")
 
 The program will guide you through preprocessing by asking to specify the projects, samples, and preprocessing parameters. When working with PITChip or MITChip, replace the Phyloarray argument as follows: pitchipdb (new PITChip); Phyloarray_PIT (old PITChip); Phyloarray_MIT (MITChip).   
 
-The program will write the result files (see below) into your specified output directory. Copy this output directory to your own computer. You can then read the output files in R with the [read.profiling](reading) function. For further analysis routines, see the [documentation page](analysis).
+The program will write the result files (see below for details) into your specified output directory. Copy this output directory to your own computer. You can then read the output files in R with the [read.profiling](reading) function. For further analysis routines, see the [documentation page](analysis).
 
 
-### Full description (protocol)
+### Full instructions (protocol)
 
 To analyse chip data, carry out the following steps on the database computer. This will take you through parameter selection steps. The
 recommended default options will be highlighted. 
@@ -39,10 +41,10 @@ params <- run.profiling.script("root", "array", "Phyloarray")
   1. Use default parameters, or select to change the defaults: 
     * Select phylogeny if multiple options are available for your Chip (Default: 16S)
     * Select whether to remove (TRUE) or keep (FALSE) non-specific oligos (Default: FALSE)
-    * Select [normalization method](normalization) (Default: minmax)
-  1. Wait until preprocessing is completed (this can take 5-30 minutes)
+    * Select [normalization method](normalization) (Default: minmax)  
+  1. Wait until preprocessing completes (this can take 5-30 minutes)
   1. As the preprocessing completes, clustering results will be displayed for Euclidean metric and Pearson correlation for oligo-level data at absolute and log10 domains  
-  1. Output files are in your selected folder (from step 1), including:
+  1. Output files are in your selected output folder (from step 3), including:
   * Profiling log: details of preprocessing parameters in text file (\<date\>_\<time\>_profiling_log.txt) and in RData format (\<date\>_\<time\>_profiling_params.RData)
     * Phylotypes x samples data matrices. At absolute scale with alternative oligo summarization methods (sum, rpa, nmf, ave) and taxonomic levels (species, L2, L1). For MITChip, also L0 is provided. The data matrices are in the tab-separated \<level\>-\<method\>.tab files (for instance, L2-sum.tab). The 'sum' is the recommended default method. For details, see [probe summarization](summarization). 
     * oligoprofile.tab (oligos vs. samples data matrix in the original scale; this file includes only those oligos that have passed the quality filtering steps)
@@ -52,7 +54,7 @@ params <- run.profiling.script("root", "array", "Phyloarray")
 
 ## Downstream analysis of the preprocessed data
 
-After extraction and preprocessing with run.profiling.script, copy the output directory on your own computer. Further routines are available to reproduce and modify the L2-oligoprofileClustering.png (see [PlotPhylochipHeatmap](visualization)) and hierarchical clustering (see [calculate.hclust](clustering)) images generated by the program. Check also other [tools for downstream analysis](analysis). 
+After extracting and preprocessing the chip data with run.profiling.script (above), copy the output directory on your own computer. Further routines are available to reproduce and modify the L2-oligoprofileClustering.png (see [PlotPhylochipHeatmap](visualization)) and hierarchical clustering (see [calculate.hclust](clustering)) images generated by the program. Check also other [tools for downstream analysis](analysis). 
 
 
 
