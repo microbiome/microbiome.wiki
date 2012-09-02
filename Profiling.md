@@ -17,12 +17,9 @@ To extract and preprocess HITChip data, give the following commands in R (on the
 params <- run.profiling.script("root", "array", "Phyloarray") 
 </pre></code>
 
-The program will guide you through preprocessing by asking to specify the projects, samples, and preprocessing parameters. When working with PITChip or MITChip, replace the Phyloarray argument as follows: pitchipdb (new PITChip); Phyloarray_PIT (old PITChip); Phyloarray_MIT (MITChip).   
+The program will guide you through preprocessing by asking to specify the projects, samples, and preprocessing parameters. When working with PITChip or MITChip, replace the Phyloarray argument as follows: pitchipdb (new PITChip); Phyloarray_PIT (old PITChip); Phyloarray_MIT (MITChip). For full details of the preprocessing protocol, see [full instructions](protocol).
 
 The program will write the result files (see below for details) into your specified output directory. Copy this output directory to your own computer. You can then read the output files in R with the [read.profiling](reading) function. For further analysis routines, see the [documentation page](analysis).
-
-For full details, see the [full instructions](protocol).
-
 
 
 ## Downstream analysis of the preprocessed data
