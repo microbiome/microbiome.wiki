@@ -1,18 +1,23 @@
-Installation instructions for the microbiome R package. Kindly report any problems to [admins](Contact).
+Installation instructions for the microbiome R package. Kindly report any problems to [admins](Contact). Note that admin rights may be required to complete the installation.
 
-1. Install [R](http://www.r-project.org/) (NOTE: >=R-2.15.0 is required!)
-1. Install microbiome package (you may need admin rights):
-  * Windows: Download and install [zip file](https://github.com/microbiome/microbiome/zipball/master)
-  * Mac/Linux: Download and install [tarball](https://github.com/microbiome/microbiome/tarball/master) using the install.packages command in R
-1. If the step 2 fails, try the following:
-  * In Windows, install [RTools](http://cran.r-project.org/bin/windows/Rtools/). In Mac/Linux, ignore this step.
-  * In R, give the following installation commands:
+  1. Install [R](http://www.r-project.org/) (NOTE: >=R-2.15.1 is required!)
+  1. Consider installing [RStudio](http://rstudio.org); a high-quality graphical user interface to R
+  1. If you use Windows, install [RTools](http://cran.r-project.org/bin/windows/Rtools/)
+  1. Open R
+  1. Install Bioconductor dependencies with the following commands in R:
+<pre><code>source("http://www.bioconductor.org/biocLite.R")
+biocLite(c("affy", "limma", "preprocessCore", "qvalue", "RPA"))  
+</pre></code>
+  1. Install microbiome package from GitHub:
+    * In R, give the following installation commands:
 <pre><code>install.packages("devtools") \# Install the devtools package
-library(devtools) \# Load devtools
+library(devtools) \# Load devtools  
+\# Install the microbiome package
 install_github(repo = "microbiome", username = "microbiome") \# Install microbiome package
 </pre></code>
-
-1. Load the microbiome package 
+  1. If GitHub installation fails, you can try manual installation: download [zipfile](https://github.com/microbiome/microbiome/zipfile/master), extract the archive and use install.packages("path.to.package.archive/", type = "source", repos = NULL); install manually the dependencies if required; then run the install.packages command againn.
+  1. Test installation by loading the microbiome package in R
 <pre><code>library("microbiome")</pre></code>
+  1. Try out [examples with simulated data](documentation)
 
-1. Try [examples with simulated data](documentation).
+
