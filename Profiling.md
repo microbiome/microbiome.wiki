@@ -3,13 +3,10 @@
 Executing run.profiling.script will guide you through data and parameter selection to extract and preprocess chip data from the MySQL database. The following examples assume that the phylochip MySQL database is installed. At the moment, this is only available on the shared database computer. Use the database computer to extract and preprocess the data files, then copy the output directory on your computer to use the [downstream analysis tools](documentation). To extract and preprocess the data for HITChip (on the database computer), use:
 
 <pre><code>library(microbiome) 
-\# HITChip: Phyloarray; PITChip new: pitchipdb; PITChip old: Phyloarray_PIT; MITChip: Phyloarray_MIT
 params <- run.profiling.script("root", "array", "Phyloarray") 
 </pre></code>
 
-The run.profiling.script will write the result files (see below) into your specified output directory. After this, you can 
-read the output files in R with the [read.profiling](reading) function. For further analysis routines, see the 
-[documentation page](documentation).
+When working with PITChip or MITChip, replace the Phyloarray argument as follows: pitchipdb (new PITChip); Phyloarray_PIT (old PITChip); Phyloarray_MIT (MITChip). The run.profiling.script will write the result files (see below) into your specified output directory. Copy the output directory on your own computer. You can then read the output files in R with the [read.profiling](reading) function. For further analysis routines, see the [documentation page](analysis).
 
 
 ### Full description (protocol)
@@ -42,7 +39,7 @@ params <- run.profiling.script("root", "array", "Phyloarray")
   * L2-oligoprofileClustering.png (oligos vs. samples heatmap; indicating the associated L2 groups). Reproduce and modify the image further using the [PlotPhylochipHeatmap](heatmap) function.
 
 
-To extract and preprocess chip data with different parameters, rerun the run.profiling.script. After extraction and preprocessing with run.profiling.script, further routines are available to reproduce and modify the L2-oligoprofileClustering.png (see [PlotPhylochipHeatmap](visualization)) and hierarchical clustering (see [calculate.hclust](clustering)) images. See also [further analysis routines](documentation).
+To extract and preprocess chip data with different parameters, rerun the run.profiling.script. After extraction and preprocessing with run.profiling.script, copy the output directory on your own computer. Further routines are available to reproduce and modify the L2-oligoprofileClustering.png (see [PlotPhylochipHeatmap](visualization)) and hierarchical clustering (see [calculate.hclust](clustering)) images. See also [further analysis routines](documentation). 
 
 
 
