@@ -2,17 +2,22 @@
 
 The following examples show how to read preprocessed H/M/PitChip data from [run.profiling.script](profiling) output directory into R. 
 The examples assume that you have produced the 'datadirectory' output directory on the shared MySQL database computer using 
-[run.profiling.script](profiling). Copy this output directory on your own computer to carry out [further analysis](analysis). The examples below demonstrate how to read preprocessed data from the data directory.
+[run.profiling.script](profiling). Copy this output directory on your own computer to carry out [further analysis](analysis). The examples below demonstrate how to read preprocessed data from the data directory.  
+
+Pay attention to logarithmized data. Some methods require data in the 
+original scale, some in log10 domain. Erroneous choices can lead to 
+misleading interpretations. The appropriate function help pages help with the 
+correct choices.
 
 <pre><code>\# Load the package
 library(microbiome)  
 \# Specify the data directory (produced by run.profiling.script)
 my.data.directory <- "datadirectory/"  
 \# L2 sum matrix
-genus.matrix <- read.profiling(level = "L2", method = "sum", data.dir = my.data.directory, log10 = TRUE)  
+genus.matrix.log10 <- read.profiling(level = "L2", method = "sum", data.dir = my.data.directory, log10 = TRUE)  
 \# Oligo level data in original domain
-oligo.matrix <- read.profiling(level = "oligo", data.dir = my.data.directory, log10 = FALSE)  
-\# Oligo-phylogeny mappings
+oligo.matrix.nolog <- read.profiling(level = "oligo", data.dir = my.data.directory, log10 = FALSE)  
+\# Oligo-phylogeny mapping table
 phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = my.data.directory)
 </pre></code>
 

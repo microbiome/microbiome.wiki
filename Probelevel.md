@@ -1,14 +1,11 @@
-Examples with simulated data. See [read.profiling](reading) to use your own data:
-
-
 ### Probe summarization
 
-Summarize (preprocessed) oligo-level data into phylotype level; examples with simulated data; see [read.profiling](reading) for how to read data from your selected data directory.
+Summarize (preprocessed) oligo-level data into phylotype level; examples with simulated data; see [read.profiling](reading) to use your own data.
 
 <pre><code>library(microbiome)
-data("toydata-hitchip") \# oligo.matrix.simulated
+data("toydata-hitchip") \# oligo.matrix.nolog.simulated
 data("phylogeny")       \# phylogeny.info
-dat <- summarize.probesets(phylogeny.info, log10(oligo.matrix.simulated), "sum", "species", verbose = TRUE, phylotype.rm.list("HITChip"))
+dat <- summarize.probesets(phylogeny.info, log10(oligo.matrix.nolog.simulated), "sum", "species", verbose = TRUE, phylotype.rm.list("HITChip"))
 </pre></code>
 
 
@@ -20,4 +17,4 @@ Get oligos for each probeset:
 
 Get probeset data matrix/matrices:
 
-<pre><code>set <- get.probeset("Actinomyces naeslundii", "species", phylogeny.info, oligo.matrix.simulated, log10 = TRUE)</pre></code>
+<pre><code>set <- get.probeset("Actinomyces naeslundii", "species", phylogeny.info, oligo.matrix.nolog.simulated, log10 = TRUE)</pre></code>

@@ -5,8 +5,6 @@ Examples with simulated data. See [read.profiling](reading) to use your own data
 
 <pre><code>\# Load the package 
 library(microbiome)  
-\# Load toydata
-data("toydata-hitchip")  
 \# Load phylogeny.info
 data("phylogeny")  
 \# Generate random list of 10 species
