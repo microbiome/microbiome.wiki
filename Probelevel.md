@@ -4,8 +4,8 @@ Summarize (preprocessed) oligo-level data into phylotype level; examples with si
 
 <pre><code>library(microbiome)
 data("toydata-hitchip")
-oligomap <- read.profiling(level = "oligomap", data.dir = "datadirectory/")
-dat <- summarize.probesets(oligomap, log10(oligo.matrix), "sum", "species", verbose = TRUE, phylotype.rm.list("HITChip"))
+phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = "datadirectory/")
+dat <- summarize.probesets(phylogeny.info, log10(oligo.matrix), "sum", "species", verbose = TRUE, phylotype.rm.list("HITChip"))
 </pre></code>
 
 
@@ -13,8 +13,8 @@ dat <- summarize.probesets(oligomap, log10(oligo.matrix), "sum", "species", verb
 
 Get oligos for each probeset:
 
-<pre><code>sets <- retrieve.probesets(oligomap, level = "species", name = NULL)</pre></code>
+<pre><code>sets <- retrieve.probesets(phylogeny.info, level = "species", name = NULL)</pre></code>
 
 Get probeset data matrix/matrices:
 
-<pre><code>set <- get.probeset("Actinomyces naeslundii", "species", oligomap, oligo.matrix, log10 = TRUE)</pre></code>
+<pre><code>set <- get.probeset("Actinomyces naeslundii", "species", phylogeny.info, oligo.matrix, log10 = TRUE)</pre></code>

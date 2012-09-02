@@ -13,6 +13,6 @@ genus.matrix <- read.profiling(level = "L2", method = "sum", data.dir = my.data.
 \# Oligo level data in original domain
 oligo.matrix <- read.profiling(level = "oligo", data.dir = my.data.directory, log10 = FALSE)  
 \# Oligo-phylogeny mappings
-oligomap <- read.profiling(level = "oligomap", data.dir = my.data.directory)
+phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = my.data.directory)
 </pre></code>
 

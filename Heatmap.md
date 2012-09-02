@@ -16,7 +16,7 @@ ppcm <- 150
 png(filename = "oligoprofileClustering.png", 
      width = max(trunc(ppcm*21), trunc(ppcm*21*ncol(oligo.matrix)/70)), 
      height = trunc(ppcm*29.7))
-tmp <- PlotPhylochipHeatmap(oligo.matrix, oligomap, level = "L2")
+tmp <- PlotPhylochipHeatmap(oligo.matrix, phylogeny.info, level = "L2")
 dev.off()
 </pre></code>
 
