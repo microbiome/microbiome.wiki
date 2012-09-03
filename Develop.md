@@ -12,7 +12,7 @@
 
 1. Document, build, check and install the modified package to check its validity (see below)
 
-1. Make [pull request](https://github.com/microbiome/microbiome) or push directly to the repository (you need pushing permissions; please contact the [admins](contact)):  
+1. Make [pull request](https://github.com/microbiome/microbiome) or push directly to the repository (for pushing you need permissions; please contact the [admins](contact)):  
 <pre><code>git add new.files
    git commit -a -m"my changes"
    git push
@@ -22,8 +22,7 @@ See also [source code at GitHub](https://github.com/microbiome).
 
 ## Building the R package
 
-Below, we assume that the R package structure is under the "pkg"
-directory in the working directory.
+Instructions for building the R package tarball, assuming that the package structure is under the "pkg" directory in the working directory.
 
 1. Load the devtools R package (requires >=R-2.15)
 <pre><code>library("devtools")</pre></code>
