@@ -1,1 +1,4 @@
-For requests and feedback, please contact microbiome-admin@googlegroups.com or use the [Issue Tracker](https://github.com/microbiome/microbiome/issues).
+The project is jointly developed by researchers from the [Molecular Ecology group](http://www.mib.wur.nl/UK/), Laboratory of Microbiology, Wageningen University, Netherlands, and [Department of Veterinary Bioscience](http://www.vetmed.helsinki.fi/apalva/index.htm), University of Helsinki, Finland. The main developers are [Leo Lahti](https://github.com/antagomir) and [Jarkko Salojärvi](https://github.com/jsalojar). For queries and feedback regarding the microbiome R package, use the following:
+
+* Email: microbiome-admin@googlegroups.com 
+* [Issue Tracker](https://github.com/microbiome/microbiome/issues)
