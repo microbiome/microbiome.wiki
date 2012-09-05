@@ -1,8 +1,11 @@
 Carry out the following steps to install the microbiome R package. Note that admin rights may be required to complete the installation. Kindly report any problems to [developers](Contact).
 
-  1. Install [R](http://www.r-project.org/) (NOTE: >=R-2.15.1 is required!)
+  1. Install [R](http://www.r-project.org/) (NOTE: >=R-2.15.1 is
+required! - readily available in WUR system)
   1. Consider installing [RStudio](http://rstudio.org); a high-quality graphical user interface to R
-  1. If you use Windows, install [RTools](http://cran.r-project.org/bin/windows/Rtools/) (version 215)
+  1. If you use Windows, install
+[RTools](http://cran.r-project.org/bin/windows/Rtools/) (version 215;
+this is already installed in WUR R-2.15.1 version)
   1. Open R
   1. Install Bioconductor dependencies from the Tools panel, or with the following commands in R:
 <pre><code>source("http://www.bioconductor.org/biocLite.R")
