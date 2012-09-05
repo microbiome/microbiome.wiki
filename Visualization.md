@@ -10,7 +10,23 @@ Project high-dimensional data on two-dimensional plane by various methods includ
 <pre><code>library(microbiome)
 data("toydata-hitchip") \# genus.matrix.log10.simulated
 proj <- project.data(genus.matrix.log10.simulated, type = "MDS.nonmetric")
+\# Plot the projection
+library(ggplot2); ggplot(aes(x = Comp.1, y = Comp.2), data = proj) + geom_point()
 </pre></code>
 
 
+### Plotting trends
+
+Plot subject age versus phylotype abundance with smoothed confidence intervals:
+
+<pre><code>library(microbiome)
+samples <- rownames(metadata.simulated)
+age <- metadata.simulated[samples,"age"]
+phylotype <- "Actinomycetaceae"
+signal <- genus.matrix.log10.simulated[phylotype, samples]
+df <- data.frame(age = age, hitchip = signal)
+p <- vwReg(hitchip~age, df, shade = TRUE, mweight = TRUE)
+p <- p + xlab("Age (y)") + ylab("HITChip Signal") + opts(axis.title.x = theme_text(size = 20), axis.title.y = theme_text(size = 20, angle = 90), axis.text.x = theme_text(size = 20), axis.text.y = theme_text(size = 20))
+print(p)
+</pre></code>
 
