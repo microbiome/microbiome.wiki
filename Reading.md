@@ -1,23 +1,28 @@
 # Reading the profiling results in R
 
-The following examples show how to read preprocessed H/M/PitChip data from [run.profiling.script](profiling) output directory into R. 
-The examples assume that you have produced the 'datadirectory' output directory on the shared MySQL database computer using 
-[run.profiling.script](profiling). Copy this output directory on your own computer to carry out [further analysis](analysis). The examples below demonstrate how to read preprocessed data from the data directory.  
+The following examples show how to read preprocessed H/M/PitChip data
+from [run.profiling.script](profiling) output directory into R.  The
+examples assume that you have produced the
+'profiling.output.directory' output directory on the shared MySQL
+database computer using [run.profiling.script](profiling). Copy this
+output directory on your own computer to carry out [further
+analysis](analysis). The examples below demonstrate how to read
+preprocessed data from the data directory.
 
-Pay attention to logarithmized data. Some methods require data in the 
-original scale, some in log10 domain. Erroneous choices can lead to 
-misleading interpretations. The appropriate function help pages help with the 
-correct choices.
+Pay attention to logarithmized data. Some methods require data in the
+original scale, some in log10 domain. Erroneous choices can lead to
+misleading interpretations. The appropriate function help pages help
+with the correct choices.
 
 <pre><code>\# Load the package
 library(microbiome)  
-\# Specify the data directory (produced by run.profiling.script)
-my.data.directory <- "datadirectory/"  
-\# L2 sum matrix
-genus.matrix.log10 <- read.profiling(level = "L2", method = "sum", data.dir = my.data.directory, log10 = TRUE)  
-\# Oligo level data in original domain
-oligo.matrix.nolog <- read.profiling(level = "oligo", data.dir = my.data.directory, log10 = FALSE)  
+\# Read your desired data file using the GUI
+genus.matrix.log10 <- read.profiling(log10 = TRUE)  
+\# Same but specify the data on command line:
+genus.matrix.log10 <- read.profiling(level = "L2", method = "nmf", data.dir = "profiling.output.directory/", log10 = TRUE)  
+\# Oligo level data in original domain: specifying the data directory on command line
+oligo.matrix.nolog <- read.profiling(level = "oligo", data.dir = "profiling.output.directory/", log10 = FALSE)  
 \# Oligo-phylogeny mapping table
-phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = my.data.directory)
+phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = "profiling.output.directory/")
 </pre></code>
 
