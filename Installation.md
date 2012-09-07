@@ -13,13 +13,14 @@ biocLite(c("affy", "limma", "preprocessCore", "qvalue", "RPA"))
 </pre></code>
   1. If some of these installations fail, ensure from the tools panel that you have access to CRAN, Bioconductor and RForge repositories, then return to previous step. 
   1. Install microbiome package from GitHub by giving the following installation commands in R:
-<pre><code>\# Install and load the devtools package
-install.packages("devtools")
+<pre><code>\# Install the devtools package
+install.packages("devtools")  
+\# Load the devtools package
 library(devtools)  
 \# Install the microbiome package
-install_github(repo = "microbiome", username = "microbiome") 
+install_github(repo = "microbiome", username = "microbiome")
 </pre></code>
-  1. If GitHub installation (above) fails, you can try manual installation: download [zipfile](https://github.com/microbiome/microbiome/zipball/master), extract the archive and use 
+  1. If step 7 fails, you can still try manual installation: download [zipfile](https://github.com/microbiome/microbiome/zipball/master), extract the archive and use 
 <pre><code>install.packages("path.to.package.archive/", type = "source", repos = NULL)</pre></code>
   1. If the step 8 fails due to missing dependencies, install the dependencies manually, then return to step 8.
   1. Test installation by loading the microbiome package in R
