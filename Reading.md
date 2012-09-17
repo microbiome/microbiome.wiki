@@ -26,3 +26,15 @@ oligo.matrix.nolog <- read.profiling(level = "oligo", data.dir = "profiling.outp
 phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = "profiling.output.directory/")
 </pre></code>
 
+
+## Reading data from the old profiling script versions
+
+<pre><code>\# Load the package
+library(microbiome)  
+\# Read L2 sum in log10
+L2.log10 <- read.profiling(level = "L2", method = "sum", data.dir = "profiling.output.directory/", log10 = TRUE)  
+\# Read species ave in log10
+L2.log10 <- read.profiling(level = "species", method = "ave", data.dir = "profiling.output.directory/", log10 = TRUE)  
+\# Oligo level data in original domain
+oligo.nolog <- read.profiling(level = "oligo", data.dir = "profiling.output.directory/", log10 = FALSE)  
+</pre></code>

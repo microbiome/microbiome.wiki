@@ -13,6 +13,13 @@ d <- distance.matrix(genus.matrix.log10.simulated, method = "pearson")
 
 Cross-correlate input variables between two data sets (samples x features matrices; matched samples assumed; correlations calculated between features). For instance, between phylotypes and environmental variables:
 
+Table mode:  
 <pre><code>cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode = "table")
 print(head(cc))
+</pre></code>
+
+
+Matrix mode plus visualization for the similarity matrix:  
+<pre><code>cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode = "matrix")
+tmp <- PlotMatrix(t(cc$cor), type = "twoway")
 </pre></code>

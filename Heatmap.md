@@ -5,9 +5,10 @@ Examples with simulated data. See [read.profiling](reading) to use your own data
 ### General-purpose matrix heatmap
 
 <pre><code>library(microbiome)
-data("toydata-hitchip") \# genus.matrix.log10.simulated
+data("toydata-hitchip") \# get genus.matrix.log10.simulated
 tmp <- PlotMatrix(genus.matrix.log10.simulated, type = "twoway")
 </pre></code>
+
 
 ### Oligoprofile heatmap
 

@@ -13,6 +13,9 @@ data("toydata-hitchip") \# genus.matrix.log10.simulated: L2 vs. samples
 proj <- project.data(t(genus.matrix.log10.simulated), type = "MDS.nonmetric")
 \# Plot the projection
 library(ggplot2); ggplot(aes(x = Comp.1, y = Comp.2), data = proj) + geom_point()
+\# Plot the projection with sample names
+plot(proj)
+text(labels = rownames(proj), x = proj$Comp.1, y = proj$Comp.2)
 </pre></code>
 
 
@@ -31,3 +34,21 @@ p <- p + xlab("Age (y)") + ylab("HITChip Signal") + opts(axis.title.x = theme_te
 print(p)
 </pre></code>
 
+
+### Interactive motioncharts
+
+Experimental instructions, to be polished:
+
+<pre><code>library(microbiome)
+df <- cbind(metadata.simulated, t(genus.matrix.log10.simulated))
+df$constant <- rep(1, nrow(df))
+i <- sapply(df, is.factor); 
+df[i] <- lapply(df[i], as.character)  
+\# Plot a Motion Chart using googleVis -package
+library(googleVis)
+mchart <- gvisMotionChart(df, idvar="sampleID", timevar="constant")  
+\# Plot immediately (opens in browser)
+plot(mchart)  
+\# Save as html (needs javascript to open!) 
+print(mchart, file="~/MotionChart.html")
+</pre></code>
