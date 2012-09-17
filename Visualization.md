@@ -8,8 +8,9 @@
 Project high-dimensional data on two-dimensional plane by various methods including PCA, MDS, Sammons mapping etc. (for visualization purposes; see help(project.data) for details):  
 
 <pre><code>library(microbiome)
-data("toydata-hitchip") \# genus.matrix.log10.simulated
-proj <- project.data(genus.matrix.log10.simulated, type = "MDS.nonmetric")
+data("toydata-hitchip") \# genus.matrix.log10.simulated: L2 vs. samples
+\# Note: transpose the data matrix into samples x features
+proj <- project.data(t(genus.matrix.log10.simulated), type = "MDS.nonmetric")
 \# Plot the projection
 library(ggplot2); ggplot(aes(x = Comp.1, y = Comp.2), data = proj) + geom_point()
 </pre></code>
