@@ -11,6 +11,11 @@ this is already installed in WUR R-2.15.1 version)
 <pre><code>source("http://www.bioconductor.org/biocLite.R")
 biocLite(c("affy", "limma", "preprocessCore", "qvalue", "RPA", "NMF"))  
 </pre></code>
+  1. Install NMF package manually:
+Download [NMF](http://cran.r-project.org/src/contrib/Archive/NMF/NMF_0.5.06.tar.gz)
+<pre><code>install.packages("NMF_0.5.06.tar.gz", repos = NULL)
+</pre></code>
+
   1. If some of these installations fail, ensure from the tools panel that you have access to CRAN, Bioconductor and RForge repositories, then return to previous step. 
   1. Install microbiome package from GitHub by giving the following installation commands in R:
 <pre><code>\# Install the devtools package
