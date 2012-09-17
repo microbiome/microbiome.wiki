@@ -9,7 +9,7 @@ this is already installed in WUR R-2.15.1 version)
   1. Open R
   1. Install Bioconductor dependencies from the Tools panel, or with the following commands in R:
 <pre><code>source("http://www.bioconductor.org/biocLite.R")
-biocLite(c("affy", "limma", "preprocessCore", "qvalue", "RPA"))  
+biocLite(c("affy", "limma", "preprocessCore", "qvalue", "RPA", "NMF"))  
 </pre></code>
   1. If some of these installations fail, ensure from the tools panel that you have access to CRAN, Bioconductor and RForge repositories, then return to previous step. 
   1. Install microbiome package from GitHub by giving the following installation commands in R:
