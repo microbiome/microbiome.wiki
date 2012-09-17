@@ -23,9 +23,6 @@ library(devtools)
 \# Install the microbiome package
 install_github(repo = "microbiome", username = "microbiome")
 </pre></code>
-  1. If step 7 fails, you can still try manual installation: download [zipfile](https://github.com/microbiome/microbiome/zipball/master), extract the archive and use 
-<pre><code>install.packages("path.to.package.archive/", type = "source", repos = NULL)</pre></code>
-  1. If the step 8 fails due to missing dependencies, install the dependencies manually, then return to step 8.
   1. Test installation by loading the microbiome package in R
 <pre><code>library("microbiome")</pre></code>
   1. Try out [examples with simulated data](analysis)
