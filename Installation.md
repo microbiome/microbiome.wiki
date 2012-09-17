@@ -12,8 +12,8 @@ this is already installed in WUR R-2.15.1 version)
 biocLite(c("affy", "limma", "preprocessCore", "qvalue", "RPA", "NMF"))  
 </pre></code>
   1. Install NMF package manually:
-Download [NMF](http://cran.r-project.org/src/contrib/Archive/NMF/NMF_0.5.06.tar.gz). Then run the installation command for the downloaded file:
-<pre><code>install.packages("NMF_0.5.06.tar.gz", repos = NULL)
+Download [NMF](http://cran.r-project.org/src/contrib/Archive/NMF/NMF_0.5.06.tar.gz). Then run the installation command for the downloaded file (tested in Linux and Mac; kindly report any Windows issues):
+<pre><code>install.packages("NMF_0.5.06.tar.gz", repos = NULL, type = "source")
 </pre></code>
 
   1. If some of these installations fail, ensure from the tools panel that you have access to CRAN, Bioconductor and RForge repositories, then return to previous step. 
