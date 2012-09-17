@@ -12,6 +12,7 @@ this is already installed in WUR R-2.15.1 version)
 biocLite(c("affy", "limma", "preprocessCore", "qvalue", "RPA"))  
 install.packages("NMF", repos="http://R-Forge.R-project.org")
 install.packages("registry")
+install.packages("gridBase")
 </pre></code>
   1. If some of these installations fail, ensure from the tools panel that you have access to CRAN, Bioconductor and RForge repositories, then return to previous step. 
   1. Install microbiome package from GitHub by giving the following installation commands in R:
