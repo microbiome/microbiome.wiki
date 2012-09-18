@@ -27,5 +27,4 @@ metadata.simulated <- data.frame(list(
               diet = sample(c("Apricots", "Beverages", "Carrots"), N, replace = TRUE)))
 </pre></code>
 
-
 We can also add functions to read metadata directly from a text file. Kindly provide an example data set, and we will work it out :-)

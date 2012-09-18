@@ -2,8 +2,6 @@ This page lists the available tools for the microbiome R package.
 Ensure that you have [updated to the latest version](update)!
 Kindly report any problems to [the admins](contact).
 
-
-
 ## Data preprocessing and I/O
 [Extract and preprocess data from MySQL database](profiling)  
 [Read preprocessed data](reading)
