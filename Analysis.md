@@ -22,3 +22,7 @@ Kindly report any problems to [the admins](contact).
 [General visualization routines](visualization)  
 [Experimental code](experimental)  
 
+## Data
+[Description of data formats](data)
+[Generate the toy data](data)
+

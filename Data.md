@@ -14,8 +14,7 @@ print(head(metadata.simulated)) \# Check first metadata entries
 
 The metadata needs to contain the following fields: sampleID, subjectID, group, and time. Additional fields, such as age, gender, diet, etc. can be included. To create your own metadata, define the data.frame as follows:
 
-<pre><code>
-N <- ncol(genus.matrix.log10.simulated)
+<pre><code>N <- ncol(genus.matrix.log10.simulated)
 data("toydata-hitchip") \# Load simulated data
 metadata.simulated <- data.frame(list(
               sampleID = colnames(oligo.matrix.nolog.simulated),
@@ -28,3 +27,13 @@ metadata.simulated <- data.frame(list(
 </pre></code>
 
 We can also add functions to read metadata directly from a text file. Kindly provide an example data set, and we will work it out :-)
+
+### Generating simulated data
+
+The simulated data for the package can be generated as follows:
+
+<pre><code>library(microbiome)
+data("toydata-hitchip")
+data("phylogeny") 
+output.file <- GenerateSimulatedData(oligo.matrix.nolog.simulated, phylogeny.info, output.file = "toydata-hitchip.rda")
+</pre></code>
