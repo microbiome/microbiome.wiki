@@ -1,4 +1,6 @@
-This page lists the available tools for the microbiome R package. Make sure you have [updated to the latest version](update)!
+This page lists the available tools for the microbiome R package. 
+Ensure that you have [updated to the latest version](update)!
+Kindly report any problems to [the admins](contact).
 
 
 
