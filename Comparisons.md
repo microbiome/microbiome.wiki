@@ -26,9 +26,14 @@ pval <- check.wilcoxon(fnam = "mypath/L2-sum.tab", p.adjust.method = "BH")
 More flexibility and further options are available through command line. Modify the function arguments as needed:
 
 <pre><code>\# Specify the groups (for paired test: check that the paired values are in the same order in both groups)
-group1 <- colnames(genus.matrix.log10.simulated)[1:3] 
-group2 <- colnames(genus.matrix.log10.simulated)[4:6]  
-\# Run Wilcoxon test for each phylotype (paired: TRUE/FALSE)
+groups <- list(group1 = colnames(genus.matrix.log10.simulated)[1:3],
+       	       group2 = colnames(genus.matrix.log10.simulated)[4:6])
+\# Alternatively, read metadata from file. See
+\# https://github.com/microbiome/microbiome/wiki/reading for details
+\# groups <- lapply(split(metadata.simulated, metadata.simulated$group), function (x) {as.character(x$sampleID)})
+\# Run Wilcoxon test for each phylotype between groups 1 and 2 (paired: TRUE/FALSE)
+group1 <- groups[[1]]
+group2 <- groups[[2]]
 pval <- apply(genus.matrix.log10.simulated, 1, function (x) {wilcox.test(x[group1], x[group2], paired = FALSE)$p.value})  
 \# Get false discovery rates (FDR); see help(p.adjust) for further options; defaults to Benjamini-Hochberg fdr
 pval.adj <- p.adjust(pval, method = "fdr")  

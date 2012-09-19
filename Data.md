@@ -1,10 +1,11 @@
 ## Description of data formats
 
+This page shows how to define data matrices within R. To read data from files, see [this page](reading).
+
+
 ### Sample metadata
 
-If you provide sample metadata in the standard format described below, you will have easier access to many [analysis tools](analysis).
-
-Sample metadata is provided as data.frame, as in the simulated example:
+If you provide sample metadata in the standard format described below, you will have easier access to many [analysis tools](analysis). Sample metadata can be defined provided as data.frame, as in the simulated example:
 
 <pre><code>library(microbiome)
 data("toydata-hitchip") \# Load simulated data
