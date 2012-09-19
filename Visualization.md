@@ -40,6 +40,7 @@ print(p)
 Plot a Motion Chart using googleVis package. Pay attention to the instruction details below, otherwise the example won't work.
 
 <pre><code>library(microbiome)
+\# Load example data
 data("toydata-hitchip")
 df <- cbind(metadata.simulated, t(genus.matrix.log10.simulated))
 df$constant <- rep(1, nrow(df))
@@ -50,7 +51,7 @@ df[i] <- lapply(df[i], as.character)
 \# use install.packages("googleVis") to install the library if needed
 library(googleVis)  
 \# Form a motion chart from example data
-\# NOTE: the data set ('Fruits' in this example) must be given as data.frame
+\# NOTE: the data set must be given as data.frame
 \# which can contain NUMERIC and CHARACTER fields
 \# (NO FACTORS, NOR LOGICAL variables!).
 \# The FIRST FOUR FIELDS must be provided in the following order:
