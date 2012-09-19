@@ -23,6 +23,6 @@ Kindly report any problems to [the admins](contact).
 [Experimental code](experimental)  
 
 ## Data
-[Description of data formats](data)
+[Description of data formats](data)  
 [Generate the toy data](data)
 

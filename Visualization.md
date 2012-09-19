@@ -37,18 +37,30 @@ print(p)
 
 ### Interactive motioncharts
 
-Experimental instructions, to be polished:
+Plot a Motion Chart using googleVis package. Pay attention to the instruction details below, otherwise the example won't work.
 
 <pre><code>library(microbiome)
+data("toydata-hitchip")
 df <- cbind(metadata.simulated, t(genus.matrix.log10.simulated))
 df$constant <- rep(1, nrow(df))
 i <- sapply(df, is.factor); 
 df[i] <- lapply(df[i], as.character)  
-\# Plot a Motion Chart using googleVis -package
-library(googleVis)
-mchart <- gvisMotionChart(df, idvar="sampleID", timevar="constant")  
-\# Plot immediately (opens in browser)
+\# Plot a Motion Chart using googleVis - package
+\# Note: requires flash and internet connection
+\# use install.packages("googleVis") to install the library if needed
+library(googleVis)  
+\# Form a motion chart from example data
+\# NOTE: the data set ('Fruits' in this example) must be given as data.frame
+\# which can contain NUMERIC and CHARACTER fields
+\# (NO FACTORS, NOR LOGICAL variables!).
+\# The FIRST FOUR FIELDS must be provided in the following order:
+\# idvar, timevar, two numeric fields, then any number of numeric and character fields
+\# See help(gvisMotionChart) for details
+mchart <- gvisMotionChart(df, idvar = "sampleID", timevar = "constant")  
+\# Plot immediately (opens in browser, requires flash)
 plot(mchart)  
 \# Save as html (needs javascript to open!) 
+\# NOTE: html file viewing does not work locally - store the html file on server and view through internet
 print(mchart, file="~/MotionChart.html")
 </pre></code>
+
