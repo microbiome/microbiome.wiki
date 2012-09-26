@@ -18,9 +18,18 @@ write.table(diversity.table, file = paste(output.dir, "/DiversityTable.tab", sep
 
 Produce diversity boxplot for your selected sample groups (NOTE: colors and sample groups are specified before function call):
 
-<pre><code>col.list <- c(Group1 = "black", Group2 = "gray")
+<pre><code>library(microbiome)
+data("toydata-hitchip")
+\# Define sample groups
+\# Alternatively, read metadata from file. See
+\# https://github.com/microbiome/microbiome/wiki/reading for details
+\# sample.groups <- metadata.simulated$group
 sample.groups <- list(Group1 = rownames(diversity.table)[1:3], 
 	      	      Group2 = rownames(diversity.table)[4:6])
+\# Define colors for each sample group
+col.list <- gray(seq(0, 1, length = length(sample.groups))
+names(col.list) <- names(sample.groups)
+\# Plot diversity boxplots
 sample.groups <- diversity.boxplot(diversity.table, diversity.index = "invsimpson",
 	      	 	col.list = col.list, sample.groups = sample.groups)
 </pre></code>

@@ -1,4 +1,6 @@
-This page lists the available tools for the microbiome R package:
+This page lists the available tools for the microbiome R package. 
+Ensure that you have [updated to the latest version](update)! For full function documentation, see [manpages](http://microbiome.github.com/staticdocs/).
+Kindly report any problems to [the admins](contact).
 
 ## Data preprocessing and I/O
 [Extract and preprocess data from MySQL database](profiling)  
@@ -19,4 +21,8 @@ This page lists the available tools for the microbiome R package:
 [Utilities](utilities)  
 [General visualization routines](visualization)  
 [Experimental code](experimental)  
+
+## Data
+[Description of data formats](data)  
+[Generate the toy data](data)
 

@@ -7,9 +7,11 @@ required! - readily available in WUR system)
 [RTools](http://cran.r-project.org/bin/windows/Rtools/) (version 215;
 this is already installed in WUR R-2.15.1 version)
   1. Open R
-  1. Install Bioconductor dependencies from the Tools panel, or with the following commands in R:
+  1. Install dependencies from the Tools panel, or with the following commands in R:
 <pre><code>source("http://www.bioconductor.org/biocLite.R")
-biocLite(c("affy", "limma", "preprocessCore", "qvalue", "RPA"))  
+biocLite(c("affy", "limma", "preprocessCore", "qvalue", "RPA"))
+install.packages("NMF", repos="http://R-Forge.R-project.org")
+install.packages(c("registry", "gridBase"))
 </pre></code>
   1. If some of these installations fail, ensure from the tools panel that you have access to CRAN, Bioconductor and RForge repositories, then return to previous step. 
   1. Install microbiome package from GitHub by giving the following installation commands in R:
@@ -20,9 +22,6 @@ library(devtools)
 \# Install the microbiome package
 install_github(repo = "microbiome", username = "microbiome")
 </pre></code>
-  1. If step 7 fails, you can still try manual installation: download [zipfile](https://github.com/microbiome/microbiome/zipball/master), extract the archive and use 
-<pre><code>install.packages("path.to.package.archive/", type = "source", repos = NULL)</pre></code>
-  1. If the step 8 fails due to missing dependencies, install the dependencies manually, then return to step 8.
   1. Test installation by loading the microbiome package in R
 <pre><code>library("microbiome")</pre></code>
   1. Try out [examples with simulated data](analysis)

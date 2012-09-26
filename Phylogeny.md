@@ -7,6 +7,9 @@ Examples with simulated data. See [read.profiling](reading) to use your own data
 library(microbiome)  
 \# Load phylogeny.info
 data("phylogeny")  
+\# Find species that correspond to L2 Atopobium group
+\# Change the options to have mapping between different taxonomic levels
+levelmap("Atopobium", level.from = "L2", level.to = "species", phylogeny.info = phylogeny.info)  
 \# Generate random list of 10 species
 \# (random list -> most likely no enrichments)
 mylist <- sample(phylogeny.info$species, 10)   
