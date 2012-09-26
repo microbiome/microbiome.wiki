@@ -30,3 +30,14 @@ p <- p + xlab("Age (y)") + ylab("HITChip Signal") + opts(axis.title.x = theme_te
 print(p)
 </pre></code>
 
+
+
+### Histogram, density, and latent class estimates
+
+<pre><code>library(microbiome)
+data("toydata-hitchip")
+phylotype <- "Leminorella"
+vec <- genus.matrix.log10.simulated[phylotype, ]
+PhyloPlot(vec, title.text = phylotype, xlab.text = "HITChip signal")
+</pre></code>
+
