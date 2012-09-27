@@ -17,7 +17,7 @@ pval <- check.wilcoxon(genus.matrix.log10.simulated, p.adjust.method = "BH")
 \# Same, but click your way to the file through GUI
 pval <- check.wilcoxon(fnam = NULL, p.adjust.method = "BH")  
 \# Same, but specify file in function arguments
-pval <- check.wilcoxon(fnam = "mypath/L2-sum.tab", p.adjust.method = "BH")  
+pval <- check.wilcoxon(fnam = "mypath/L2-nmf.tab", p.adjust.method = "BH")  
 </pre></code>
 
 
