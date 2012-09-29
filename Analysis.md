@@ -1,5 +1,5 @@
 This page lists the available tools for the microbiome R package. 
-Ensure that you have [updated to the latest version](update)!
+Ensure that you have [updated to the latest version](update)! For full function documentation, see [manpages](http://microbiome.github.com/staticdocs/).
 Kindly report any problems to [the admins](contact).
 
 ## Data preprocessing and I/O
