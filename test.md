@@ -18,7 +18,7 @@ Read the JSON data file
 
 
 ```r
-plot(c(1, 2, 3))
+qplot(c(1, 2, 3))
 ```
 
 ![plot of chunk word_vs_time](figure/word_vs_time.png) 
