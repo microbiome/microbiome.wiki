@@ -58,7 +58,7 @@ write.table(diversity.table, file = paste(output.dir, "/DiversityTable.tab", sep
 data("toydata-hitchip")  
 \# NOTE: estimate relative abundancies for phylotypes based on  absolute-scale data for diversity calculations (no logarithm!)
 my.data <- oligo.matrix.nolog.simulated  
-rel <- relative.abundancies(my.data, det.th = NULL)
+rel <- relative.abundance(my.data, det.th = NULL)
 </pre></code>
 
 
