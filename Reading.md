@@ -47,12 +47,14 @@ with the correct choices.
 library(microbiome)  
 \# Read your desired data file using the GUI
 genus.matrix.log10 <- read.profiling(log10 = TRUE)  
-\# Same but specify the data on command line:
-genus.matrix.log10 <- read.profiling(level = "L2", method = "nmf", data.dir = "profiling.output.directory/", log10 = TRUE)  
+\# Same but specify the data on command line. 
+\# Replace the profiling.output.directory with the directory where your own data is stored.
+profiling.output.directory <- system.file("extdata/", package = "microbiome")
+genus.matrix.log10 <- read.profiling(level = "L2", method = "rpa", data.dir = profiling.output.directory, log10 = TRUE)  
 \# Oligo level data in original domain: specifying the data directory on command line
-oligo.matrix.nolog <- read.profiling(level = "oligo", data.dir = "profiling.output.directory/", log10 = FALSE)  
+oligo.matrix.nolog <- read.profiling(level = "oligo", data.dir = profiling.output.directory, log10 = FALSE)  
 \# Oligo-phylogeny mapping table
-phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = "profiling.output.directory/")
+phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = profiling.output.directory)
 </pre></code>
 
 
