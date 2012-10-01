@@ -29,7 +29,7 @@ metadata.simulated <- read.csv(metadata.example.file, sep = "\t", as.is = TRUE)
 The following examples show how to read preprocessed H/M/PitChip data
 from [run.profiling.script](profiling) output directory into R.  The
 examples assume that you have produced the
-'profiling.output.directory' output directory on the shared MySQL
+'data.directory' output directory on the shared MySQL
 database computer using [run.profiling.script](profiling). Copy this
 output directory on your own computer to carry out [further
 analysis](analysis). The examples below demonstrate how to read
@@ -45,13 +45,13 @@ library(microbiome)
 \# Read your desired data file using the GUI
 genus.matrix.log10 <- read.profiling(log10 = TRUE)  
 \# Same but specify the data on command line. 
-\# Replace the profiling.output.directory with the directory where your own data is stored.
-profiling.output.directory <- system.file("extdata/", package = "microbiome")
-genus.matrix.log10 <- read.profiling(level = "L2", method = "rpa", data.dir = profiling.output.directory, log10 = TRUE)  
+\# Replace the data.directory with the directory where your own data is stored.
+data.directory <- system.file("extdata/", package = "microbiome")
+genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", data.dir = data.directory, log10 = TRUE)  
 \# Oligo level data in original domain: specifying the data directory on command line
-oligo.matrix.nolog <- read.profiling(level = "oligo", data.dir = profiling.output.directory, log10 = FALSE)  
+oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", data.dir = data.directory, log10 = FALSE)  
 \# Oligo-phylogeny mapping table
-phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = profiling.output.directory)
+phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.directory)
 </pre></code>
 
 
@@ -60,11 +60,11 @@ phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = profiling.
 <pre><code>\# Load the package
 library(microbiome)  
 \# Read L2 sum in log10
-L2.log10 <- read.profiling(level = "L2", method = "sum", data.dir = "profiling.output.directory/", log10 = TRUE)  
+L2.log10 <- read.profiling(level = "L2", method = "sum", data.dir = "data.directory/", log10 = TRUE)  
 \# Read species ave in log10
-L2.log10 <- read.profiling(level = "species", method = "ave", data.dir = "profiling.output.directory/", log10 = TRUE)  
+L2.log10 <- read.profiling(level = "species", method = "ave", data.dir = "data.directory/", log10 = TRUE)  
 \# Oligo level data in original domain
-oligo.nolog <- read.profiling(level = "oligo", data.dir = "profiling.output.directory/", log10 = FALSE)  
+oligo.nolog <- read.profiling(level = "oligo", data.dir = "data.directory/", log10 = FALSE)  
 </pre></code>
 
 

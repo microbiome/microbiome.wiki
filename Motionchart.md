@@ -5,7 +5,11 @@ Plot a Motion Chart using googleVis package. Pay attention to the instruction de
 <pre><code>library(microbiome)  
 \# Load simulated example data. To use your own data, check howto at:
 \# https://github.com/microbiome/microbiome/wiki/reading
-data("toydata-hitchip")
+data.directory <- system.file("extdata/", package = "microbiome")
+metadata.example.file <- paste(data.directory, "/metadata.tab", sep = "")
+metadata.simulated <- read.csv(metadata.example.file, sep = "\t", as.is = TRUE)
+genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", data.dir = data.directory, log10 = TRUE)  
+\# Combine phylotype profiling data and sample metadata
 df <- cbind(metadata.simulated, t(genus.matrix.log10.simulated))  
 \# Plot a Motion Chart using googleVis - package
 \# Note: requires flash and internet connection

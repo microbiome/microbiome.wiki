@@ -13,7 +13,9 @@
 ### Split data into training and test samples
 
 <pre><code>library(microbiome)
-data("toydata-hitchip")
+data.directory <- system.file("extdata/", package = "microbiome")
+metadata.example.file <- paste(data.directory, "/metadata.tab", sep = "")
+metadata.simulated <- read.csv(metadata.example.file, sep = "\t", as.is = TRUE)
 splitted.data <- pick.training.samples(metadata.simulated, training.fraction = 0.80, rseed = 1463)
 </pre></code>
 

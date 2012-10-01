@@ -10,8 +10,9 @@ Compare two sample groups and return adjusted p-values for each phylotype. This 
 
 <pre><code>\# Load the package
 library(microbiome)  
-\# Load simulated data (including genus.matrix.log10.simulated)
-data("toydata-hitchip")  
+\# Load simulated data 
+data.directory <- system.file("extdata/", package = "microbiome")
+genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", data.dir = data.directory, log10 = TRUE)  
 \# Calculate Wilcoxon test without p-value correction 
 pval.raw <- check.wilcoxon(genus.matrix.log10.simulated, p.adjust.method = NULL)  
 \# Calculate Wilcoxon test with BH p-value correction for genus.matrix

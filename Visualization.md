@@ -9,7 +9,8 @@
 Project high-dimensional data on two-dimensional plane by various methods including PCA, MDS, Sammons mapping etc. (for visualization purposes; see help(project.data) for details):  
 
 <pre><code>library(microbiome)
-data("toydata-hitchip") \# genus.matrix.log10.simulated: L2 vs. samples
+data.directory <- system.file("extdata/", package = "microbiome")
+genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", data.dir = data.directory, log10 = TRUE)  
 \# Note: transpose the data matrix into samples x features
 proj <- project.data(t(genus.matrix.log10.simulated), type = "MDS.nonmetric")
 \# Plot the projection
@@ -40,9 +41,7 @@ print(p)
 
 ### Histogram, density, and latent class estimates
 
-<pre><code>library(microbiome)
-data("toydata-hitchip")
-phylotype <- "Leminorella"
+<pre><code>phylotype <- "Leminorella"
 vec <- genus.matrix.log10.simulated[phylotype, ]
 PhyloPlot(vec, title.text = phylotype, xlab.text = "HITChip signal")
 </pre></code>

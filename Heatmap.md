@@ -5,7 +5,8 @@ Examples with simulated data. See [read.profiling](reading) to use your own data
 ### General-purpose matrix heatmap
 
 <pre><code>library(microbiome)
-data("toydata-hitchip") \# get genus.matrix.log10.simulated
+data.directory <- system.file("extdata/", package = "microbiome")
+genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", data.dir = data.directory, log10 = TRUE)  
 tmp <- PlotMatrix(genus.matrix.log10.simulated, type = "twoway")
 </pre></code>
 
@@ -15,9 +16,12 @@ tmp <- PlotMatrix(genus.matrix.log10.simulated, type = "twoway")
 Reproduce and modify the oligo heatmap of the [run.profiling.script](profiling). Plots heatmap of the oligo profiles together with phylotype groups and sample clusters. Reload and plot preprocessed data from the [run.profiling.script](profiling) by using the [read.profiling](reading) function, assuming you have stored the output in directory "datadirectory/". 
 
 <pre><code>library(microbiome)
-data("toydata-hitchip") \# oligo.matrix.nolog.simulated
-\# Get phylogeny.info
-data("phylogeny")  
+\# Define data directory (here: simulated data directory)
+data.directory <- system.file("extdata/", package = "microbiome")
+\# Oligo level data in original domain: specifying the data directory on command line
+oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", data.dir = data.directory, log10 = FALSE)  
+\# Oligo-phylogeny mapping table
+phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.directory)
 \# This will store the image in the file: oligoprofileClustering.png
 ppcm <- 150
 png(filename = "oligoprofileClustering.png", 

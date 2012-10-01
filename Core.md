@@ -3,7 +3,8 @@ Examples on determining the common core microbiota for the given profiling data 
 ### Determine the core ('blanket analysis')
 
 <pre><code>library(microbiome)
-data("toydata-hitchip") \# genus.matrix.log10.simulated
+data.directory <- system.file("extdata/", package = "microbiome")
+genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", data.dir = data.directory, log10 = TRUE)  
 core <- createCore(genus.matrix.log10.simulated, I.thr = 1.8)
 </pre></code>
 

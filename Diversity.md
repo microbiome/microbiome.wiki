@@ -3,7 +3,8 @@
 Alternative ways to estimate diversity, richness, and evenness for the samples (NOTE: oligo.matrix must be in absolute scale, not log10!). Examples with simulated data. See [read.profiling](reading) to use your own data files:
 
 <pre><code>library(microbiome)
-data("toydata-hitchip")  
+data.directory <- system.file("extdata/", package = "microbiome")
+oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", data.dir = profiling.output.directory, log10 = FALSE)  			    	
 \# NOTE: use absolute-scale data for diversity calculations (no logarithm!)
 my.data <- oligo.matrix.nolog.simulated  
 \# This will return a samples x indices table with richness, evenness and diversity collected in one table
@@ -19,11 +20,7 @@ ev <- evenness(my.data, det.th = NULL)
 
 Produce diversity boxplot for your selected sample groups (NOTE: colors and sample groups are specified before function call):
 
-<pre><code>library(microbiome)
-data("toydata-hitchip")  
-\# NOTE: use absolute-scale data for diversity calculations (no logarithm!)
-my.data <- oligo.matrix.nolog.simulated  
-\# Define sample groups
+<pre><code>\# Define sample groups 
 \# Alternatively, read metadata from file. See
 \# https://github.com/microbiome/microbiome/wiki/reading for details
 \# sample.groups <- metadata.simulated$group
@@ -54,10 +51,7 @@ write.table(diversity.table, file = paste(output.dir, "/DiversityTable.tab", sep
 
 ### Estimating relative abundancies
 
-<pre><code>library(microbiome)
-data("toydata-hitchip")  
-\# NOTE: estimate relative abundancies for phylotypes based on  absolute-scale data for diversity calculations (no logarithm!)
-my.data <- oligo.matrix.nolog.simulated  
+<pre><code>\# NOTE: estimate relative abundancies for phylotypes based on  absolute-scale data for diversity calculations (no logarithm!)
 rel <- relative.abundance(my.data, det.th = NULL)
 </pre></code>
 

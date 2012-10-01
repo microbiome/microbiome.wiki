@@ -17,9 +17,9 @@ print(head(metadata.simulated)) \# Check first metadata entries
 The metadata needs to contain the following fields: sampleID, subjectID, group, and time. Additional fields, such as age, gender, diet, etc. can be included. To create your own metadata, define the data.frame. Here we show an example with the simulated data:
 
 <pre><code>\# Define data directory where the files can be found
-profiling.output.directory <- system.file("extdata/", package = "microbiome")  
+data.directory <- system.file("extdata/", package = "microbiome")  
 \# Read logarithmized L2-nmf data (phylotypes vs. samples):
-genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "nmf", data.dir = profiling.output.directory, log10 = TRUE)  
+genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "nmf", data.dir = data.directory, log10 = TRUE)  
 \# Determine sample size
 N <- ncol(genus.matrix.log10.simulated)
 \# Create some random sample information for the metadata
@@ -37,15 +37,12 @@ We can also add functions to read metadata directly from a text file. Kindly pro
 
 ### Generating simulated data
 
-The simulated data for the package can be generated as follows:
-
+The simulated data for the package is generated into a given output directory as follows:
 <pre><code>library(microbiome)
-data.directory <- system.file("extdata/", package = "microbiome")
-metadata.example.file <- paste(data.directory, "/metadata.tab", sep = "")
-metadata.simulated <- read.csv(metadata.example.file, sep = "\t", as.is = TRUE)
-genus.matrix.log10 <- read.profiling(level = "L2", method = "rpa", data.dir = profiling.output.directory, log10 = TRUE)  
-oligo.matrix.nolog <- read.profiling(level = "oligo", data.dir = profiling.output.directory, log10 = FALSE)  
-phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = profiling.output.directory)
-output.file <- GenerateSimulatedData(oligo.matrix.nolog.simulated, phylogeny.info, output.file = "toydata-hitchip.rda")
+output.dir <- GenerateSimulatedData(output.dir = ".")
+</pre></code>
+
+The output files are available as part of this package. Check the data directory as follows:
+<pre><code>print(system.file("extdata/", package = "microbiome"))
 </pre></code>
 
