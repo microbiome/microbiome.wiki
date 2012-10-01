@@ -49,6 +49,20 @@ write.table(diversity.table, file = paste(output.dir, "/DiversityTable.tab", sep
 </pre></code>
 
 
+### Phylotype-specific diversity tables
+
+Retrieve phylotypes x samples table which presents diversity within each higher-level taxonomic category for each sample.
+
+<pre><code>library(microbiome)
+\# Read oligo-level data
+data.directory <- system.file("extdata/", package = "microbiome")
+oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", data.dir = profiling.output.directory, log10 = FALSE)  			    	
+\# Read mappings between taxonomic levels
+phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.directory)
+\# Produce phylotypes vs. samples diversity table
+divtab <- diversity.table(oligo.matrix.nolog.simulated, phylogeny.info, level.from = "L1", level.to = "oligo", diversity.index = "shannon") 
+</pre></code>
+
 ### Estimating relative abundancies
 
 <pre><code>\# NOTE: estimate relative abundancies for phylotypes based on  absolute-scale data for diversity calculations (no logarithm!)
