@@ -5,25 +5,22 @@ The ready-made example data contains the following elements to test the examples
  * oligo-level data matrix: oligo.matrix.nolog.simulated
  * L2 data matrix: genus.matrix.log10.simulated
 
-To load the simulated example data, type in R:
-<pre><code>library(microbiome)
-data("toydata-hitchip")
-</pre></code>
+The files are located through the microbiome package. The examples below show how to read these example files. To use your own files, just replace the file paths accordingly.
 
 
 ## Read metadata from file
 
 An easy way to provide sample metadata is to create a tab-separated 
 metadata file. You can create the file in Excel, for instance, then export 
-to tab-separated csv format. If you wish to benefit from ready-made analysis tools, you should use standard field names that the tools can recognize. The standard (and self-explanatory) field names include 'sampleID', 'time', 'subjectID', 'group', 'gender', 'diet', 'age'. In addition, you can include further fields and name them freely. See this [example file](https://raw.github.com/microbiome/microbiome/master/inst/extdata/metadata.tab). The example file can be read from the microbiome package with:
+to tab-separated csv format. If you wish to benefit from ready-made analysis tools, you should use standard field names that the tools can recognize. The standard (and self-explanatory) field names include 'sampleID', 'time', 'subjectID', 'group', 'gender', 'diet', 'age'. In addition, you can include further fields and name them freely. See this [example file](https://raw.github.com/microbiome/microbiome/master/inst/extdata/metadata.tab). 
+
+The example metadata file can be read from the microbiome package with:
 
 <pre><code>library(microbiome)
-metadata.simulated <- read.csv(system.file("extdata", "metadata.tab", package = "microbiome"), sep = "\t", as.is = TRUE)
-</pre></code>
-
-Or directly from the file path with:
-<pre><code>library(microbiome)
-metadata.simulated <- read.csv("metadata.tab", sep = "\t", as.is = TRUE)
+\# Path to example data. You can replace this with your own directory.
+data.directory <- system.file("extdata/", package = "microbiome")
+metadata.example.file <- paste(data.directory, "/metadata.tab", sep = "")
+metadata.simulated <- read.csv(metadata.example.file, sep = "\t", as.is = TRUE)
 </pre></code>
 
 
