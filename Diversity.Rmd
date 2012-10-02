@@ -2,7 +2,7 @@
 
 Alternative ways to estimate diversity, richness, and evenness for the samples (NOTE: oligo.matrix must be in absolute scale, not log10!). Examples with simulated data. See [read.profiling](reading) to use your own data files:
 
-```{r example}
+```{r example, warning=FALSE}
 library(microbiome)
 data.directory <- system.file("extdata/", package = "microbiome")
 oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", 
@@ -26,7 +26,7 @@ ev <- evenness(my.data, det.th = NULL)
 
 Produce diversity boxplot for your selected sample groups (NOTE: colors and sample groups are specified before function call):
 
-```{r example2}
+```{r example2, warning=FALSE}
 # Define sample groups 
 # Alternatively, read metadata from file. See
 # https://github.com/microbiome/microbiome/wiki/reading for details
@@ -46,7 +46,7 @@ diversity.table <- res$diversity.table
 
 Saving image into PDF file:
 
-```{r example3}
+```{r example3, warning=FALSE, message=FALSE}
 output.dir <- "./"
 pdf(paste(output.dir, "/diversityboxplot.pdf", sep=""))
 res <- diversity.boxplot(my.data, sample.groups, diversity.index = "shannon")
@@ -56,7 +56,7 @@ dev.off()
 
 Writing diversity table into file:
 
-```{r example4}
+```{r example4, warning=FALSE}
 output.dir <- "./"
 write.table(diversity.table,
 	file = paste(output.dir, "/DiversityTable.tab", sep=""), sep = "\t")

@@ -15,33 +15,11 @@ my.data <- oligo.matrix.nolog.simulated
 # This will return a samples x indices table with richness, evenness and
 # diversity collected in one table
 diversity.table <- estimate.diversity(my.data, diversity.index = "shannon")
-```
-
-```
-## Warning: Applying detection threshold at 0.8 quantile: 232.026771597465
-```
-
-```
-## Warning: Applying detection threshold at 0.8 quantile: 232.026771597465
-```
-
-```r
 
 # Estimate richness, evenness, and diversity separately
 di <- diversity(my.data, diversity.index = "shannon")
 ri <- richness(my.data, det.th = NULL)
-```
-
-```
-## Warning: Applying detection threshold at 0.8 quantile: 232.026771597465
-```
-
-```r
 ev <- evenness(my.data, det.th = NULL)
-```
-
-```
-## Warning: Applying detection threshold at 0.8 quantile: 232.026771597465
 ```
 
 
@@ -63,14 +41,6 @@ sample.groups$Group2 <- colnames(my.data)[4:6]
 res <- diversity.boxplot(my.data, sample.groups, diversity.index = "shannon")
 ```
 
-```
-## Warning: Applying detection threshold at 0.8 quantile: 232.026771597465
-```
-
-```
-## Warning: Applying detection threshold at 0.8 quantile: 232.026771597465
-```
-
 ![plot of chunk example2](figure/example2.png) 
 
 ```r
@@ -89,17 +59,6 @@ Saving image into PDF file:
 output.dir <- "./"
 pdf(paste(output.dir, "/diversityboxplot.pdf", sep = ""))
 res <- diversity.boxplot(my.data, sample.groups, diversity.index = "shannon")
-```
-
-```
-## Warning: Applying detection threshold at 0.8 quantile: 232.026771597465
-```
-
-```
-## Warning: Applying detection threshold at 0.8 quantile: 232.026771597465
-```
-
-```r
 diversity.table <- res$diversity.table
 dev.off()
 ```
