@@ -22,12 +22,18 @@ pval.raw <- check.wilcoxon(genus.matrix.log10.simulated, p.adjust.method = NULL)
 
 # Calculate Wilcoxon test with BH p-value correction for genus.matrix
 pval <- check.wilcoxon(genus.matrix.log10.simulated, p.adjust.method = "BH")  
+```
 
+```{r GUIexample, eval=FALSE}
 # Same, but click your way to the file through GUI
 pval <- check.wilcoxon(fnam = NULL, p.adjust.method = "BH")  
+```
 
+```{r CLexample}
 # Same, but specify file in function arguments
-pval <- check.wilcoxon(fnam = "mypath/L2-nmf.tab", p.adjust.method = "BH")  
+data.directory <- system.file("extdata/", package = "microbiome")
+my.file <- paste(data.directory, "L2-nmf.tab", sep = "/")
+pval <- check.wilcoxon(fnam = my.file, p.adjust.method = "BH")  
 ```
 
 ### Command line examples
