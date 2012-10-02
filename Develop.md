@@ -39,4 +39,5 @@ Instructions for building the R package tarball, assuming that the package struc
 1. Install the package
 <pre><code>install("pkg")</pre></code>
 
+When ready: add, commit and push to git master repository.
 

@@ -46,13 +46,6 @@ data.directory <- system.file("extdata/", package = "microbiome")
 # Read logarithmized L2-nmf data (phylotypes vs. samples):
 genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "nmf", 
     data.dir = data.directory, log10 = TRUE)
-```
-
-```
-## Logarithmizing the data
-```
-
-```r
 
 # Determine sample size
 N <- ncol(genus.matrix.log10.simulated)

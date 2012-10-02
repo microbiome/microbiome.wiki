@@ -27,7 +27,7 @@ print(head(metadata.simulated))
 The metadata needs to contain the following fields: sampleID, subjectID, group, and time. Additional fields, such as age, gender, diet, etc. can be included. To create your own metadata, define the data.frame. Here we show an example with the simulated data:
 
 
-```{r data2}
+```{r data2, message=FALSE}
 # Define data directory where the files can be found
 data.directory <- system.file("extdata/", package = "microbiome")  
 
