@@ -50,10 +50,6 @@ my.file <- paste(data.directory, "L2-nmf.tab", sep = "/")
 pval <- check.wilcoxon(fnam = my.file, p.adjust.method = "BH")
 ```
 
-```
-## Error: not enough (finite) 'x' observations
-```
-
 
 ### Command line examples
 

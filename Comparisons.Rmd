@@ -31,7 +31,7 @@ pval <- check.wilcoxon(genus.matrix.log10.simulated, p.adjust.method = "BH")
 pval <- check.wilcoxon(fnam = NULL, p.adjust.method = "BH")  
 ```
 
-```{r CLexample}
+```{r CLexample, eval=FALSE}
 # Same, but specify file in function arguments
 data.directory <- system.file("extdata/", package = "microbiome")
 my.file <- paste(data.directory, "L2-nmf.tab", sep = "/")
