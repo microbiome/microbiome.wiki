@@ -2,7 +2,7 @@
 
 Calculate, visualize, and save hierarchical clustering image. Examples with simulated data; see [read.profiling](reading) for how to read oligo-level data from your selected data directory.
 
-```{r example, message=FALSE, fig.width=8, fig.heigth=8}
+```{r example, message=FALSE, warning=FALSE, fig.width=8, fig.heigth=8}
 # Load the package
 library(microbiome)  
 # Load simulated oligo-level data:
