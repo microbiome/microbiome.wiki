@@ -2,23 +2,50 @@ Examples on determining the common core microbiota for the given profiling data 
 
 ### Determine the core ('blanket analysis')
 
-<pre><code>library(microbiome)
+
+```r
+library(microbiome)
 data.directory <- system.file("extdata/", package = "microbiome")
-genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", data.dir = data.directory, log10 = TRUE)  
+genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", 
+    data.dir = data.directory, log10 = TRUE)
+```
+
+```
+## Logarithmizing the data
+```
+
+```r
 core <- createCore(genus.matrix.log10.simulated, I.thr = 1.8)
-</pre></code>
+```
+
 
 ### Visualize the core
 
-<pre><code>\# Core 3D visualization
-pdf("Core3D_example.pdf")
+
+```r
+# Core 3D visualization
 Core3D(core)
-dev.off()  
-\# Core 2D visualization
-pdf("Core2D_example.pdf")
+```
+
+![plot of chunk coreexample2](figure/coreexample21.png) 
+
+```
+## NULL
+```
+
+```r
+
+# Core 2D visualization
 Core2D(core, colnum = 3)
-dev.off()
-</pre></code>
+```
+
+![plot of chunk coreexample2](figure/coreexample22.png) 
+
+```
+## NULL
+```
+
+
 
 
 <!--

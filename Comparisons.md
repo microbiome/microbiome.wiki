@@ -73,6 +73,7 @@ group2 <- groups[[2]]
 pval <- apply(genus.matrix.log10.simulated, 1, function(x) {
     wilcox.test(x[group1], x[group2], paired = FALSE)$p.value
 })
+
 # Get false discovery rates (FDR); see help(p.adjust) for further options;
 # defaults to Benjamini-Hochberg fdr
 pval.adj <- p.adjust(pval, method = "fdr")
