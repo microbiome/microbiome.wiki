@@ -59,7 +59,9 @@ More flexibility and further options are available through command line. Modify 
 ```r
 # Specify the groups (for paired test: check that the paired values are in
 # the same order in both groups)
-groups <- list(group1 = colnames(genus.matrix.log10.simulated)[1:3], group2 = colnames(genus.matrix.log10.simulated)[4:6])
+groups <- list()
+groups[["group1"]] <- colnames(genus.matrix.log10.simulated)[1:3]
+groups[["group2"]] <- colnames(genus.matrix.log10.simulated)[4:6]
 
 # Alternatively, read metadata from file. See
 # https://github.com/microbiome/microbiome/wiki/reading for details groups
@@ -80,7 +82,11 @@ o <- order(pval)
 
 # Arrange ordered results into table
 tab <- cbind(p.value = pval[o], FDR = pval.adj[o])
+```
 
+
+
+```r
 # Investigate the results
 head(tab)
 ```
