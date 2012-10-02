@@ -44,16 +44,6 @@ sample.groups <- res$sample.groups
 diversity.table <- res$diversity.table 
 ```
 
-Saving image into PDF file:
-
-```{r example3, warning=FALSE, message=FALSE}
-output.dir <- "./"
-pdf(paste(output.dir, "/diversityboxplot.pdf", sep=""))
-res <- diversity.boxplot(my.data, sample.groups, diversity.index = "shannon")
-diversity.table <- res$diversity.table 
-dev.off()
-```
-
 Writing diversity table into file:
 
 ```{r example4, warning=FALSE}
