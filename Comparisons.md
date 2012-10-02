@@ -24,24 +24,14 @@ genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa",
 ## Logarithmizing the data
 ```
 
-```r
 
+
+```r
 # Calculate Wilcoxon test without p-value correction
 pval.raw <- check.wilcoxon(genus.matrix.log10.simulated, p.adjust.method = NULL)
-```
-
-```
-## Error: not enough (finite) 'x' observations
-```
-
-```r
 
 # Calculate Wilcoxon test with BH p-value correction for genus.matrix
 pval <- check.wilcoxon(genus.matrix.log10.simulated, p.adjust.method = "BH")
-```
-
-```
-## Error: not enough (finite) 'x' observations
 ```
 
 
