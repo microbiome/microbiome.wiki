@@ -2,7 +2,7 @@
 
 Plot a Motion Chart using googleVis package. Pay attention to the instruction details below, otherwise the example won't work. To try out the examples, first read in the data (metadata.simulated and genus.matrix.log10.simulated - see the instructions [here](reading). Then carry out the analysis:
 
-```{r motionchart-example, fig.width=8, fig.height=8}
+```{r motionchart-example, fig.width=8, fig.height=8, message=FALSE}
 library(microbiome)  
 
 # Load simulated example data. To use your own data, check howto at:

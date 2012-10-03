@@ -13,13 +13,6 @@ metadata.example.file <- paste(data.directory, "/metadata.tab", sep = "")
 metadata.simulated <- read.csv(metadata.example.file, sep = "\t", as.is = TRUE)
 genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", 
     data.dir = data.directory, log10 = TRUE)
-```
-
-```
-## Logarithmizing the data
-```
-
-```r
 
 # Combine phylotype profiling data and sample metadata
 df <- cbind(metadata.simulated, t(genus.matrix.log10.simulated))
@@ -28,32 +21,6 @@ df <- cbind(metadata.simulated, t(genus.matrix.log10.simulated))
 # internet connection use install.packages('googleVis') to install the
 # library if needed
 library(googleVis)
-```
-
-```
-## Loading required package: RJSONIO
-```
-
-```
-## Welcome to googleVis version 0.2.17
-## 
-## Please read the Google API Terms of Use before you use the package:
-## http://code.google.com/apis/terms/index.html
-## 
-## Type ?googleVis to access the overall documentation and
-## vignette('googleVis') for the package vignette. You can execute a demo of
-## the package via: demo(googleVis)
-## 
-## More information is available on the googleVis project web-site:
-## http://code.google.com/p/google-motion-charts-with-r/
-## 
-## Contact: <rvisualisation@gmail.com>
-## 
-## To suppress the this message use:
-## suppressPackageStartupMessages(library(googleVis))
-```
-
-```r
 
 # Form a motion chart from example data NOTE: the data set must be given
 # as data.frame which can contain NUMERIC and CHARACTER fields (NO
@@ -70,14 +37,6 @@ mchart <- gvisMotionChart(df, idvar = "sampleID", timevar = "time")
 
 # Plot immediately (opens in browser, requires flash)
 plot(mchart)
-```
-
-```
-## starting httpd help server ...
-```
-
-```
-## done
 ```
 
 
