@@ -38,19 +38,25 @@ cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode 
 ## pearson/spearman/bicor/mi
 ```
 
+```
+## The following object(s) are masked from 'x (position 3)':
+## 
+##     correlation, qvalue, X1, X2
+```
+
 ```r
 
 print(head(cc))
 ```
 
 ```
-##     X1                                 X2 pearson qvalue
-## 39 age         Clostridium leptum et rel. -0.4756 0.9781
-## 48 age Coprobacillus catenaformis et rel.  0.4603 0.9781
-## 34 age                         Clostridia -0.4072 0.9781
-## 1  age                   Actinomycetaceae -0.3465 0.9781
-## 42 age        Clostridium ramosum et rel. -0.3387 0.9781
-## 79 age                        Leminorella  0.3053 0.9781
+##      X1                                  X2 pearson qvalue
+## 91  age Papillibacter cinnamivorans et rel.  0.4729 0.5996
+## 98  age           Prevotella oralis et rel.  0.4575 0.5996
+## 28  age    Bryantella formatexigens et rel.  0.4501 0.5996
+## 129 age                    Xanthomonadaceae  0.4266 0.5996
+## 31  age      Butyrivibrio crossotus et rel.  0.3961 0.5996
+## 25  age                     Bifidobacterium  0.3709 0.5996
 ```
 
 

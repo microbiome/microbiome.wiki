@@ -19,7 +19,7 @@ dc <- t(centerData(t(L1.log10.simulated)))
 
 # Visualize the data matrix: values less than average are blue; values
 # higher than average are red;
-tmp <- PlotMatrix(dc, type = "twoway")
+tmp <- PlotMatrix(dc, type = "twoway", mar = c(5, 10, 1, 1))
 ```
 
 ![plot of chunk example](figure/example.png) 
