@@ -8,7 +8,7 @@
 
 Project high-dimensional data on two-dimensional plane by various methods including PCA, MDS, Sammons mapping etc. (for visualization purposes; see help(project.data) for details):  
 
-```{r visu-example, message=FALSE}
+```{r visu-example, message=FALSE, message=FALSE, fig.height=8, fig.width=8}
 library(microbiome)
 data.directory <- system.file("extdata/", package = "microbiome")
 genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", 
@@ -31,7 +31,7 @@ text(labels = rownames(proj), x = proj$Comp.1, y = proj$Comp.2)
 
 Plot subject age versus phylotype abundance with smoothed confidence intervals:
 
-```{r visu-example2, fig.width=8, fig.height=8}
+```{r visu-example2, fig.width=8, fig.height=8, message=FALSE}
 library(microbiome)
 
 data.directory <- system.file("extdata/", package = "microbiome")

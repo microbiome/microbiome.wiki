@@ -65,13 +65,6 @@ metadata.simulated <- read.csv(metadata.example.file, sep = "\t", as.is = TRUE)
 
 genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "nmf", 
     data.dir = data.directory, log10 = TRUE)
-```
-
-```
-## Logarithmizing the data
-```
-
-```r
 
 samples <- metadata.simulated$sampleID
 
@@ -88,16 +81,6 @@ p <- vwReg(hitchip ~ age, df, shade = TRUE, mweight = TRUE)
 
 ```
 ## [1] "Computing boostrapped smoothers ..."
-```
-
-```
-## Attaching package: 'reshape2'
-```
-
-```
-## The following object(s) are masked from 'package:reshape':
-## 
-## colsplit, melt, recast
 ```
 
 ```
