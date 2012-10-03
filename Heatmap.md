@@ -12,15 +12,13 @@ library(microbiome)
 data.directory <- system.file("extdata/", package = "microbiome")
 genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", 
     data.dir = data.directory, log10 = TRUE)
-```
 
-```
-## Logarithmizing the data
-```
+# Manipulate the data matrix: compare each phylotype to its own mean
+# across samples. This will shift the mean of each phylotype to 0
+dc <- t(centerData(t(genus.matrix.log10.simulated)))
 
-```r
-
-# Visualize the data matrix
+# Visualize the data matrix: values less than average are blue; values
+# higher than average are red;
 tmp <- PlotMatrix(genus.matrix.log10.simulated, type = "twoway")
 ```
 
@@ -46,7 +44,7 @@ phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.direc
 
 
 
-Finally, store the image in a file:
+Finally, store the image in a file (too large to be opened directly in R):
 
 
 ```r
@@ -63,15 +61,6 @@ dev.off()
 ```
 
 
-
-
-```r
-tmp <- PlotPhylochipHeatmap(oligo.matrix.nolog.simulated, phylogeny.info, level = "L1")
-```
-
-```
-## Error: figure region too large
-```
 
 
 
