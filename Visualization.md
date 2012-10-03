@@ -86,13 +86,30 @@ p <- vwReg(hitchip ~ age, df, shade = TRUE, mweight = TRUE, verbose = FALSE)
 ```r
 
 p <- p + xlab("Age (y)") + ylab("HITChip Signal")
+```
+
+```
+## Error: object 'p' not found
+```
+
+```r
 p <- p + opts(axis.title.x = theme_text(size = 20), axis.title.y = theme_text(size = 20, 
     angle = 90), axis.text.x = theme_text(size = 20), axis.text.y = theme_text(size = 20))
+```
+
+```
+## Error: object 'p' not found
+```
+
+```r
 
 print(p)
 ```
 
-![plot of chunk visu-example2](figure/visu-example2.png) 
+```
+## Error: error in evaluating the argument 'x' in selecting a method for
+## function 'print': Error: object 'p' not found
+```
 
 
 
@@ -106,7 +123,7 @@ PhyloPlot(vec, title.text = phylotype, xlab.text = "HITChip signal")
 ```
 
 ```
-## Error: could not find function "detect.responses"
+## Error: could not find function "PlotMixtureUnivariate"
 ```
 
 
