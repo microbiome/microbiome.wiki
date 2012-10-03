@@ -59,6 +59,20 @@ Plot subject age versus phylotype abundance with smoothed confidence intervals:
 ```r
 library(microbiome)
 
+data.directory <- system.file("extdata/", package = "microbiome")
+metadata.example.file <- paste(data.directory, "/metadata.tab", sep = "")
+metadata.simulated <- read.csv(metadata.example.file, sep = "\t", as.is = TRUE)
+
+genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "nmf", 
+    data.dir = data.directory, log10 = TRUE)
+```
+
+```
+## Logarithmizing the data
+```
+
+```r
+
 samples <- metadata.simulated$sampleID
 
 age <- metadata.simulated$age
@@ -66,45 +80,60 @@ age <- metadata.simulated$age
 phylotype <- "Actinomycetaceae"
 
 signal <- genus.matrix.log10.simulated[phylotype, samples]
-```
-
-```
-## Error: subscript out of bounds
-```
-
-```r
 
 df <- data.frame(age = age, hitchip = signal)
-```
-
-```
-## Error: object 'signal' not found
-```
-
-```r
 
 p <- vwReg(hitchip ~ age, df, shade = TRUE, mweight = TRUE)
 ```
 
 ```
-## Error: undefined columns selected
+## [1] "Computing boostrapped smoothers ..."
+```
+
+```
+## Attaching package: 'reshape2'
+```
+
+```
+## The following object(s) are masked from 'package:reshape':
+## 
+## colsplit, melt, recast
+```
+
+```
+## [1] "ggplot prints the figure ..."
+## [1] "Computing density estimates for each vertical cut ..."
+##   |                                                                         |                                                                 |   0%  |                                                                         |=                                                                |   2%  |                                                                         |==                                                               |   3%  |                                                                         |===                                                              |   5%  |                                                                         |====                                                             |   7%  |                                                                         |=====                                                            |   8%  |                                                                         |======                                                           |  10%  |                                                                         |========                                                         |  12%  |                                                                         |=========                                                        |  13%  |                                                                         |==========                                                       |  15%  |                                                                         |===========                                                      |  17%  |                                                                         |============                                                     |  18%  |                                                                         |=============                                                    |  20%  |                                                                         |==============                                                   |  22%  |                                                                         |===============                                                  |  23%  |                                                                         |================                                                 |  25%  |                                                                         |=================                                                |  27%  |                                                                         |==================                                               |  28%  |                                                                         |====================                                             |  30%  |                                                                         |=====================                                            |  32%  |                                                                         |======================                                           |  33%  |                                                                         |=======================                                          |  35%  |                                                                         |========================                                         |  37%  |                                                                         |=========================                                        |  38%  |                                                                         |==========================                                       |  40%  |                                                                         |===========================                                      |  42%  |                                                                         |============================                                     |  43%  |                                                                         |=============================                                    |  45%  |                                                                         |==============================                                   |  47%  |                                                                         |===============================                                  |  48%  |                                                                         |================================                                 |  50%  |                                                                         |==================================                               |  52%  |                                                                         |===================================                              |  53%  |                                                                         |====================================                             |  55%  |                                                                         |=====================================                            |  57%  |                                                                         |======================================                           |  58%  |                                                                         |=======================================                          |  60%  |                                                                         |========================================                         |  62%  |                                                                         |=========================================                        |  63%  |                                                                         |==========================================                       |  65%  |                                                                         |===========================================                      |  67%  |                                                                         |============================================                     |  68%  |                                                                         |==============================================                   |  70%  |                                                                         |===============================================                  |  72%  |                                                                         |================================================                 |  73%  |                                                                         |=================================================                |  75%  |                                                                         |==================================================               |  77%  |                                                                         |===================================================              |  78%  |                                                                         |====================================================             |  80%  |                                                                         |=====================================================            |  82%  |                                                                         |======================================================           |  83%  |                                                                         |=======================================================          |  85%  |                                                                         |========================================================         |  87%  |                                                                         |=========================================================        |  88%  |                                                                         |==========================================================       |  90%  |                                                                         |============================================================     |  92%  |                                                                         |=============================================================    |  93%  |                                                                         |==============================================================   |  95%  |                                                                         |===============================================================  |  97%  |                                                                         |================================================================ |  98%  |                                                                         |=================================================================| 100%
 ```
 
 ```r
 p <- p + xlab("Age (y)") + ylab("HITChip Signal")
-```
-
-```
-## Error: object 'p' not found
-```
-
-```r
 p <- p + opts(axis.title.x = theme_text(size = 20), axis.title.y = theme_text(size = 20, 
     angle = 90), axis.text.x = theme_text(size = 20), axis.text.y = theme_text(size = 20))
 ```
 
 ```
-## Error: object 'p' not found
+## Warning: 'opts' is deprecated. Use 'theme' instead. See help("Deprecated")
+```
+
+```
+## Warning: 'theme_text' is deprecated. Use 'element_text' instead. See
+## help("Deprecated")
+```
+
+```
+## Warning: 'theme_text' is deprecated. Use 'element_text' instead. See
+## help("Deprecated")
+```
+
+```
+## Warning: 'theme_text' is deprecated. Use 'element_text' instead. See
+## help("Deprecated")
+```
+
+```
+## Warning: 'theme_text' is deprecated. Use 'element_text' instead. See
+## help("Deprecated")
 ```
 
 ```r
@@ -112,10 +141,7 @@ p <- p + opts(axis.title.x = theme_text(size = 20), axis.title.y = theme_text(si
 print(p)
 ```
 
-```
-## Error: error in evaluating the argument 'x' in selecting a method for
-## function 'print': Error: object 'p' not found
-```
+![plot of chunk visu-example2](figure/visu-example2.png) 
 
 
 

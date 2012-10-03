@@ -25,12 +25,12 @@ print(head(metadata.simulated))
 
 ```
 ##   sampleID time   age   bmi   subjectID   group gender      diet
-## 1 Sample-1    1 85.84 32.29 subjectID-1 group-3      M Beverages
-## 2 Sample-2    2 94.63 23.11 subjectID-2 group-1      M Beverages
-## 3 Sample-3    3 99.95 36.19 subjectID-3 group-1      F   Carrots
-## 4 Sample-4    4 20.31 31.64 subjectID-4 group-3      M   Carrots
-## 5 Sample-5    1 23.24 28.47 subjectID-1 group-2      F  Apricots
-## 6 Sample-6    2 58.36 28.22 subjectID-2 group-1      F  Apricots
+## 1 Sample.1    1 85.84 32.29 subjectID-1 group-3      M Beverages
+## 2 Sample.2    2 94.63 23.11 subjectID-2 group-1      M Beverages
+## 3 Sample.3    3 99.95 36.19 subjectID-3 group-1      F   Carrots
+## 4 Sample.4    4 20.31 31.64 subjectID-4 group-3      M   Carrots
+## 5 Sample.5    1 23.24 28.47 subjectID-1 group-2      F  Apricots
+## 6 Sample.6    2 58.36 28.22 subjectID-2 group-1      F  Apricots
 ```
 
 
@@ -56,6 +56,12 @@ metadata.simulated <- data.frame(list(sampleID = colnames(oligo.matrix.nolog.sim
         rep(1:4, 5))), time = paste("group", rep(1:4, 5)), age = runif(N, 0, 
         100), gender = sample(c("M", "F"), N, replace = TRUE), diet = sample(c("Apricots", 
         "Beverages", "Carrots"), N, replace = TRUE)))
+```
+
+```
+## Error: error in evaluating the argument 'x' in selecting a method for
+## function 'colnames': Error: object 'oligo.matrix.nolog.simulated' not
+## found
 ```
 
 

@@ -34,6 +34,13 @@ Plot subject age versus phylotype abundance with smoothed confidence intervals:
 ```{r visu-example2, fig.width=8, fig.height=8}
 library(microbiome)
 
+data.directory <- system.file("extdata/", package = "microbiome")
+metadata.example.file <- paste(data.directory, "/metadata.tab", sep = "")
+metadata.simulated <- read.csv(metadata.example.file, sep = "\t", as.is = TRUE)
+
+genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "nmf", 
+			             data.dir = data.directory, log10 = TRUE)  
+
 samples <- metadata.simulated$sampleID
 
 age <- metadata.simulated$age

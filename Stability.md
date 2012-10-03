@@ -5,6 +5,16 @@ Calculate stability (average Pearson correlation) across samples in the given ph
 
 ```r
 library(microbiome)
+```
+
+```
+##      Package    LibPath                                        Item      
+## [1,] "affydata" "/home/lei/R/x86_64-pc-linux-gnu-library/2.15" "Dilution"
+##      Title                        
+## [1,] "AffyBatch instance Dilution"
+```
+
+```r
 
 data.directory <- system.file("extdata/", package = "microbiome")
 

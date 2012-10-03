@@ -24,18 +24,6 @@ Cross-correlate input variables between two data sets (samples x features matric
 
 ```r
 cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode = "table")
-```
-
-```
-## The following object(s) are masked from 'x (position 3)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 4)':
-## 
-##     correlation, qvalue, X1, X2
-```
-
-```r
 
 print(head(cc))
 ```
@@ -61,12 +49,6 @@ cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated))
 
 ```
 ## The following object(s) are masked from 'x (position 3)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 4)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 5)':
 ## 
 ##     correlation, qvalue, X1, X2
 ```
