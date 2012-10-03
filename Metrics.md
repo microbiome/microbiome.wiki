@@ -45,10 +45,10 @@ cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode 
 ## The following object(s) are masked from 'x (position 8)':
 ## 
 ##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 11)':
+## The following object(s) are masked from 'x (position 9)':
 ## 
 ##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 12)':
+## The following object(s) are masked from 'x (position 10)':
 ## 
 ##     correlation, qvalue, X1, X2
 ## The following object(s) are masked from 'x (position 13)':
@@ -76,6 +76,12 @@ cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode 
 ## 
 ##     correlation, qvalue, X1, X2
 ## The following object(s) are masked from 'x (position 21)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 22)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 23)':
 ## 
 ##     correlation, qvalue, X1, X2
 ```
@@ -126,10 +132,10 @@ cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated))
 ## The following object(s) are masked from 'x (position 9)':
 ## 
 ##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 12)':
+## The following object(s) are masked from 'x (position 10)':
 ## 
 ##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 13)':
+## The following object(s) are masked from 'x (position 11)':
 ## 
 ##     correlation, qvalue, X1, X2
 ## The following object(s) are masked from 'x (position 14)':
@@ -157,6 +163,12 @@ cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated))
 ## 
 ##     correlation, qvalue, X1, X2
 ## The following object(s) are masked from 'x (position 22)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 23)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 24)':
 ## 
 ##     correlation, qvalue, X1, X2
 ```

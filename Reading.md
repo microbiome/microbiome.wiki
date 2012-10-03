@@ -52,16 +52,6 @@ with the correct choices.
 # Load the package
 library(microbiome)
 
-# Read your desired data file using the GUI
-genus.matrix.log10 <- read.profiling(log10 = TRUE)
-```
-
-```
-## Error: argument is of length zero
-```
-
-```r
-
 # Same but specify the data on command line.  Replace the data.directory
 # with the directory where your own data is stored.
 data.directory <- system.file("extdata/", package = "microbiome")
@@ -82,6 +72,15 @@ oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", data.dir = data.
 
 # Oligo-phylogeny mapping table
 phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.directory)
+```
+
+
+### Read data through GUI
+
+
+```r
+# Read your desired data file using the GUI
+genus.matrix.log10 <- read.profiling(log10 = TRUE)
 ```
 
 
