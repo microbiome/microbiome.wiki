@@ -19,7 +19,7 @@ tmp <- PlotMatrix(genus.matrix.log10.simulated, type = "twoway")
 
 Reproduce and modify the oligo heatmap of the [run.profiling.script](profiling). Plots heatmap of the oligo profiles together with phylotype groups and sample clusters. Reload and plot preprocessed data from the [run.profiling.script](profiling) by using the [read.profiling](reading) function, assuming you have stored the output in directory "datadirectory/". Start by reading the data:
 
-```{r example2}
+```{r example2, fig.width=8, fig.height=8}
 # Define data directory (here: simulated data directory)
 data.directory <- system.file("extdata/", package = "microbiome")
 
@@ -35,7 +35,7 @@ phylogeny.info <- read.profiling(level = "phylogeny.info",
 
 Finally, store the image in a file:
 
-```{r example3, fig.width=8, fig.height=8}
+```{r example3}
 ppcm <- 150
 png(filename = "oligoprofileClustering.png", 
      width = max(trunc(ppcm*21), 
