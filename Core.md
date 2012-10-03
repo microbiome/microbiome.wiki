@@ -20,7 +20,7 @@ core <- createCore(genus.matrix.log10.simulated, I.thr = 1.8)
 tmp <- Core3D(core)
 ```
 
-![plot of chunk coreexample2](figure/coreexample21.png) 
+![plot of chunk core-example2](figure/core-example21.png) 
 
 ```r
 
@@ -28,7 +28,7 @@ tmp <- Core3D(core)
 tmp <- Core2D(core, colnum = 3)
 ```
 
-![plot of chunk coreexample2](figure/coreexample22.png) 
+![plot of chunk core-example2](figure/core-example22.png) 
 
 
 

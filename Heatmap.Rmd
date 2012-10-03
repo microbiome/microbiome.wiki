@@ -1,10 +1,11 @@
 ## Visualization routines
 
-Examples with simulated data. See [read.profiling](reading) to use your own data:
+Examples with simulated data. See [read.profiling](reading) to use your 
+own data:
 
 ### General-purpose matrix heatmap
 
-```{r heatmapexample, fig.width=8, fig.height=8, message=FALSE}
+```{r heatmap-example, fig.width=8, fig.height=8, message=FALSE}
 library(microbiome)
 
 # Load example data
@@ -28,7 +29,7 @@ tmp <- PlotMatrix(dc, type = "twoway", mar = c(5, 10, 1, 1))
 
 Reproduce and modify the oligo heatmap of the [run.profiling.script](profiling). Plots heatmap of the oligo profiles together with phylotype groups and sample clusters. Reload and plot preprocessed data from the [run.profiling.script](profiling) by using the [read.profiling](reading) function, assuming you have stored the output in directory "datadirectory/". Start by reading the data:
 
-```{r example2}
+```{r heatmap-example2}
 # Define data directory (here: simulated data directory)
 data.directory <- system.file("extdata/", package = "microbiome")
 

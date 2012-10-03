@@ -7,7 +7,7 @@ This page shows how to define data matrices within R. To read data from files, s
 
 If you provide sample metadata in the standard format described below, you will have easier access to many [analysis tools](analysis). Sample metadata can be defined provided as data.frame, as in the simulated example:
 
-```{r data}
+```{r data-data}
 # Load the package
 library(microbiome)
 
@@ -27,7 +27,7 @@ print(head(metadata.simulated))
 The metadata needs to contain the following fields: sampleID, subjectID, group, and time. Additional fields, such as age, gender, diet, etc. can be included. To create your own metadata, define the data.frame. Here we show an example with the simulated data:
 
 
-```{r data2, message=FALSE}
+```{r data-data2, message=FALSE}
 # Define data directory where the files can be found
 data.directory <- system.file("extdata/", package = "microbiome")  
 
@@ -57,7 +57,7 @@ We can also add functions to read metadata directly from a text file. Kindly pro
 
 The simulated data for the package is generated into a given output directory as follows:
 
-```{r data3, eval=FALSE}
+```{r data-data3, eval=FALSE}
 library(microbiome)
 output.dir <- GenerateSimulatedData(output.dir = ".")
 ```
@@ -65,6 +65,6 @@ output.dir <- GenerateSimulatedData(output.dir = ".")
 
 The simulated data files are available as part of this package. Check the simulated data directory as follows:
 
-```{r data4}
+```{r data-data4}
 print(system.file("extdata/", package = "microbiome"))
 ```

@@ -21,7 +21,7 @@ genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa",
 tmp <- PlotMatrix(genus.matrix.log10.simulated, type = "twoway")
 ```
 
-![plot of chunk example](figure/example.png) 
+![plot of chunk matvisu-example](figure/matvisu-example.png) 
 
 
 

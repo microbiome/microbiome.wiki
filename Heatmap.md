@@ -1,6 +1,7 @@
 ## Visualization routines
 
-Examples with simulated data. See [read.profiling](reading) to use your own data:
+Examples with simulated data. See [read.profiling](reading) to use your 
+own data:
 
 ### General-purpose matrix heatmap
 
@@ -22,7 +23,7 @@ dc <- t(centerData(t(L1.log10.simulated)))
 tmp <- PlotMatrix(dc, type = "twoway", mar = c(5, 10, 1, 1))
 ```
 
-![plot of chunk heatmapexample](figure/heatmapexample.png) 
+![plot of chunk heatmap-example](figure/heatmap-example.png) 
 
 
 

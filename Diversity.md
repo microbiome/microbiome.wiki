@@ -41,7 +41,7 @@ sample.groups$Group2 <- colnames(my.data)[4:6]
 res <- diversity.boxplot(my.data, sample.groups, diversity.index = "shannon")
 ```
 
-![plot of chunk example2](figure/example2.png) 
+![plot of chunk diversity-example2](figure/diversity-example2.png) 
 
 ```r
 
@@ -109,6 +109,4 @@ Calculate abundancies: discretize matrix to form abundancy table of form j, nj w
 abu <- make.abundancy.table(log10(oligo.matrix.nolog.simulated), det.th = 0, 
     discretization.resolution = 1)
 ```
-
-
 

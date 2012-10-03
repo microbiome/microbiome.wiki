@@ -2,7 +2,7 @@
 
 Alternative ways to estimate diversity, richness, and evenness for the samples (NOTE: oligo.matrix must be in absolute scale, not log10!). Examples with simulated data. See [read.profiling](reading) to use your own data files:
 
-```{r example, warning=FALSE}
+```{r diversity-example, warning=FALSE}
 library(microbiome)
 data.directory <- system.file("extdata/", package = "microbiome")
 oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", 
@@ -26,7 +26,7 @@ ev <- evenness(my.data, det.th = NULL)
 
 Produce diversity boxplot for your selected sample groups (NOTE: colors and sample groups are specified before function call):
 
-```{r example2, warning=FALSE}
+```{r diversity-example2, warning=FALSE}
 # Define sample groups 
 # Alternatively, read metadata from file. See
 # https://github.com/microbiome/microbiome/wiki/reading for details
@@ -46,7 +46,7 @@ diversity.table <- res$diversity.table
 
 Writing diversity table into file:
 
-```{r example4, warning=FALSE}
+```{r diversity-example4, warning=FALSE}
 output.dir <- "./"
 write.table(diversity.table,
 	file = paste(output.dir, "/DiversityTable.tab", sep=""), sep = "\t")
@@ -57,7 +57,7 @@ write.table(diversity.table,
 
 Retrieve phylotypes x samples table which presents diversity within each higher-level taxonomic category for each sample.
 
-```{r example5}
+```{r diversity-example5}
 library(microbiome)
 
 # Read oligo-level data
@@ -76,7 +76,7 @@ divtab <- diversity.table(oligo.matrix.nolog.simulated, phylogeny.info,
 
 ### Estimating relative abundancies
 
-```{r example6}
+```{r diversity-example6}
 # NOTE: estimate relative abundancies for phylotypes based on 
 # absolute-scale data for diversity calculations (no logarithm!)
 rel <- relative.abundance(my.data, det.th = NULL)
@@ -87,9 +87,7 @@ rel <- relative.abundance(my.data, det.th = NULL)
 
 Calculate abundancies: discretize matrix to form abundancy table of form j, nj where j is number of counts and nj is number of phylotypes with the corresponding counts. This format is often required by richness estimation:
 
-```{r example7}
+```{r diversity-example7}
 abu <- make.abundancy.table(log10(oligo.matrix.nolog.simulated), 
        			det.th = 0, discretization.resolution = 1)
 ```
-
-

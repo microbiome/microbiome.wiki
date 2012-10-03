@@ -2,7 +2,7 @@
 
 Matrix heatmaps:
 
-```{r example, fig.width=8, fig.height=8}
+```{r matvisu-example, fig.width=8, fig.height=8}
 library(microbiome)
 
 data.directory <- system.file("extdata/", package = "microbiome")
