@@ -74,7 +74,7 @@ genus.matrix.log10 <- read.profiling(log10 = TRUE)
 
 ### Read data from the old profiling script versions
 
-```{r reading-example3}
+```{r reading-example3, eval=FALSE}
 # Load the package
 library(microbiome)
 

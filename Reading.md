@@ -95,47 +95,14 @@ library(microbiome)
 # Read L2 sum in log10
 L2.log10 <- read.profiling(level = "L2", method = "sum", data.dir = "data.directory/", 
     log10 = TRUE)
-```
-
-```
-## Warning: cannot open file 'data.directory//L2-sum.tab': No such file or
-## directory
-```
-
-```
-## Error: cannot open the connection
-```
-
-```r
 
 # Read species ave in log10
 L2.log10 <- read.profiling(level = "species", method = "ave", data.dir = "data.directory/", 
     log10 = TRUE)
-```
-
-```
-## Warning: cannot open file 'data.directory//species-ave.tab': No such file
-## or directory
-```
-
-```
-## Error: cannot open the connection
-```
-
-```r
 
 # Oligo level data in original domain
 oligo.nolog <- read.profiling(level = "oligo", data.dir = "data.directory/", 
     log10 = FALSE)
-```
-
-```
-## Warning: cannot open file 'data.directory//oligoprofile.tab': No such file
-## or directory
-```
-
-```
-## Error: cannot open the connection
 ```
 
 
