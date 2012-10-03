@@ -4,7 +4,7 @@ Examples with simulated data. See [read.profiling](reading) to use your own data
 
 ### General-purpose matrix heatmap
 
-```{r example, fig.width=8, fig.height=8, message=FALSE}
+```{r heatmapexample, fig.width=8, fig.height=8, message=FALSE}
 library(microbiome)
 
 # Load example data
@@ -22,6 +22,7 @@ dc <- t(centerData(t(L1.log10.simulated)))
 # values higher than average are red; 
 tmp <- PlotMatrix(dc, type = "twoway", mar = c(5, 10, 1, 1))
 ```
+
 
 ### Oligoprofile heatmap
 

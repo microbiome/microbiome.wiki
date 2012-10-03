@@ -22,7 +22,8 @@ dc <- t(centerData(t(L1.log10.simulated)))
 tmp <- PlotMatrix(dc, type = "twoway", mar = c(5, 10, 1, 1))
 ```
 
-![plot of chunk example](figure/example.png) 
+![plot of chunk heatmapexample](figure/heatmapexample.png) 
+
 
 
 ### Oligoprofile heatmap
