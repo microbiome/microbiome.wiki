@@ -42,6 +42,9 @@ cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode 
 ## The following object(s) are masked from 'x (position 3)':
 ## 
 ##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 4)':
+## 
+##     correlation, qvalue, X1, X2
 ```
 
 ```r
@@ -50,13 +53,13 @@ print(head(cc))
 ```
 
 ```
-##      X1                                  X2 pearson qvalue
-## 91  age Papillibacter cinnamivorans et rel.  0.4729 0.5996
-## 98  age           Prevotella oralis et rel.  0.4575 0.5996
-## 28  age    Bryantella formatexigens et rel.  0.4501 0.5996
-## 129 age                    Xanthomonadaceae  0.4266 0.5996
-## 31  age      Butyrivibrio crossotus et rel.  0.3961 0.5996
-## 25  age                     Bifidobacterium  0.3709 0.5996
+##      X1                             X2 pearson qvalue
+## 121 age     Uncultured Clostridiales I -0.5261 0.8764
+## 30  age                   Burkholderia -0.4912 0.8764
+## 123 age          Uncultured Mollicutes -0.4686 0.8764
+## 98  age      Prevotella oralis et rel. -0.4213 0.8764
+## 90  age Oxalobacter formigenes et rel. -0.4069 0.8764
+## 122 age    Uncultured Clostridiales II -0.4033 0.8764
 ```
 
 
