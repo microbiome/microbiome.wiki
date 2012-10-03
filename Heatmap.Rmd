@@ -42,7 +42,7 @@ phylogeny.info <- read.profiling(level = "phylogeny.info",
 
 Finally, store the image in a file (too large to be opened directly in R):
 
-```{r example3}
+```{r example3, message=FALSE}
 ppcm <- 150
 png(filename = "oligoprofileClustering.png", 
      width = max(trunc(ppcm*21), 
