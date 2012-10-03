@@ -33,16 +33,22 @@ cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode 
 ## The following object(s) are masked from 'x (position 4)':
 ## 
 ##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 7)':
+## The following object(s) are masked from 'x (position 5)':
 ## 
 ##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 8)':
+## The following object(s) are masked from 'x (position 6)':
 ## 
 ##     correlation, qvalue, X1, X2
 ## The following object(s) are masked from 'x (position 9)':
 ## 
 ##     correlation, qvalue, X1, X2
 ## The following object(s) are masked from 'x (position 10)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 11)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 12)':
 ## 
 ##     correlation, qvalue, X1, X2
 ```
@@ -81,16 +87,22 @@ cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated))
 ## The following object(s) are masked from 'x (position 5)':
 ## 
 ##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 8)':
+## The following object(s) are masked from 'x (position 6)':
 ## 
 ##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 9)':
+## The following object(s) are masked from 'x (position 7)':
 ## 
 ##     correlation, qvalue, X1, X2
 ## The following object(s) are masked from 'x (position 10)':
 ## 
 ##     correlation, qvalue, X1, X2
 ## The following object(s) are masked from 'x (position 11)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 12)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 13)':
 ## 
 ##     correlation, qvalue, X1, X2
 ```

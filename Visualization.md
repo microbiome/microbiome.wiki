@@ -90,33 +90,6 @@ p <- vwReg(hitchip ~ age, df, shade = TRUE, mweight = TRUE)
 p <- p + xlab("Age (y)") + ylab("HITChip Signal")
 p <- p + opts(axis.title.x = theme_text(size = 20), axis.title.y = theme_text(size = 20, 
     angle = 90), axis.text.x = theme_text(size = 20), axis.text.y = theme_text(size = 20))
-```
-
-```
-## Warning: 'opts' is deprecated. Use 'theme' instead. See help("Deprecated")
-```
-
-```
-## Warning: 'theme_text' is deprecated. Use 'element_text' instead. See
-## help("Deprecated")
-```
-
-```
-## Warning: 'theme_text' is deprecated. Use 'element_text' instead. See
-## help("Deprecated")
-```
-
-```
-## Warning: 'theme_text' is deprecated. Use 'element_text' instead. See
-## help("Deprecated")
-```
-
-```
-## Warning: 'theme_text' is deprecated. Use 'element_text' instead. See
-## help("Deprecated")
-```
-
-```r
 
 print(p)
 ```

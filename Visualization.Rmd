@@ -31,7 +31,7 @@ text(labels = rownames(proj), x = proj$Comp.1, y = proj$Comp.2)
 
 Plot subject age versus phylotype abundance with smoothed confidence intervals:
 
-```{r visu-example2, fig.width=8, fig.height=8, message=FALSE}
+```{r visu-example2, fig.width=8, fig.height=8, message=FALSE, warning=FALSE}
 library(microbiome)
 
 data.directory <- system.file("extdata/", package = "microbiome")
