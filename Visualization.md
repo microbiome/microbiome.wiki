@@ -10,11 +10,16 @@ Project high-dimensional data on two-dimensional plane by various methods includ
 
 <pre><code>library(microbiome)
 data.directory <- system.file("extdata/", package = "microbiome")
-genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", data.dir = data.directory, log10 = TRUE)  
+genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", 
+			              data.dir = data.directory, log10 = TRUE)
+
 \# Note: transpose the data matrix into samples x features
 proj <- project.data(t(genus.matrix.log10.simulated), type = "MDS.nonmetric")
+
 \# Plot the projection
-library(ggplot2); ggplot(aes(x = Comp.1, y = Comp.2), data = proj) + geom_point()
+library(ggplot2); 
+ggplot(aes(x = Comp.1, y = Comp.2), data = proj) + geom_point()
+
 \# Plot the projection with sample names
 plot(proj)
 text(labels = rownames(proj), x = proj$Comp.1, y = proj$Comp.2)
