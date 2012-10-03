@@ -9,12 +9,12 @@ library(microbiome)
 
 # Load example data
 data.directory <- system.file("extdata/", package = "microbiome")
-genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", data.dir = data.directory, log10 = TRUE)  
+L1.log10.simulated <- read.profiling(level = "L1", method = "rpa", data.dir = data.directory, log10 = TRUE)  
 
 # Manipulate the data matrix: compare each phylotype 
 # to its own mean across samples. This will shift the mean of
 # each phylotype to 0
-dc <- t(centerData(t(genus.matrix.log10.simulated)))
+dc <- t(centerData(t(L1.log10.simulated)))
 
 # Visualize the data matrix: 
 # values less than average are blue; 
