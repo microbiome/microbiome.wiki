@@ -64,7 +64,7 @@ print(p)
 
 ### Histogram, density, and latent class estimates
 
-```{r visu-example3, fig.width=8, fig.height=8}
+```{r visu-example3, fig.width=8, fig.height=8, warning=FALSE, message=FALSE}
 phylotype <- "Leminorella"
 vec <- genus.matrix.log10.simulated[phylotype, ]
 PhyloPlot(vec, title.text = phylotype, xlab.text = "HITChip signal")
