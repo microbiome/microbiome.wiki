@@ -12,7 +12,7 @@
 
 ### Split data into training and test samples
 
-```{r preprocessing-example}
+```{r preprocessing-example, warning=FALSE}
 library(microbiome)
 data.directory <- system.file("extdata/", package = "microbiome")
 metadata.example.file <- paste(data.directory, "/metadata.tab", sep = "")

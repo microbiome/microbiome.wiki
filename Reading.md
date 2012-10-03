@@ -16,12 +16,16 @@ to tab-separated csv format. If you wish to benefit from ready-made analysis too
 
 The example metadata file can be read from the microbiome package with:
 
-<pre><code>library(microbiome)
-\# Path to example data. You can replace this with your own directory.
+```{r reading-example}
+library(microbiome)
+
+# Path to example data. You can replace this with your own directory.
 data.directory <- system.file("extdata/", package = "microbiome")
 metadata.example.file <- paste(data.directory, "/metadata.tab", sep = "")
+
+# Read the file
 metadata.simulated <- read.csv(metadata.example.file, sep = "\t", as.is = TRUE)
-</pre></code>
+```
 
 
 ## Read data from the profiling script output
@@ -40,32 +44,50 @@ original scale, some in log10 domain. Erroneous choices can lead to
 misleading interpretations. The appropriate function help pages help
 with the correct choices.
 
-<pre><code>\# Load the package
+
+```{r reading-example2}
+# Load the package
 library(microbiome)  
-\# Read your desired data file using the GUI
+
+# Read your desired data file using the GUI
 genus.matrix.log10 <- read.profiling(log10 = TRUE)  
-\# Same but specify the data on command line. 
-\# Replace the data.directory with the directory where your own data is stored.
+
+# Same but specify the data on command line. 
+# Replace the data.directory with the directory where your own data is stored.
 data.directory <- system.file("extdata/", package = "microbiome")
-genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", data.dir = data.directory, log10 = TRUE)  
-\# Oligo level data in original domain: specifying the data directory on command line
-oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", data.dir = data.directory, log10 = FALSE)  
-\# Oligo-phylogeny mapping table
-phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.directory)
-</pre></code>
+genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", 
+			     data.dir = data.directory, log10 = TRUE)  
+
+# Oligo level data in original domain: specifying the data directory on command line
+oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", 
+			     data.dir = data.directory, log10 = FALSE)  
+
+# Oligo-phylogeny mapping table
+phylogeny.info <- read.profiling(level = "phylogeny.info", 
+	       	  		       data.dir = data.directory)
+```
 
 
 ### Read data from the old profiling script versions
 
-<pre><code>\# Load the package
-library(microbiome)  
-\# Read L2 sum in log10
-L2.log10 <- read.profiling(level = "L2", method = "sum", data.dir = "data.directory/", log10 = TRUE)  
-\# Read species ave in log10
-L2.log10 <- read.profiling(level = "species", method = "ave", data.dir = "data.directory/", log10 = TRUE)  
-\# Oligo level data in original domain
-oligo.nolog <- read.profiling(level = "oligo", data.dir = "data.directory/", log10 = FALSE)  
-</pre></code>
+```{r reading-example3}
+# Load the package
+library(microbiome)
+
+# Read L2 sum in log10
+L2.log10 <- read.profiling(level = "L2", method = "sum", 
+	    			 data.dir = "data.directory/", log10 = TRUE)  
+
+# Read species ave in log10
+L2.log10 <- read.profiling(level = "species", method = "ave", 
+	    			 data.dir = "data.directory/", log10 = TRUE)  
+
+# Oligo level data in original domain
+oligo.nolog <- read.profiling(level = "oligo", 
+	       data.dir = "data.directory/", log10 = FALSE)  
+```
+
+
 
 
 

@@ -22,10 +22,6 @@ splitted.data <- pick.training.samples(metadata.simulated, training.fraction = 0
     rseed = 1463)
 ```
 
-```
-## Warning: projectName field missing - all samples classified in MyProject
-```
-
 
 
 
