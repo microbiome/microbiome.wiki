@@ -87,6 +87,7 @@ p <- vwReg(hitchip ~ age, df, shade = TRUE, mweight = TRUE)
 ```
 
 ```r
+
 p <- p + xlab("Age (y)") + ylab("HITChip Signal")
 p <- p + opts(axis.title.x = theme_text(size = 20), axis.title.y = theme_text(size = 20, 
     angle = 90), axis.text.x = theme_text(size = 20), axis.text.y = theme_text(size = 20))
