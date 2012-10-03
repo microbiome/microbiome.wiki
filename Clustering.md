@@ -6,6 +6,16 @@ Calculate, visualize, and save hierarchical clustering image. Examples with simu
 ```r
 # Load the package
 library(microbiome)
+```
+
+```
+##      Package    LibPath                                        Item      
+## [1,] "affydata" "/home/lei/R/x86_64-pc-linux-gnu-library/2.15" "Dilution"
+##      Title                        
+## [1,] "AffyBatch instance Dilution"
+```
+
+```r
 
 # Load simulated oligo-level data:
 data.directory <- system.file("extdata/", package = "microbiome")
