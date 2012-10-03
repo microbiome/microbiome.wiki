@@ -51,6 +51,9 @@ cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode 
 ## The following object(s) are masked from 'x (position 6)':
 ## 
 ##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 7)':
+## 
+##     correlation, qvalue, X1, X2
 ```
 
 ```r
@@ -60,12 +63,12 @@ print(head(cc))
 
 ```
 ##      X1                               X2 pearson qvalue
-## 15  age                        Atopobium -0.6779 0.1329
-## 3   age                        Aeromonas -0.5455 0.4422
-## 44  age Clostridium stercorarium et rel. -0.5330 0.4422
-## 123 age            Uncultured Mollicutes -0.5223 0.4422
-## 93  age        Peptococcus niger et rel. -0.5170 0.4422
-## 54  age        Eggerthella lenta et rel. -0.5072 0.4422
+## 19  age       Bacteroides ovatus et rel.  0.5221 0.5019
+## 24  age     Bacteroides vulgatus et rel.  0.5182 0.5019
+## 41  age Clostridium orbiscindens et rel.  0.4858 0.5019
+## 23  age    Bacteroides uniformis et rel.  0.4753 0.5019
+## 20  age     Bacteroides plebeius et rel.  0.4615 0.5019
+## 118 age               Tannerella et rel.  0.4594 0.5019
 ```
 
 
@@ -74,7 +77,7 @@ Matrix mode plus visualization for the similarity matrix:
 
 
 ```r
-cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode = "matrix")
+cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated))
 ```
 
 ```
@@ -82,10 +85,33 @@ cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode 
 ## pearson/spearman/bicor/mi
 ```
 
+```
+## The following object(s) are masked from 'x (position 3)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 4)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 5)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 6)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 7)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 8)':
+## 
+##     correlation, qvalue, X1, X2
+```
+
 ```r
 
 tmp <- PlotMatrix(t(cc$cor), type = "twoway")
 ```
 
-![plot of chunk example3](figure/example3.png) 
+```
+## Error: argument is not a matrix
+```
 
