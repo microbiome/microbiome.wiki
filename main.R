@@ -1,6 +1,6 @@
 library(knitr)
 
-fs <- list.files(pattern = ".Rmd$")
+fs <- sample(list.files(pattern = ".Rmd$"))
 
 for (f in fs) { knit(f) }
 

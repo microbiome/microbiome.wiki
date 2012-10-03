@@ -39,82 +39,10 @@ cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode 
 ## The following object(s) are masked from 'x (position 6)':
 ## 
 ##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 9)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 10)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 11)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 12)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 13)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 14)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 15)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 16)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 17)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 18)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 19)':
-## 
-##     correlation, qvalue, X1, X2
-```
-
-```r
-
-print(head(cc))
-```
-
-```
-##      X1                            X2 pearson qvalue
-## 23  age Bacteroides uniformis et rel.  0.6439 0.1194
-## 24  age  Bacteroides vulgatus et rel.  0.6169 0.1194
-## 25  age               Bifidobacterium -0.6144 0.1194
-## 17  age  Bacteroides fragilis et rel.  0.6060 0.1194
-## 100 age   Prevotella tannerae et rel.  0.6011 0.1194
-## 52  age                     Dialister  0.5807 0.1427
-```
-
-
-
-Matrix mode plus visualization for the similarity matrix:  
-
-
-```r
-cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated))
-```
-
-```
-## The following object(s) are masked from 'x (position 3)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 4)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 5)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 6)':
-## 
-##     correlation, qvalue, X1, X2
 ## The following object(s) are masked from 'x (position 7)':
 ## 
 ##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 10)':
+## The following object(s) are masked from 'x (position 8)':
 ## 
 ##     correlation, qvalue, X1, X2
 ## The following object(s) are masked from 'x (position 11)':
@@ -145,6 +73,90 @@ cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated))
 ## 
 ##     correlation, qvalue, X1, X2
 ## The following object(s) are masked from 'x (position 20)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 21)':
+## 
+##     correlation, qvalue, X1, X2
+```
+
+```r
+
+print(head(cc))
+```
+
+```
+##       X1                           X2 pearson qvalue
+## 21   bmi           Anaerobiospirillum  0.6100 0.8664
+## 243  bmi Megasphaera elsdenii et rel.  0.6041 0.8664
+## 303  bmi            Propionibacterium  0.5646 0.8664
+## 306  bmi              Proteus et rel.  0.5617 0.8664
+## 154 time                    Dialister -0.5421 0.8664
+## 171  bmi     Escherichia coli et rel.  0.5299 0.8664
+```
+
+
+
+Matrix mode plus visualization for the similarity matrix:  
+
+
+```r
+cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated))
+```
+
+```
+## The following object(s) are masked from 'x (position 3)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 4)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 5)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 6)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 7)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 8)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 9)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 12)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 13)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 14)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 15)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 16)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 17)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 18)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 19)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 20)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 21)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 22)':
 ## 
 ##     correlation, qvalue, X1, X2
 ```
