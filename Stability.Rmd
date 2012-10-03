@@ -2,7 +2,7 @@
 
 Calculate stability (average Pearson correlation) across samples in the given phylotypes vs. samples matrix:
 
-```{r stability-example}
+```{r stability-example, message=FALSE}
 library(microbiome)
 
 data.directory <- system.file("extdata/", package = "microbiome")
