@@ -10,7 +10,7 @@ own data:
 library(microbiome)
 
 # Load example data
-data.directory <- system.file("extdata/", package = "microbiome")
+data.directory <- system.file("extdata", package = "microbiome")
 L1.log10.simulated <- read.profiling(level = "L1", method = "rpa", data.dir = data.directory, 
     log10 = TRUE)
 
@@ -34,7 +34,7 @@ Reproduce and modify the oligo heatmap of the [run.profiling.script](profiling).
 
 ```r
 # Define data directory (here: simulated data directory)
-data.directory <- system.file("extdata/", package = "microbiome")
+data.directory <- system.file("extdata", package = "microbiome")
 
 # Read Oligo level data in original domain
 oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", data.dir = data.directory, 

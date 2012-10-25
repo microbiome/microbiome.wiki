@@ -4,7 +4,7 @@ Alternative ways to estimate diversity, richness, and evenness for the samples (
 
 ```{r diversity-example, warning=FALSE}
 library(microbiome)
-data.directory <- system.file("extdata/", package = "microbiome")
+data.directory <- system.file("extdata", package = "microbiome")
 oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", 
 			     data.dir = data.directory, log10 = FALSE)
 
@@ -61,7 +61,7 @@ Retrieve phylotypes x samples table which presents diversity within each higher-
 library(microbiome)
 
 # Read oligo-level data
-data.directory <- system.file("extdata/", package = "microbiome")
+data.directory <- system.file("extdata", package = "microbiome")
 oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", 
 			     data.dir = data.directory, log10 = FALSE)  			    	
 

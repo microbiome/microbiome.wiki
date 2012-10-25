@@ -10,7 +10,7 @@ your own data files:
 library(microbiome)
 
 # Load phylogeny.info
-data.directory <- system.file("extdata/", package = "microbiome")
+data.directory <- system.file("extdata", package = "microbiome")
 phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.directory)
 
 # Find species that correspond to L2 Atopobium group Change the options to

@@ -11,17 +11,7 @@ Project high-dimensional data on two-dimensional plane by various methods includ
 
 ```r
 library(microbiome)
-```
-
-```
-##      Package    LibPath                                        Item      
-## [1,] "affydata" "/home/lei/R/x86_64-pc-linux-gnu-library/2.15" "Dilution"
-##      Title                        
-## [1,] "AffyBatch instance Dilution"
-```
-
-```r
-data.directory <- system.file("extdata/", package = "microbiome")
+data.directory <- system.file("extdata", package = "microbiome")
 genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", 
     data.dir = data.directory, log10 = TRUE)
 
@@ -69,7 +59,7 @@ Plot subject age versus phylotype abundance with smoothed confidence intervals:
 ```r
 library(microbiome)
 
-data.directory <- system.file("extdata/", package = "microbiome")
+data.directory <- system.file("extdata", package = "microbiome")
 metadata.example.file <- paste(data.directory, "/metadata.tab", sep = "")
 metadata.simulated <- read.csv(metadata.example.file, sep = "\t", as.is = TRUE)
 
@@ -133,7 +123,7 @@ PhyloPlot(vec, title.text = phylotype, xlab.text = "HITChip signal")
 ```
 
 ```
-## Error: could not find function "PlotMixtureUnivariate"
+## Error: could not find function "detect.responses"
 ```
 
 

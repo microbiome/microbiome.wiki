@@ -13,7 +13,7 @@ If you provide sample metadata in the standard format described below, you will 
 library(microbiome)
 
 # Define file path for the simulated data (replace this with your own)
-data.directory <- system.file("extdata/", package = "microbiome")
+data.directory <- system.file("extdata", package = "microbiome")
 metadata.example.file <- paste(data.directory, "/metadata.tab", sep = "")
 
 # Read simulated metadata
@@ -41,7 +41,7 @@ The metadata needs to contain the following fields: sampleID, subjectID, group, 
 
 ```r
 # Define data directory where the files can be found
-data.directory <- system.file("extdata/", package = "microbiome")
+data.directory <- system.file("extdata", package = "microbiome")
 
 # Read logarithmized L2-nmf data (phylotypes vs. samples):
 genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "nmf", 
@@ -78,10 +78,10 @@ The simulated data files are available as part of this package. Check the simula
 
 
 ```r
-print(system.file("extdata/", package = "microbiome"))
+print(system.file("extdata", package = "microbiome"))
 ```
 
 ```
-## [1] "/home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/"
+## [1] "/home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata"
 ```
 

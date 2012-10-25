@@ -7,7 +7,7 @@ Examples with simulated data. See [read.profiling](reading) to use your own data
 ```r
 library(microbiome)
 
-data.directory <- system.file("extdata/", package = "microbiome")
+data.directory <- system.file("extdata", package = "microbiome")
 
 genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", 
     data.dir = data.directory, log10 = TRUE)

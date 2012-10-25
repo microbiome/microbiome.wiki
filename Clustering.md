@@ -8,7 +8,7 @@ Calculate, visualize, and save hierarchical clustering image. Examples with simu
 library(microbiome)
 
 # Load simulated oligo-level data:
-data.directory <- system.file("extdata/", package = "microbiome")
+data.directory <- system.file("extdata", package = "microbiome")
 oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", data.dir = data.directory, 
     log10 = FALSE)
 
