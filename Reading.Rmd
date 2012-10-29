@@ -16,7 +16,7 @@ to tab-separated csv format. If you wish to benefit from ready-made analysis too
 
 The example metadata file can be read from the microbiome package with:
 
-```{r reading-example}
+```{r reading-example, warning=FALSE, message=FALSE}
 library(microbiome)
 
 # Path to example data. You can replace this with your own directory.
@@ -45,7 +45,7 @@ misleading interpretations. The appropriate function help pages help
 with the correct choices.
 
 
-```{r reading-example2}
+```{r reading-example2, warning=FALSE, message=FALSE}
 # Load the package
 library(microbiome)  
 
@@ -66,7 +66,7 @@ phylogeny.info <- read.profiling(level = "phylogeny.info",
 
 ### Read data through GUI
 
-```{r reading-exampleGUI, eval=FALSE}
+```{r reading-exampleGUI, eval=FALSE, warning=FALSE, message=FALSE}
 # Read your desired data file using the GUI
 genus.matrix.log10 <- read.profiling(log10 = TRUE)  
 ```
@@ -74,7 +74,7 @@ genus.matrix.log10 <- read.profiling(log10 = TRUE)
 
 ### Read data from the old profiling script versions
 
-```{r reading-example3, eval=FALSE}
+```{r reading-example3, eval=FALSE, warning=FALSE, message=FALSE}
 # Load the package
 library(microbiome)
 
@@ -91,7 +91,19 @@ oligo.nolog <- read.profiling(level = "oligo",
 	       data.dir = "data.directory/", log10 = FALSE)  
 ```
 
+### Read data from SQL database
 
+Read MySQL data for specified projects
+
+```{r reading-example4, eval=FALSE, warning=FALSE, message=FALSE}
+library(microbiome)
+
+proj <- c("My.Project1")
+dbuser = "myusername"; dbpwd = "mypasswd"; 
+
+# Get sample information matrix for the selected projects	
+project.info <- fetch.sample.info(proj, dbuser = dbuser, dbpwd = dbpwd, dbname = "Phyloarray")
+```
 
 
 

@@ -8,10 +8,13 @@ your own data files:
 # Load the package 
 library(microbiome)  
 
-# Load phylogeny.info
+# Load phylogeny.info, from the output directory
 data.directory <- system.file("extdata", package = "microbiome")
 phylogeny.info <- read.profiling(level = "phylogeny.info", 
 	       	  		       data.dir = data.directory)
+
+# Alternative way to read phylogeny.info
+phylogeny.info <- GetPhylogeny("HITChip")
 
 # Find species that correspond to L2 Atopobium group
 # Change the options to have mapping between different taxonomic levels

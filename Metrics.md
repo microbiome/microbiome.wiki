@@ -29,13 +29,13 @@ print(head(cc))
 ```
 
 ```
-##       X1                           X2 pearson qvalue
-## 21   bmi           Anaerobiospirillum  0.6100 0.8664
-## 243  bmi Megasphaera elsdenii et rel.  0.6041 0.8664
-## 303  bmi            Propionibacterium  0.5646 0.8664
-## 306  bmi              Proteus et rel.  0.5617 0.8664
-## 154 time                    Dialister -0.5421 0.8664
-## 171  bmi     Escherichia coli et rel.  0.5299 0.8664
+##      X1                               X2 pearson qvalue
+## 110 age                         Serratia  0.4739 0.8774
+## 108 age    Ruminococcus lactaris et rel. -0.4475 0.8774
+## 105 age      Ruminococcus bromii et rel. -0.4263 0.8774
+## 41  age Clostridium orbiscindens et rel. -0.4243 0.8774
+## 59  age Eubacterium cylindroides et rel. -0.4084 0.8774
+## 112 age                   Staphylococcus  0.4083 0.8774
 ```
 
 
