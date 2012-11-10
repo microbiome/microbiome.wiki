@@ -27,12 +27,7 @@ cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode 
 ```
 
 ```
-## The following object(s) are masked from 'x (position 3)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 4)':
-## 
-##     correlation, qvalue, X1, X2
+## Error: Non-numeric argument to mathematical function
 ```
 
 ```r
@@ -41,13 +36,9 @@ print(head(cc))
 ```
 
 ```
-##       X1                           X2 pearson qvalue
-## 21   bmi           Anaerobiospirillum  0.6100 0.8664
-## 243  bmi Megasphaera elsdenii et rel.  0.6041 0.8664
-## 303  bmi            Propionibacterium  0.5646 0.8664
-## 306  bmi              Proteus et rel.  0.5617 0.8664
-## 154 time                    Dialister -0.5421 0.8664
-## 171  bmi     Escherichia coli et rel.  0.5299 0.8664
+## Error: error in evaluating the argument 'x' in selecting a method for
+## function 'print': Error in head(cc) : error in evaluating the argument 'x'
+## in selecting a method for function 'head': Error: object 'cc' not found
 ```
 
 
@@ -63,12 +54,10 @@ cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated))
 ## The following object(s) are masked from 'x (position 3)':
 ## 
 ##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 4)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 5)':
-## 
-##     correlation, qvalue, X1, X2
+```
+
+```
+## Error: Non-numeric argument to mathematical function
 ```
 
 ```r
@@ -77,6 +66,7 @@ tmp <- PlotMatrix(t(cc$cor), type = "twoway")
 ```
 
 ```
-## Error: argument is not a matrix
+## Error: error in evaluating the argument 'x' in selecting a method for
+## function 't': Error: object 'cc' not found
 ```
 
