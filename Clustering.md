@@ -29,3 +29,24 @@ plot(hc, hang = -1, main = "Hierarchical clustering (log10 scale)")
 
 ![plot of chunk clustering-example](figure/clustering-example2.png) 
 
+
+## Saving clustering image to a file
+
+The output options include pdf, jpeg, png, tiff, postscript, and emf. Save the file into a file as follows. The examples show how to plot PDF and TIFF output. Modify accordingly to store to the other formats.
+
+
+```r
+pdf("myplot.pdf")
+plot(hc, hang = -1, main = "Hierarchical clustering (log10 scale)")
+dev.off()
+```
+
+
+
+```r
+tiff("myplot.tif")
+plot(hc, hang = -1, main = "Hierarchical clustering (log10 scale)")
+dev.off()
+```
+
+

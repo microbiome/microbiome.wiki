@@ -106,9 +106,16 @@ PhyloPlot(vec, title.text = phylotype, xlab.text = "HITChip signal")
 ```
 
 ```
-## Error: 'PlotMixtureUnivariate' is not an exported object from
-## 'namespace:netresponse'
+## $plot
 ```
+
+```
+## 
+## $model
+## NetResponseModel object
+```
+
+![plot of chunk visu-example3](figure/visu-example3.png) 
 
 
 

@@ -18,3 +18,20 @@ plot(hc, hang=-1, main = "Hierarchical clustering (absolute scale)")
 hc <- calculate.hclust(log10(oligo.matrix.nolog.simulated), method = "complete", metric = "correlation")
 plot(hc, hang=-1, main = "Hierarchical clustering (log10 scale)")
 ```
+
+## Saving clustering image to a file
+
+The output options include pdf, jpeg, png, tiff, postscript, and emf. Save the file into a file as follows. The examples show how to plot PDF and TIFF output. Modify accordingly to store to the other formats.
+
+```{r clustering-saving, message=FALSE, warning=FALSE, eval=FALSE}
+pdf("myplot.pdf")
+plot(hc, hang=-1, main = "Hierarchical clustering (log10 scale)")
+dev.off()
+```
+
+```{r clustering-saving2, message=FALSE, warning=FALSE, eval=FALSE}
+tiff("myplot.tif")
+plot(hc, hang=-1, main = "Hierarchical clustering (log10 scale)")
+dev.off()
+```
+
