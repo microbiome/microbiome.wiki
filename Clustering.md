@@ -50,3 +50,12 @@ dev.off()
 ```
 
 
+To save in Microsoft format, you can try (not tested yet, reports welcome):
+
+
+```r
+plot(hc, hang = -1, main = "Hierarchical clustering (log10 scale)")
+savePlot("myplot.emf", type = "emf")
+dev.off()
+```
+
