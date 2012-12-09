@@ -30,7 +30,7 @@ print(head(cc))
 Matrix mode plus visualization for the similarity matrix:  
 
 ```{r metrics-example3, fig.width=8, fig.height=8, warning=FALSE, message=FALSE}
-cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated))
+cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode = "matrix")
 
 tmp <- PlotMatrix(t(cc$cor), type = "twoway")
 ```

@@ -7,7 +7,7 @@ This page shows how to define data matrices within R. To read data from files, s
 
 If you provide sample metadata in the standard format described below, you will have easier access to many [analysis tools](analysis). Sample metadata can be defined provided as data.frame, as in the simulated example:
 
-```{r data-data, message=FALSE}
+```{r data-data, message=FALSE, warning=FALSE}
 # Load the package
 library(microbiome)
 

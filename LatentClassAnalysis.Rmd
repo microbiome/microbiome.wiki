@@ -1,8 +1,7 @@
 ### Histogram, density, and latent class estimates
 
 ```{r visu-example3, fig.width=8, fig.height=8, warning=FALSE, message=FALSE}
-phylotype <- "Leminorella"
-vec <- genus.matrix.log10.simulated[phylotype, ]
-p <- PhyloPlot(vec, title.text = phylotype, xlab.text = "HITChip signal")
+vec <- c(rnorm(100), rnorm(100, mean = 3))
+p <- PhyloPlot(vec, title.text = "phylotype", xlab.text = "HITChip signal")
 print(p)
 ```
