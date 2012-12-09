@@ -40,7 +40,7 @@ N <- ncol(genus.matrix.log10.simulated)
 
 # Create some random sample information for the metadata
 metadata.simulated <- data.frame(list(
-              sampleID = colnames(genus.matrix.nolog.simulated),
+              sampleID = colnames(genus.matrix.log10.simulated),
 	      subjectID = paste("subjectID", rep(1:4, 5)),
 	      group = sample(paste("group", rep(1:4, 5))),
 	      time = paste("group", rep(1:4, 5)),

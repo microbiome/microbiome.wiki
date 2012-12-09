@@ -51,17 +51,11 @@ genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa",
 N <- ncol(genus.matrix.log10.simulated)
 
 # Create some random sample information for the metadata
-metadata.simulated <- data.frame(list(sampleID = colnames(genus.matrix.nolog.simulated), 
+metadata.simulated <- data.frame(list(sampleID = colnames(genus.matrix.log10.simulated), 
     subjectID = paste("subjectID", rep(1:4, 5)), group = sample(paste("group", 
         rep(1:4, 5))), time = paste("group", rep(1:4, 5)), age = runif(N, 0, 
         100), gender = sample(c("M", "F"), N, replace = TRUE), diet = sample(c("Apricots", 
         "Beverages", "Carrots"), N, replace = TRUE)))
-```
-
-```
-## Error: error in evaluating the argument 'x' in selecting a method for
-## function 'colnames': Error: object 'genus.matrix.nolog.simulated' not
-## found
 ```
 
 
