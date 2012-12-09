@@ -1,6 +1,6 @@
 ### Univariate Gaussian mixture model
 
-Example on fitting and visualizing Variational Dirichlet process univariate Gaussian mixture. Kindly cite [this article](http://bioinformatics.oxfordjournals.org/content/early/2010/09/02/bioinformatics.btq500.abstract.html?ijkey=N1zzjtUBRng3wCM&keytype=ref).
+Fit and visualize Variational Dirichlet process univariate Gaussian mixture. Kindly cite [this article](http://bioinformatics.oxfordjournals.org/content/26/21/2713.short).
 
 
 ```r
@@ -23,7 +23,7 @@ print(p)
 
 ### Multivariate Gaussian mixture model
 
-Example on fitting and visualizing Variational Dirichlet process multivariate Gaussian mixture. Kindly cite [this article](http://bioinformatics.oxfordjournals.org/content/early/2010/09/02/bioinformatics.btq500.abstract.html?ijkey=N1zzjtUBRng3wCM&keytype=ref).
+Example on fitting and visualizing Variational Dirichlet process multivariate Gaussian mixture. Kindly cite [this article](http://bioinformatics.oxfordjournals.org/content/26/21/2713.short).
 
 
 ```r
