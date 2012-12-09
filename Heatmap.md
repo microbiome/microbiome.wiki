@@ -57,12 +57,4 @@ tmp <- PlotPhylochipHeatmap(oligo.matrix.nolog.simulated, phylogeny.info, level 
 dev.off()
 ```
 
-```
-## pdf 
-##   2
-```
-
-
-
-
 

@@ -58,6 +58,12 @@ metadata.simulated <- data.frame(list(sampleID = colnames(oligo.matrix.nolog.sim
         "Beverages", "Carrots"), N, replace = TRUE)))
 ```
 
+```
+## Error: error in evaluating the argument 'x' in selecting a method for
+## function 'colnames': Error: object 'oligo.matrix.nolog.simulated' not
+## found
+```
+
 
 
 We can also add functions to read metadata directly from a text file. Kindly provide an example data set, and we can work it out..
@@ -82,6 +88,6 @@ print(system.file("extdata", package = "microbiome"))
 ```
 
 ```
-## [1] "/home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata"
+## [1] "/home/lei/bin/R-2.15.2/library/microbiome/extdata"
 ```
 
