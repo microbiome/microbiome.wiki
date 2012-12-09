@@ -13,7 +13,6 @@ m <- mixture.model(x, mixture.method = "vdp", max.responses = 10)
 
 # Plot the data and estimated modes
 p <- PlotMixtureUnivariate(x, means = m$mu, sds = m$sd, ws = m$w, binwidth = 0.1, qofz = m$qofz)
-print(p)
 ```
 
 ### Multivariate Gaussian mixture model
@@ -43,7 +42,6 @@ m <- mixture.model(D, mixture.method = "vdp", pca.basis = FALSE)
 #  on diagonal covariance matrices, so the ellipsoidal axes of the 
 #  Gaussian modes are parallel to the coordinate axes.)
 p <- PlotMixtureMultivariate(D, means = m$mu, sds = m$sd, ws = m$w, modes = apply(m$qofz,1,which.max))
-print(p)
 ```
 
 ### Version information

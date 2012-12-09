@@ -15,10 +15,7 @@ m <- mixture.model(x, mixture.method = "vdp", max.responses = 10)
 # Plot the data and estimated modes
 p <- PlotMixtureUnivariate(x, means = m$mu, sds = m$sd, ws = m$w, binwidth = 0.1, 
     qofz = m$qofz)
-print(p)
 ```
-
-![plot of chunk LCA1](figure/LCA1.png) 
 
 
 ### Multivariate Gaussian mixture model
@@ -49,13 +46,7 @@ p <- PlotMixtureMultivariate(D, means = m$mu, sds = m$sd, ws = m$w, modes = appl
     1, which.max))
 ```
 
-![plot of chunk LCA2](figure/LCA21.png) 
-
-```r
-print(p)
-```
-
-![plot of chunk LCA2](figure/LCA22.png) 
+![plot of chunk LCA2](figure/LCA2.png) 
 
 
 ### Version information
