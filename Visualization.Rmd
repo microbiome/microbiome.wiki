@@ -45,3 +45,9 @@ print(p)
 ```
 
 
+### Version information
+
+```{r versioninfo}
+sessionInfo()
+```
+
