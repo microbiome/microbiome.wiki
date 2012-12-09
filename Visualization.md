@@ -41,15 +41,18 @@ theme_set(theme_bw(15))
 ggplot(aes(x = Comp.1, y = Comp.2), data = proj) + geom_point()
 ```
 
-![plot of chunk visu-example](figure/visu-example1.png) 
+![plot of chunk visu-example](figure/visu-example.png) 
 
 ```r
 
+```
+
+```r
 # Plot the projection with sample names
 ggplot(aes(x = Comp.1, y = Comp.2, label = rownames(proj)), data = proj) + geom_text()
 ```
 
-![plot of chunk visu-example](figure/visu-example2.png) 
+![plot of chunk visu-example2](figure/visu-example2.png) 
 
 
 
@@ -67,7 +70,7 @@ p <- p + xlab("Age (y)") + ylab("HITChip Signal")
 print(p)
 ```
 
-![plot of chunk visu-example2](figure/visu-example2.png) 
+![plot of chunk visu-example3](figure/visu-example3.png) 
 
 
 

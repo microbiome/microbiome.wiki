@@ -24,6 +24,8 @@ library(ggplot2);
 theme_set(theme_bw(15))
 ggplot(aes(x = Comp.1, y = Comp.2), data = proj) + geom_point()
 
+
+```{r visu-example2, message=FALSE, message=FALSE, fig.height=8, fig.width=8}
 # Plot the projection with sample names
 ggplot(aes(x = Comp.1, y = Comp.2, label = rownames(proj)), data = proj) + geom_text()
 ```
@@ -33,7 +35,7 @@ ggplot(aes(x = Comp.1, y = Comp.2, label = rownames(proj)), data = proj) + geom_
 
 Plot subject age versus phylotype abundance with smoothed confidence intervals:
 
-```{r visu-example2, fig.width=8, fig.height=8, message=FALSE, warning=FALSE}
+```{r visu-example3, fig.width=8, fig.height=8, message=FALSE, warning=FALSE}
 library(microbiome)
 N <- 250
 df <- data.frame(age = sort(runif(N, 0, 100)), hitchip = rnorm(N))
