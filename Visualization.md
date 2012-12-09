@@ -60,29 +60,14 @@ Plot subject age versus phylotype abundance with smoothed confidence intervals:
 
 ```r
 library(microbiome)
-
-data.directory <- system.file("extdata", package = "microbiome")
-metadata.example.file <- paste(data.directory, "/metadata.tab", sep = "")
-metadata.simulated <- read.csv(metadata.example.file, sep = "\t", as.is = TRUE)
-
-genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "nmf", 
-    data.dir = data.directory, log10 = TRUE)
-
-samples <- metadata.simulated$sampleID
-age <- metadata.simulated$age
-phylotype <- "Actinomycetaceae"
-signal <- genus.matrix.log10.simulated[phylotype, samples]
-df <- data.frame(age = age, hitchip = signal)
+N <- 250
+df <- data.frame(age = sort(runif(N, 0, 100)), hitchip = rnorm(N))
 p <- vwReg(hitchip ~ age, df, shade = TRUE, mweight = TRUE, verbose = FALSE)
 p <- p + xlab("Age (y)") + ylab("HITChip Signal")
 print(p)
 ```
 
 ![plot of chunk visu-example2](figure/visu-example2.png) 
-
-
-
-
 
 
 

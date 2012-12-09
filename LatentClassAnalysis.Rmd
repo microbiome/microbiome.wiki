@@ -45,3 +45,11 @@ m <- mixture.model(D, mixture.method = "vdp", pca.basis = FALSE)
 p <- PlotMixtureMultivariate(D, means = m$mu, sds = m$sd, ws = m$w, modes = apply(m$qofz,1,which.max))
 print(p)
 ```
+
+### Version information
+
+```{r versioninfo}
+sessionInfo()
+```
+
+
