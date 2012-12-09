@@ -3,6 +3,8 @@
 [Hierarchical clustering](clustering)  
 [Heatmaps](heatmap)  
 [Interactive motionchart](motionchart)  
+[Histograms, Clusters](LatentClassAnalysis)  
+
 
 ### Data projections
 
@@ -19,11 +21,11 @@ proj <- project.data(t(genus.matrix.log10.simulated), type = "MDS.nonmetric")
 
 # Plot the projection
 library(ggplot2); 
+theme_set(theme_bw(15))
 ggplot(aes(x = Comp.1, y = Comp.2), data = proj) + geom_point()
 
 # Plot the projection with sample names
-plot(proj)
-text(labels = rownames(proj), x = proj$Comp.1, y = proj$Comp.2)
+ggplot(aes(x = Comp.1, y = Comp.2, label = rownames(proj)), data = proj) + geom_text()
 ```
 
 
@@ -42,11 +44,8 @@ genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "nmf",
 			             data.dir = data.directory, log10 = TRUE)  
 
 samples <- metadata.simulated$sampleID
-
 age <- metadata.simulated$age
-
 phylotype <- "Actinomycetaceae"
-
 signal <- genus.matrix.log10.simulated[phylotype, samples]
 
 df <- data.frame(age = age, hitchip = signal)
@@ -63,13 +62,7 @@ print(p)
 ```
 
 
-### Histogram, density, and latent class estimates
 
-```{r visu-example3, fig.width=8, fig.height=8, warning=FALSE, message=FALSE}
-phylotype <- "Leminorella"
-vec <- genus.matrix.log10.simulated[phylotype, ]
-PhyloPlot(vec, title.text = phylotype, xlab.text = "HITChip signal")
-```
 
 
 
