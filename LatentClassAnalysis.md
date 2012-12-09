@@ -1,6 +1,6 @@
 ### Univariate Gaussian mixture model
 
-Fit and visualize Variational Dirichlet process univariate Gaussian mixture. Kindly cite [this article](http://bioinformatics.oxfordjournals.org/content/26/21/2713.short).
+Fit and visualize Variational Dirichlet process univariate infinite Gaussian mixture. 
 
 
 ```r
@@ -24,7 +24,8 @@ print(p)
 
 ### Multivariate Gaussian mixture model
 
-Example on fitting and visualizing Variational Dirichlet process multivariate Gaussian mixture. Kindly cite [this article](http://bioinformatics.oxfordjournals.org/content/26/21/2713.short).
+Fit and visualize Variational Dirichlet process multivariate infinite Gaussian mixture. This variational version, partially written in C by [Honkela et al. 2008](http://www.sciencedirect.com/science/article/pii/S0925231208000659) is a particularly fast implementation of an infinite Gaussian mixture. Kindly cite [this article](http://bioinformatics.oxfordjournals.org/content/26/21/2713.short). Note that the implementation relies on diagonal covariances on the Gaussian modes.
+
 
 
 ```r

@@ -1,7 +1,7 @@
 library(knitr)
 
 #fs <- sample(list.files(pattern = ".Rmd$"))
-fs <- c("LatentClassAnalysis.Rmd", "Visualization.Rmd")
+fs <- c("LatentClassAnalysis.Rmd", "Visualization.Rmd", "Phylogeny.Rmd")
 
 for (f in fs) { knit(f) }
 
