@@ -64,7 +64,10 @@ N <- 250
 df <- data.frame(age = sort(runif(N, 0, 100)), hitchip = rnorm(N))
 p <- vwReg(hitchip ~ age, df, shade = TRUE, mweight = TRUE, verbose = FALSE)
 p <- p + xlab("Age (y)") + ylab("HITChip Signal")
+print(p)
 ```
+
+![plot of chunk visu-example2](figure/visu-example2.png) 
 
 
 
