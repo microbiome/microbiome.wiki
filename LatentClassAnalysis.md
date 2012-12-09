@@ -3,7 +3,7 @@
 
 ```r
 library(microbiome)
-vec <- c(rnorm(100), rnorm(100, mean = 3))
+vec <- c(rnorm(100), rnorm(100, mean = 5))
 p <- PhyloPlot(vec, title.text = "phylotype", xlab.text = "HITChip signal")
 ```
 
@@ -12,11 +12,8 @@ p <- PhyloPlot(vec, title.text = "phylotype", xlab.text = "HITChip signal")
 ```
 
 ```r
-print(p)
+print(p$plot)
 ```
 
-```
-## Error: error in evaluating the argument 'x' in selecting a method for
-## function 'print': Error: object 'p' not found
-```
+![plot of chunk visu-example3](figure/visu-example3.png) 
 
