@@ -6,19 +6,16 @@ Fit and visualize Variational Dirichlet process multivariate infinite Gaussian m
 ```{r LCA2, fig.width=8, fig.height=8, warning=FALSE, message=FALSE}
 library(netresponse)
 
-# Generate simulated data with three Gaussian modes
-set.seed(3488400)
-Ns <- 200
-Nd <- 2
-D <- rbind(matrix(rnorm(Ns*Nd, mean = 0), ncol = Nd), 
-      	    matrix(rnorm(Ns*Nd, mean = 3), ncol = Nd),
-      	    cbind(rnorm(Ns, mean = -3), rnorm(Ns, mean = 3))
-	    )
+# Generate simulated data
+res <- generate.toydata(Dim = 2)
+D <- res$data
+component.means <- res$means
+component.sds   <- res$sds
 
 # Fit the mixture
 m <- mixture.model(D, mixture.method = "vdp", pca.basis = FALSE)
 
-# Plot the data and estimated modes. If data dimensionality exceeds 2, 
+# Plot the data, and indicate estimated modes with colors. If data dimensionality exceeds 2, 
 # the results are visualized on PCA projection
 # (with pca.basis = TRUE the data is projected on PCA coordinates;
 #  without loss of information. This trick can help to avoid overlearning 
