@@ -16,6 +16,8 @@ Kindly report any problems to [the admins](contact).
 [Phylogeny analysis](phylogeny)  
 [Similarity/Dissimilarity matrices](metrics)  
 [Stability analysis](stability)  
+[Latent Class Analysis](LatentClassAnalysis)  
+[Functional Network Analysis](NetResponse)  
 
 ## Miscellaneous
 [Utilities](utilities)  
