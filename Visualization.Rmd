@@ -24,6 +24,8 @@ library(ggplot2);
 theme_set(theme_bw(15))
 ggplot(aes(x = Comp.1, y = Comp.2), data = proj) + geom_point()
 
+
+```{r visu-example2, message=FALSE, message=FALSE, fig.height=8, fig.width=8}
 # Plot the projection with sample names
 ggplot(aes(x = Comp.1, y = Comp.2, label = rownames(proj)), data = proj) + geom_text()
 ```
@@ -33,28 +35,19 @@ ggplot(aes(x = Comp.1, y = Comp.2, label = rownames(proj)), data = proj) + geom_
 
 Plot subject age versus phylotype abundance with smoothed confidence intervals:
 
-```{r visu-example2, fig.width=8, fig.height=8, message=FALSE, warning=FALSE}
+```{r visu-example3, fig.width=8, fig.height=8, message=FALSE, warning=FALSE}
 library(microbiome)
-
-data.directory <- system.file("extdata", package = "microbiome")
-metadata.example.file <- paste(data.directory, "/metadata.tab", sep = "")
-metadata.simulated <- read.csv(metadata.example.file, sep = "\t", as.is = TRUE)
-
-genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "nmf", 
-			             data.dir = data.directory, log10 = TRUE)  
-
-samples <- metadata.simulated$sampleID
-age <- metadata.simulated$age
-phylotype <- "Actinomycetaceae"
-signal <- genus.matrix.log10.simulated[phylotype, samples]
-df <- data.frame(age = age, hitchip = signal)
+N <- 250
+df <- data.frame(age = sort(runif(N, 0, 100)), hitchip = rnorm(N))
 p <- vwReg(hitchip~age, df, shade = TRUE, mweight = TRUE, verbose = FALSE)
 p <- p + xlab("Age (y)") + ylab("HITChip Signal") 
 print(p)
 ```
 
 
+### Version information
 
-
-
+```{r versioninfo}
+sessionInfo()
+```
 
