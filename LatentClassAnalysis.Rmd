@@ -2,7 +2,7 @@
 
 ```{r visu-example3, fig.width=8, fig.height=8, warning=FALSE, message=FALSE}
 library(microbiome)
-vec <- c(rnorm(100), rnorm(100, mean = 5))
+vec <- c(rnorm(200), rnorm(200, mean = 5))
 p <- PhyloPlot(vec, title.text = "phylotype", xlab.text = "HITChip signal")
 print(p$plot)
 ```
