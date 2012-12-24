@@ -49,5 +49,8 @@ p <- p + ylab("Fold change") + xlab("") + ggtitle("My barplot")
 p <- p + theme(legend.position = "right")
 p <- p + scale_fill_manual(values = l2.colors[as.character(levels(df$L2))])
 p <- p + theme(panel.border = element_rect())
+print(p)
 ```
+
+![plot of chunk barplot-example](figure/barplot-example.png) 
 
