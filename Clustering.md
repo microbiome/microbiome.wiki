@@ -9,12 +9,10 @@ library(microbiome)
 ```
 
 ```
-##      Package   
-## [1,] "affydata"
-##      LibPath                                                          
-## [1,] "/Library/Frameworks/R.framework/Versions/2.15/Resources/library"
-##      Item       Title                        
-## [1,] "Dilution" "AffyBatch instance Dilution"
+##      Package    LibPath                          Item      
+## [1,] "affydata" "/home/lei/bin/R-2.15.2/library" "Dilution"
+##      Title                        
+## [1,] "AffyBatch instance Dilution"
 ```
 
 ```
@@ -35,11 +33,11 @@ library(microbiome)
 ## *
 ## *    for example 
 ## *
-## *          ALLOW_WGCNA_THREADS=24
+## *          ALLOW_WGCNA_THREADS=4
 ## *
 ## *    To set the environment variable in linux bash shell, type 
 ## *
-## *           export ALLOW_WGCNA_THREADS=24
+## *           export ALLOW_WGCNA_THREADS=4
 ## *
 ## *     before running R. Other operating systems or shells will
 ## *     have a similar command to achieve the same aim.
