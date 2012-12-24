@@ -33,6 +33,7 @@ df$L1 <- l1
 df$signal <- signal
 df <- data.frame(df)
 
+# Rearrange the data.frame
 m <- melt(df)
 
 # Sort by signal (ie. change order of factors for plot)
