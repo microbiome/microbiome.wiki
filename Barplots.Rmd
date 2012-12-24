@@ -2,7 +2,7 @@
 
 
 
-```{r barplot-example, warning=FALSE}
+```{r barplot-example, warning=FALSE, messages=FALSE}
 # Load the package
 library(microbiome)
 
@@ -12,7 +12,7 @@ species.matrix.log.simulated <- read.profiling(level = "species", data.dir = dat
 phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.directory)
 
 # Pick 20 species from first sample at random
-species <- droplevels(rownames(species.matrix.log.simulated)[sample(1033, 20)])
+species <- rownames(species.matrix.log.simulated)[sample(1033, 20)]
 
 # Signal of the selected species at first sample
 signal <- species.matrix.log.simulated[species,1]
