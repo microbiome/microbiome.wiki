@@ -11,13 +11,6 @@ library(microbiome)
 data.directory <- system.file("extdata", package = "microbiome")
 species.matrix.log.simulated <- read.profiling(level = "species", data.dir = data.directory, 
     log10 = TRUE)
-```
-
-```
-## Logarithmizing the data
-```
-
-```r
 phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.directory)
 
 # Pick 20 species from first sample at random
@@ -41,13 +34,6 @@ df$signal <- signal
 df <- data.frame(df)
 
 m <- melt(df)
-```
-
-```
-## Using species, L2, L1 as id variables
-```
-
-```r
 
 # Sort by signal (ie. change order of factors for plot)
 df <- within(df, species <- factor(species, levels = species[order(signal)]))

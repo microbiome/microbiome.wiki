@@ -2,7 +2,7 @@
 
 
 
-```{r barplot-example, warning=FALSE, messages=FALSE}
+```{r barplot-example, warning=FALSE, message=FALSE}
 # Load the package
 library(microbiome)
 
