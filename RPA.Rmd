@@ -49,8 +49,8 @@ The precision \Sexpr{$\frac{1}{\taujSq}$}, can be used to quantify probe reliabi
 
 ```{rpa-visu, message=FALSE, warning=FALSE, fig.width=8, fig.height=8}
 dat <- plot(rpa.results, set = "1000_at", plots = "all")
-plot(rpa.results, set = set, plots = "data")
-plot(rpa.results, set = set, plots = "toydata.comparison")
+#dat <- plot(rpa.results, set = set, plots = "data")
+#dat <- plot(rpa.results, set = set, plots = "toydata.comparison")
 ```
 
 
@@ -72,7 +72,8 @@ rpa.results <- RPA.pointestimate(Dilution, sets, priors = priors)
  
 To preprocess other sources of short oligonucleotide array data or analogous multi-sensor observations, use the general function
 
-```{rpa-iter}
+```{rpa-iter, message=FALSE, warning=FALSE}
+S <- t(pm(Dilution, "1000_at"))
 res <- rpa.fit(S)
 ```
 
