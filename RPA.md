@@ -1,11 +1,22 @@
 # Robust Probabilistic Averaging (RPA)
 
-[Robust Probabilistic Averaging (RPA)](http://bioconductor.org/packages/release/bioc/html/RPA.html) is a general-purpose algorithm for summarizing signal from multiple probes that observe the same target with varying degrees of Gaussian noise. RPA has particular applications in probe performance analytics and fully scalable preprocessing of short oligonucleotide gene expression microarray atlases involving tens of thousands of arrays. For details, see [Lahti et al. 2011](http://www.computer.org/csdl/trans/tb/2011/01/ttb2011010217-abs.html), [Lahti et al. 2012]().
+[Robust Probabilistic Averaging (RPA)](http://bioconductor.org/packages/release/bioc/html/RPA.html) is a probabilistic algorithm for summarizing signals across multiple probes that observe the same target with varying degrees of Gaussian noise. RPA has particular applications in probe performance analytics and fully scalable preprocessing of short oligonucleotide gene expression microarray atlases involving tens of thousands of arrays. For details, see [Lahti et al. 2011](http://www.computer.org/csdl/trans/tb/2011/01/ttb2011010217-abs.html), [Lahti et al. 2012]().
+
+
+### Fully scalable preprocessing for Affymetrix expression atlases 
+
+RPA provides tools for fully scalable preprocessing of large microarray collections based on Bayesian hyperparameter updates. To speed up processing, the intermediate results are saved to temporary files. To preprocess large CEL file collections, use:
+
+
+```r
+eset <- rpa.online(cel.files, save.batches.dir = ".")
+```
+
 
 
 ### Standard Affymetrix preprocessing
 
-Affymetrix CEL files are preprocessed with 'rpa' function. RPA takes as input is an AffyBatch object. This can be obtained from CEL files with the ReadAffy function of the affy package. The output is a standard ExpressionSet object, allowing downstream analysis with standard R/BioC tools. Standard support for alternative CDF environments is provided. 
+RPA is a state-of-the-art approach for standard preprocessing of Affymetrix and other sources of short oligonucleotide array data. To preprocess Affymetrix CEL files, use the 'rpa' function. This takes as input an AffyBatch object, obtained from CEL files with the ReadAffy function of the affy package. Standard support for alternative CDF environments is provided. The output is a standard ExpressionSet object, allowing downstream analysis with standard R/BioC tools. The following example illustrates rpa with the Dilution example data: 
 
 
 ```r
@@ -23,20 +34,9 @@ eset <- rpa(Dilution)
 
 
 
-### Fully scalable preprocessing with Bayesian online-learning 
-
-RPA can be used for scalable preprocessing of arbitrarily large microarray collections based on Bayesian hyperparameter updates. To speed up processing, the intermediate results are saved to temporary files. To preprocess large CEL file collections, use:
-
-
-```r
-eset <- rpa.online(cel.files, save.batches.dir = ".")
-```
-
-
-
 ### Probe performance analytics
 
-RPA provides explicit estimates of probe affinity and noise:
+Explicit estimates of probe affinity and noise are obtained and visualized as follows:
 
 
 ```r
@@ -48,34 +48,23 @@ rpa.results <- RPA.pointestimate(Dilution, sets)
 
 # Table of probe affinity and variance parameters
 probe.parameter.table <- probe.performance(rpa.results)
-```
 
-
-The precision \Sexpr{$\frac{1}{\taujSq}$}, can be used to quantify probe reliability. Comparison of probe-specific variances across probesets may benefit from probeset-specific normalization; see help(get.probe.noise.estimates) for details. Visualize the results with:
-
-
-```r
+# plots options: 'all', 'data', 'toydata.comparison'
 dat <- plot(rpa.results, set = "1000_at", plots = "all")
 ```
 
-![plot of chunk pa-visu](figure/pa-visu.png) 
-
-```r
-# dat <- plot(rpa.results, set = set, plots = 'data') dat <-
-# plot(rpa.results, set = set, plots = 'toydata.comparison')
-```
+![plot of chunk pa-noise](figure/pa-noise.png) 
 
 
 
 ### Setting probe-specific priors
 
-Prior information of the probes can be set by tuning the shape \Sexpr{$\alpha$} and scale \Sexpr{$\beta$} parameters of the inverse Gamma conjugate prior for the variances. If the 'priors' parameter is not given, non-informative priors will be given for the other probesets:
+Prior information of the probes can be set by tuning the shape $\alpha$ and scale \Sexpr{$\beta$} parameters of the inverse Gamma conjugate prior for the variances. If the 'priors' parameter is not given, non-informative priors will be given for the other probesets:
 
 
 ```r
-priors <- list(alpha = NULL, beta = NULL, d = NULL)
 set <- "1000_at"
-priors$alpha <- 2
+priors <- list(alpha = 2, beta = NULL)
 priors$beta[[set]] <- rep(1, 16)
 probe.index <- 5
 priors$beta[[set]][[probe.index]] <- 3
