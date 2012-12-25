@@ -1,0 +1,88 @@
+# Robust Probabilistic Averaging (RPA)
+
+[Robust Probabilistic Averaging (RPA)](http://bioconductor.org/packages/release/bioc/html/RPA.html) is a general-purpose algorithm for summarizing signal from multiple probes that observe the same target with varying degrees of Gaussian noise. RPA has particular applications in probe performance analytics and fully scalable preprocessing of short oligonucleotide gene expression microarray atlases involving tens of thousands of arrays. For details, see [Lahti et al. 2011](http://www.computer.org/csdl/trans/tb/2011/01/ttb2011010217-abs.html), [Lahti et al. 2012]().
+
+
+### Standard Affymetrix preprocessing
+
+Affymetrix CEL files are preprocessed with 'rpa' function. RPA takes as input is an AffyBatch object, obtained from CEL files with the ReadAffy function of the affy package. The output is an ExpressionSet object, which allows downstream analysis of the results using standard R/BioC tools for gene expression data. Standard support for alternative CDF environments is also provided. 
+
+```{rpa, message=FALSE, warning=FALSE}
+# Load RPA
+library(RPA)
+
+# Load example data (Dilution affybatch)
+require(affy)
+require(affydata)
+data(Dilution)
+
+# Preprocess the example affybatch
+eset <- rpa(Dilution)
+```
+
+
+### Scalable preprocessing with Bayesian online-learning 
+
+RPA can be used to preprocess arbitrarily large microarray collections based on Bayesian hyperparameter updates. The algorithm reads the data in batches; the updated hyperparameters provide priors for the next batch. To speed up processing, the intermediate results are saved to temporary files in a user-specified directory (by default in the working directory "."). To preprocess large CEL file collections, provide the list of CEL files:
+
+```{rpaonline, message=FALSE, warning=FALSE, evaluate=FALSE}
+eset <- rpa.online(cel.files, save.batches.dir = ".")
+```
+
+
+### Probe performance analytics
+
+RPA provides explicit estimates of probe affinity and noise. Use RPA.pointestimate to investigate a particular probeset:
+
+```{RPA.pointestimate}
+sets <- geneNames(Dilution)[1:2]
+rpa.results <- RPA.pointestimate(Dilution, sets)
+```
+
+Estimated probe affinities, probe-specific noise level (standard deviation) and probeset-level summary estimate and probe-level signals for an example probe set. The rpa.results object contains probe-specific affinity ($\mu$) and variance ($\tau^2$)) estimates, the probeset-level summary estimate and other information.
+
+
+```{rpa-noise, warning=FALSE, message=FALSE}
+# Provide a table of probe affinity and variance parameters
+probe.parameter.table <- probe.performance(rpa.results)
+``` 
+
+The precision $\frac{1}{\taujSq}$, can be used to quantify probe reliability. Comparison of probe-specific variances across probesets may benefit from probeset-specific normalization; see help(get.probe.noise.estimates) for details. The results can be visualized with
+
+```{rpa-visu, message=FALSE, warning=FALSE, fig.width=8, fig.height=8}
+dat <- plot(rpa.results, set = "1000_at", plots = "all")
+plot(rpa.results, set = set, plots = "data")
+plot(rpa.results, set = set, plots = "toydata.comparison")
+```
+
+
+### Setting probe-specific priors
+
+Prior information of the probes can be set by tuning the shape ($\alpha$) and scale ($\beta$) parameters of the inverse Gamma conjugate prior for the variances. If the 'priors' parameter is not given, non-informative priors will be given for the other probesets:
+
+```{rpa-setpriors}
+priors <- list(alpha = NULL, beta = NULL, d = NULL)
+set <- "1000_at"
+priors$alpha <- 2
+priors$beta[[set]] <- rep(1, 16)
+probe.index <- 5
+priors$beta[[set]][[probe.index]] <- 3
+rpa.results <- RPA.pointestimate(Dilution, sets, priors = priors)
+```
+
+
+### General usage
+ 
+To preprocess other sources of short oligonucleotide array data or analogous multi-sensor observations, use the general function
+
+```{rpa-iter}
+res <- rpa.fit(S)
+```
+
+
+### Version information
+
+```{r versioninfo}
+sessionInfo()
+```
+
