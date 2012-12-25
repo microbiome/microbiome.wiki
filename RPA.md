@@ -5,7 +5,7 @@
 
 ### Standard Affymetrix preprocessing
 
-Affymetrix CEL files are preprocessed with 'rpa' function. RPA takes as input is an AffyBatch object, obtained from CEL files with the ReadAffy function of the affy package. The output is an ExpressionSet object, which allows downstream analysis of the results using standard R/BioC tools for gene expression data. Standard support for alternative CDF environments is also provided. 
+Affymetrix CEL files are preprocessed with 'rpa' function. RPA takes as input is an AffyBatch object. This can be obtained from CEL files with the ReadAffy function of the affy package. The output is a standard ExpressionSet object, allowing downstream analysis with standard R/BioC tools. Standard support for alternative CDF environments is provided. 
 
 
 ```r
@@ -25,59 +25,63 @@ eset <- rpa(Dilution)
 
 ### Scalable preprocessing with Bayesian online-learning 
 
-RPA can be used to preprocess arbitrarily large microarray collections based on Bayesian hyperparameter updates. The algorithm reads the data in batches; the updated hyperparameters provide priors for the next batch. To speed up processing, the intermediate results are saved to temporary files in a user-specified directory (by default in the working directory "."). To preprocess large CEL file collections, provide the list of CEL files:
+RPA can be used for scalable preprocessing of arbitrarily large microarray collections based on Bayesian hyperparameter updates. To speed up processing, the intermediate results are saved to temporary files. To preprocess large CEL file collections, use:
 
 
 ```r
 eset <- rpa.online(cel.files, save.batches.dir = ".")
 ```
 
-```
-## Error: 'names' attribute [2] must be the same length as the vector [0]
-```
-
 
 
 ### Probe performance analytics
 
-RPA provides explicit estimates of probe affinity and noise. Use RPA.pointestimate to investigate a particular probeset:
-
-```{RPA.pointestimate}
-sets <- geneNames(Dilution)[1:2]
-rpa.results <- RPA.pointestimate(Dilution, sets)
-```
-
-Estimated probe affinities, probe-specific noise level (standard deviation) and probeset-level summary estimate and probe-level signals for an example probe set. The rpa.results object contains probe-specific affinity ($\mu$) and variance ($\tau^2$)) estimates, the probeset-level summary estimate and other information.
-
+RPA provides explicit estimates of probe affinity and noise:
 
 
 ```r
-# Provide a table of probe affinity and variance parameters
+# Specify the probesets to investigate
+sets <- geneNames(Dilution)[1:2]
+
+# RPA probe parameters
+rpa.results <- RPA.pointestimate(Dilution, sets)
+
+# Table of probe affinity and variance parameters
 probe.parameter.table <- probe.performance(rpa.results)
 ```
 
-```
-## Error: object 'rpa.results' not found
-```
 
-
-The precision $\frac{1}{\taujSq}$, can be used to quantify probe reliability. Comparison of probe-specific variances across probesets may benefit from probeset-specific normalization; see help(get.probe.noise.estimates) for details. The results can be visualized with
+The precision \Sexpr{$\frac{1}{\taujSq}$}, can be used to quantify probe reliability. Comparison of probe-specific variances across probesets may benefit from probeset-specific normalization; see help(get.probe.noise.estimates) for details. Visualize the results with:
 
 
 ```r
 dat <- plot(rpa.results, set = "1000_at", plots = "all")
 ```
 
-```
-## Error: object 'rpa.results' not found
-```
+![plot of chunk pa-visu](figure/pa-visu1.png) 
 
 ```r
 plot(rpa.results, set = set, plots = "data")
 ```
 
 ```
-## Error: object 'rpa.results' not found
+##           20A    20B    10A    10B
+## 358160  8.152  7.920  8.508  7.932
+## 118945  7.987  7.791  7.843  7.872
+## 323731  5.751  5.414  5.486  5.379
+## 223978  9.347  9.261  9.471  9.205
+## 313420  5.484  5.856  5.917  5.972
+## 349209  9.461  9.174  9.156  9.150
+## 199525  3.825  4.745  3.859  4.182
+## 213669  6.343  6.764  5.828  6.378
+## 236739  7.998  7.854  7.915  7.571
+## 298099  7.643  7.087  6.951  7.053
+## 282744  6.919  6.826  6.896  6.741
+## 281443  8.527  8.374  8.098  8.198
+## 349198 10.490 10.398 10.244 10.187
+## 297953 11.295 11.188 11.412 11.146
+## 317054  9.278  9.279  9.326  9.409
+## 404069  7.496  7.288  7.623  7.354
 ```
 
 ```r
@@ -85,14 +89,32 @@ plot(rpa.results, set = set, plots = "toydata.comparison")
 ```
 
 ```
-## Error: object 'rpa.results' not found
+##           20A    20B    10A    10B
+## 358160  8.152  7.920  8.508  7.932
+## 118945  7.987  7.791  7.843  7.872
+## 323731  5.751  5.414  5.486  5.379
+## 223978  9.347  9.261  9.471  9.205
+## 313420  5.484  5.856  5.917  5.972
+## 349209  9.461  9.174  9.156  9.150
+## 199525  3.825  4.745  3.859  4.182
+## 213669  6.343  6.764  5.828  6.378
+## 236739  7.998  7.854  7.915  7.571
+## 298099  7.643  7.087  6.951  7.053
+## 282744  6.919  6.826  6.896  6.741
+## 281443  8.527  8.374  8.098  8.198
+## 349198 10.490 10.398 10.244 10.187
+## 297953 11.295 11.188 11.412 11.146
+## 317054  9.278  9.279  9.326  9.409
+## 404069  7.496  7.288  7.623  7.354
 ```
+
+![plot of chunk pa-visu](figure/pa-visu2.png) 
 
 
 
 ### Setting probe-specific priors
 
-Prior information of the probes can be set by tuning the shape ($\alpha$) and scale ($\beta$) parameters of the inverse Gamma conjugate prior for the variances. If the 'priors' parameter is not given, non-informative priors will be given for the other probesets:
+Prior information of the probes can be set by tuning the shape \Sexpr{$\alpha$} and scale \Sexpr{$\beta$} parameters of the inverse Gamma conjugate prior for the variances. If the 'priors' parameter is not given, non-informative priors will be given for the other probesets:
 
 
 ```r
@@ -126,9 +148,12 @@ rpa.results <- RPA.pointestimate(Dilution, sets, priors = priors)
 ```
 
 ```
-## Error: object 'sets' not found
+## Summarizing probeset 1000_at : 1 / 2 ...
 ```
 
+```
+## Summarizing probeset 1001_at : 2 / 2 ...
+```
 
 
 ### General usage
