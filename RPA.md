@@ -23,7 +23,7 @@ eset <- rpa(Dilution)
 
 
 
-### Scalable preprocessing with Bayesian online-learning 
+### Fully scalable preprocessing with Bayesian online-learning 
 
 RPA can be used for scalable preprocessing of arbitrarily large microarray collections based on Bayesian hyperparameter updates. To speed up processing, the intermediate results are saved to temporary files. To preprocess large CEL file collections, use:
 
@@ -125,34 +125,6 @@ priors$beta[[set]] <- rep(1, 16)
 probe.index <- 5
 priors$beta[[set]][[probe.index]] <- 3
 rpa.results <- RPA.pointestimate(Dilution, sets, priors = priors)
-```
-
-```
-## Preprocessing affybatch...
-```
-
-```
-## Background correcting...
-```
-
-```
-## Normalizing...
-```
-
-```
-## Logging PM values...
-```
-
-```
-## Retrieving probe positions...
-```
-
-```
-## Summarizing probeset 1000_at : 1 / 2 ...
-```
-
-```
-## Summarizing probeset 1001_at : 2 / 2 ...
 ```
 
 

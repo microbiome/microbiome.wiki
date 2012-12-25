@@ -21,7 +21,7 @@ eset <- rpa(Dilution)
 ```
 
 
-### Scalable preprocessing with Bayesian online-learning 
+### Fully scalable preprocessing with Bayesian online-learning 
 
 RPA can be used for scalable preprocessing of arbitrarily large microarray collections based on Bayesian hyperparameter updates. To speed up processing, the intermediate results are saved to temporary files. To preprocess large CEL file collections, use:
 
@@ -58,7 +58,7 @@ plot(rpa.results, set = set, plots = "toydata.comparison")
 
 Prior information of the probes can be set by tuning the shape \Sexpr{$\alpha$} and scale \Sexpr{$\beta$} parameters of the inverse Gamma conjugate prior for the variances. If the 'priors' parameter is not given, non-informative priors will be given for the other probesets:
 
-```{rpa-setpriors}
+```{rpa-setpriors, message=FALSE, warning=FALSE}
 priors <- list(alpha = NULL, beta = NULL, d = NULL)
 set <- "1000_at"
 priors$alpha <- 2
