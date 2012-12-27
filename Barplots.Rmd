@@ -1,5 +1,6 @@
-## Barplot examples
+### Coloured Barplots
 
+The following example picks 20 random species and visualizes the HITChip signal as ordered barplot. In this example the bars are colored according to the L2 group. 
 
 
 ```{r barplot-example, warning=FALSE, message=FALSE, fig.width=8, fig.height=8}
