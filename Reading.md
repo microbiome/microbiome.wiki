@@ -12,7 +12,7 @@ The files are located through the microbiome package. The examples below show ho
 
 An easy way to provide sample metadata is to create a tab-separated 
 metadata file. You can create the file in Excel, for instance, then export 
-to tab-separated csv format. If you wish to benefit from ready-made analysis tools, you should use standard field names that the tools can recognize. The standard (and self-explanatory) field names include 'sampleID', 'time', 'subjectID', 'group', 'gender', 'diet', 'age'. In addition, you can include further fields and name them freely. See this [example file](https://raw.github.com/microbiome/microbiome/master/inst/extdata/metadata.tab). 
+to tab-separated csv format. If you wish to benefit from ready-made analysis tools, you should use standard field names that the tools can recognize. The standard (and self-explanatory) field names include 'sampleID', 'time', 'subjectID', 'group', 'gender', 'diet', 'age'. In addition, you can include further fields and name them freely. See this [example file](https://raw.github.com/microbiome/microbiome/master/inst/extdatametadata.tab). 
 
 The example metadata file can be read from the microbiome package with:
 
@@ -21,7 +21,7 @@ The example metadata file can be read from the microbiome package with:
 library(microbiome)
 
 # Path to example data. You can replace this with your own directory.
-data.directory <- system.file("extdata/", package = "microbiome")
+data.directory <- system.file("extdata", package = "microbiome")
 metadata.example.file <- paste(data.directory, "/metadata.tab", sep = "")
 
 # Read the file
@@ -54,16 +54,9 @@ library(microbiome)
 
 # Same but specify the data on command line.  Replace the data.directory
 # with the directory where your own data is stored.
-data.directory <- system.file("extdata/", package = "microbiome")
+data.directory <- system.file("extdata", package = "microbiome")
 genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", 
     data.dir = data.directory, log10 = TRUE)
-```
-
-```
-## Logarithmizing the data
-```
-
-```r
 
 # Oligo level data in original domain: specifying the data directory on
 # command line
@@ -106,6 +99,21 @@ oligo.nolog <- read.profiling(level = "oligo", data.dir = "data.directory/",
 ```
 
 
+### Read data from SQL database
+
+Read MySQL data for specified projects
+
+
+```r
+library(microbiome)
+
+proj <- c("My.Project1")
+dbuser = "myusername"
+dbpwd = "mypasswd"
+
+# Get sample information matrix for the selected projects
+project.info <- fetch.sample.info(proj, dbuser = dbuser, dbpwd = dbpwd, dbname = "Phyloarray")
+```
 
 
 

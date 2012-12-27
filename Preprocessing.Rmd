@@ -14,7 +14,7 @@
 
 ```{r preprocessing-example, warning=FALSE}
 library(microbiome)
-data.directory <- system.file("extdata/", package = "microbiome")
+data.directory <- system.file("extdata", package = "microbiome")
 metadata.example.file <- paste(data.directory, "/metadata.tab", sep = "")
 metadata.simulated <- read.csv(metadata.example.file, sep = "\t", as.is = TRUE)
 splitted.data <- pick.training.samples(metadata.simulated, 

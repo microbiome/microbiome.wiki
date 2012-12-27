@@ -6,7 +6,7 @@ Examples with simulated data. See [read.profiling](reading) to use your own data
 ```{r metrics-example, fig.width=8, fig.height=8, message=FALSE}
 library(microbiome)
 
-data.directory <- system.file("extdata/", package = "microbiome")
+data.directory <- system.file("extdata", package = "microbiome")
 
 genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", 
 			     	      data.dir = data.directory, log10 = TRUE)  
@@ -19,7 +19,22 @@ d <- distance.matrix(genus.matrix.log10.simulated, method = "pearson")
 
 Cross-correlate input variables between two data sets (samples x features matrices; matched samples assumed; correlations calculated between features). For instance, between phylotypes and environmental variables:
 
-```{r metrics-example2, warning=FALSE, message=FALSE}
+```{r metrics-example22, warning=FALSE, message=FALSE}
+# Determine sample size
+N <- ncol(genus.matrix.log10.simulated)
+
+# Create some random sample information for the metadata
+metadata.simulated <- data.frame(list(
+              sampleID = colnames(genus.matrix.log10.simulated),
+	      subjectID = paste("subjectID", rep(1:4, 5)),
+	      group = sample(paste("group", rep(1:4, 5))),
+	      time = paste("group", rep(1:4, 5)),
+              age = runif(N, 0, 100),
+              gender = sample(c("M", "F"), N, replace = TRUE),
+              diet = sample(c("Apricots", "Beverages", "Carrots"), 
+	      N, replace = TRUE)))
+
+# Calculate correlations between metadata and profiling data
 cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), 
       			mode = "table")
 
@@ -30,7 +45,7 @@ print(head(cc))
 Matrix mode plus visualization for the similarity matrix:  
 
 ```{r metrics-example3, fig.width=8, fig.height=8, warning=FALSE, message=FALSE}
-cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated))
+cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode = "matrix")
 
 tmp <- PlotMatrix(t(cc$cor), type = "twoway")
 ```

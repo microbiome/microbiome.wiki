@@ -1,9 +1,10 @@
 Welcome to the microbiome project wiki!
 
 * [How to get started](wiki/Overview)
-* [How to install the microbiome R package](wiki/Installation)
-* [Function documentation and examples](wiki/Documentation)
-* [Example data and data type descriptions](wiki/Data)
-* [Listing of all functions](http://microbiome.github.com/staticdocs/)
+* [Installing microbiome R package](wiki/Installation)
+* [Updating microbiome R package](wiki/Update)
+* [Using microbiome R package](wiki/Documentation)
+* [Data descriptions and examples](wiki/Data)
+* [Complete function list](http://microbiome.github.com/staticdocs/)
 * [Developer instructions](wiki/Develop)
 * [Contact information](wiki/Contact)

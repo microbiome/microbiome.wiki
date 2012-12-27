@@ -4,14 +4,17 @@ Enrichment of higher phylogenetic levels among given phylotype list.
 Examples with simulated data. See [read.profiling](reading) to use 
 your own data files:
 
-```{r phylogeny-example}
+```{r phylogeny-example, warning=FALSE, message=FALSE}
 # Load the package 
 library(microbiome)  
 
-# Load phylogeny.info
-data.directory <- system.file("extdata/", package = "microbiome")
+# Load phylogeny.info, from the output directory
+data.directory <- system.file("extdata", package = "microbiome")
 phylogeny.info <- read.profiling(level = "phylogeny.info", 
 	       	  		       data.dir = data.directory)
+
+# Alternative way to read phylogeny.info
+phylogeny.info <- GetPhylogeny("HITChip")
 
 # Find species that correspond to L2 Atopobium group
 # Change the options to have mapping between different taxonomic levels
@@ -37,7 +40,7 @@ print(enr$pval.adj)
 
 Map phylotypes between hierarchy levels:
 
-```{r phylogeny-example2}
+```{r phylogeny-example2, warning=FALSE, message=FALSE}
 m <- levelmap(phylotypes = NULL, level.from = "species", level.to = "L2", 
      			 phylogeny.info)
 ```

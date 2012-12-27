@@ -15,7 +15,7 @@ Compare two sample groups and return adjusted p-values for each phylotype. This 
 library(microbiome)
 
 # Load simulated data
-data.directory <- system.file("extdata/", package = "microbiome")
+data.directory <- system.file("extdata", package = "microbiome")
 genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", 
     data.dir = data.directory, log10 = TRUE)
 ```
@@ -45,7 +45,7 @@ pval <- check.wilcoxon(fnam = NULL, p.adjust.method = "BH")
 
 ```r
 # Same, but specify file in function arguments
-data.directory <- system.file("extdata/", package = "microbiome")
+data.directory <- system.file("extdata", package = "microbiome")
 my.file <- paste(data.directory, "L2-nmf.tab", sep = "/")
 pval <- check.wilcoxon(fnam = my.file, p.adjust.method = "BH")
 ```

@@ -11,9 +11,49 @@ If you provide sample metadata in the standard format described below, you will 
 ```r
 # Load the package
 library(microbiome)
+```
+
+```
+##      Package    LibPath                                        Item      
+## [1,] "affydata" "/home/lei/R/x86_64-pc-linux-gnu-library/2.15" "Dilution"
+##      Title                        
+## [1,] "AffyBatch instance Dilution"
+```
+
+```
+## ==========================================================================
+## *
+## *  Package WGCNA 1.23.1 loaded.
+## *
+## *    Important note: It appears that your system supports multi-threading,
+## *    but it is not enabled within WGCNA in R. 
+## *    To allow multi-threading within WGCNA with all available cores, use 
+## *
+## *          allowWGCNAThreads()
+## *
+## *    within R. Use disableWGCNAThreads() to disable threading if necessary.
+## *    Alternatively, set the following environment variable on your system:
+## *
+## *          ALLOW_WGCNA_THREADS=<number_of_processors>
+## *
+## *    for example 
+## *
+## *          ALLOW_WGCNA_THREADS=12
+## *
+## *    To set the environment variable in linux bash shell, type 
+## *
+## *           export ALLOW_WGCNA_THREADS=12
+## *
+## *     before running R. Other operating systems or shells will
+## *     have a similar command to achieve the same aim.
+## *
+## ==========================================================================
+```
+
+```r
 
 # Define file path for the simulated data (replace this with your own)
-data.directory <- system.file("extdata/", package = "microbiome")
+data.directory <- system.file("extdata", package = "microbiome")
 metadata.example.file <- paste(data.directory, "/metadata.tab", sep = "")
 
 # Read simulated metadata
@@ -41,17 +81,17 @@ The metadata needs to contain the following fields: sampleID, subjectID, group, 
 
 ```r
 # Define data directory where the files can be found
-data.directory <- system.file("extdata/", package = "microbiome")
+data.directory <- system.file("extdata", package = "microbiome")
 
 # Read logarithmized L2-nmf data (phylotypes vs. samples):
-genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "nmf", 
+genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", 
     data.dir = data.directory, log10 = TRUE)
 
 # Determine sample size
 N <- ncol(genus.matrix.log10.simulated)
 
 # Create some random sample information for the metadata
-metadata.simulated <- data.frame(list(sampleID = colnames(oligo.matrix.nolog.simulated), 
+metadata.simulated <- data.frame(list(sampleID = colnames(genus.matrix.log10.simulated), 
     subjectID = paste("subjectID", rep(1:4, 5)), group = sample(paste("group", 
         rep(1:4, 5))), time = paste("group", rep(1:4, 5)), age = runif(N, 0, 
         100), gender = sample(c("M", "F"), N, replace = TRUE), diet = sample(c("Apricots", 
@@ -78,10 +118,10 @@ The simulated data files are available as part of this package. Check the simula
 
 
 ```r
-print(system.file("extdata/", package = "microbiome"))
+print(system.file("extdata", package = "microbiome"))
 ```
 
 ```
-## [1] "/home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/"
+## [1] "/home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata"
 ```
 

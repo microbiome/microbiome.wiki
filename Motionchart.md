@@ -8,7 +8,7 @@ library(microbiome)
 
 # Load simulated example data. To use your own data, check howto at:
 # https://github.com/microbiome/microbiome/wiki/reading
-data.directory <- system.file("extdata/", package = "microbiome")
+data.directory <- system.file("extdata", package = "microbiome")
 metadata.example.file <- paste(data.directory, "/metadata.tab", sep = "")
 metadata.simulated <- read.csv(metadata.example.file, sep = "\t", as.is = TRUE)
 genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", 

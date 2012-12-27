@@ -5,7 +5,7 @@ Summarize (preprocessed) oligo-level data into phylotype level; examples with si
 
 ```r
 library(microbiome)
-data.directory <- system.file("extdata/", package = "microbiome")
+data.directory <- system.file("extdata", package = "microbiome")
 
 # Read oligo-level data (here: simulated example data)
 oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", data.dir = data.directory, 
