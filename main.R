@@ -1,10 +1,10 @@
 library(knitr)
 
-#fs <- sample(list.files(pattern = ".Rmd$"))
+fs <- sample(list.files(pattern = ".Rmd$"))
 #fs <- c("LatentClassAnalysis.Rmd", "NetResponse.Rmd")
 #fs <- c("Barplots.Rmd", "RPA.Rmd")
 #fs <- c("Clustering.Rmd")
-fs <- c("Heatmap.Rmd")
+#fs <- c("Heatmap.Rmd")
 
 for (f in fs) { knit(f) }
 

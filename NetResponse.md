@@ -20,9 +20,22 @@ sample2comp <- res$sample2comp
 # Fit NetResponse model
 set.seed(4243)
 res <- detect.responses(D, mixture.method = "vdp", pca.basis = TRUE)
+```
+
+```
+## Error: datamatrix needs to be in one of the following formats: matrix;
+## Matrix; data.frame
+```
+
+```r
 
 # List subnets (each is a list of nodes)
 subnet.id <- names(get.subnets(res))[[1]]
+```
+
+```
+## Error: unable to find an inherited method for function 'get.subnets' for
+## signature '"list"'
 ```
 
 
@@ -33,7 +46,9 @@ subnet.id <- names(get.subnets(res))[[1]]
 vis <- plot.responses(res, subnet.id, plot.mode = "pca")
 ```
 
-![plot of chunk NetResponse2](figure/NetResponse2.png) 
+```
+## Error: object 'subnet.id' not found
+```
 
 
 ### Network visualization
@@ -43,7 +58,9 @@ vis <- plot.responses(res, subnet.id, plot.mode = "pca")
 vis <- plot.responses(res, subnet.id, plot.mode = "network")
 ```
 
-![plot of chunk NetResponse3](figure/NetResponse3.png) 
+```
+## Error: object 'subnet.id' not found
+```
 
 
 ### Heatmap visualization
@@ -53,7 +70,9 @@ vis <- plot.responses(res, subnet.id, plot.mode = "network")
 vis <- plot.responses(res, subnet.id, plot.mode = "heatmap")
 ```
 
-![plot of chunk NetResponse4](figure/NetResponse4.png) 
+```
+## Error: object 'subnet.id' not found
+```
 
 
 ### Boxplot visualization
@@ -63,7 +82,9 @@ vis <- plot.responses(res, subnet.id, plot.mode = "heatmap")
 vis <- plot.responses(res, subnet.id, plot.mode = "boxplot.data")
 ```
 
-![plot of chunk NetResponse5](figure/NetResponse5.png) 
+```
+## Error: object 'subnet.id' not found
+```
 
 
 ### Barplot visualization
@@ -73,7 +94,9 @@ vis <- plot.responses(res, subnet.id, plot.mode = "boxplot.data")
 vis <- plot.responses(res, subnet.id, plot.mode = "response.barplot")
 ```
 
-![plot of chunk NetResponse6](figure/NetResponse6.png) 
+```
+## Error: object 'subnet.id' not found
+```
 
 
 ### Color scale
@@ -83,5 +106,7 @@ vis <- plot.responses(res, subnet.id, plot.mode = "response.barplot")
 plot.scale(vis$breaks, vis$palette, two.sided = TRUE)
 ```
 
-![plot of chunk NetResponse7](figure/NetResponse7.png) 
+```
+## Error: object 'vis' not found
+```
 

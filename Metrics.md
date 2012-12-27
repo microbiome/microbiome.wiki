@@ -40,13 +40,13 @@ print(head(cc))
 ```
 
 ```
-##      X1                               X2 pearson qvalue
-## 110 age                         Serratia  0.4739 0.8774
-## 108 age    Ruminococcus lactaris et rel. -0.4475 0.8774
-## 105 age      Ruminococcus bromii et rel. -0.4263 0.8774
-## 41  age Clostridium orbiscindens et rel. -0.4243 0.8774
-## 59  age Eubacterium cylindroides et rel. -0.4084 0.8774
-## 112 age                   Staphylococcus  0.4083 0.8774
+##      X1                           X2 pearson qvalue
+## 29  age     Bulleidia moorei et rel. -0.5409 0.9972
+## 110 age                     Serratia  0.4151 0.9972
+## 20  age Bacteroides plebeius et rel. -0.3864 0.9972
+## 24  age Bacteroides vulgatus et rel. -0.3711 0.9972
+## 98  age    Prevotella oralis et rel. -0.3514 0.9972
+## 125 age                  Veillonella -0.3364 0.9972
 ```
 
 

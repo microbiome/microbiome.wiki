@@ -19,6 +19,16 @@ The example metadata file can be read from the microbiome package with:
 
 ```r
 library(microbiome)
+```
+
+```
+##      Package    LibPath                                        Item      
+## [1,] "affydata" "/home/lei/R/x86_64-pc-linux-gnu-library/2.15" "Dilution"
+##      Title                        
+## [1,] "AffyBatch instance Dilution"
+```
+
+```r
 
 # Path to example data. You can replace this with your own directory.
 data.directory <- system.file("extdata", package = "microbiome")
