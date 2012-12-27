@@ -93,7 +93,7 @@ sessionInfo()
 
 ```
 ## R version 2.15.2 (2012-10-26)
-## Platform: x86_64-unknown-linux-gnu (64-bit)
+## Platform: x86_64-pc-linux-gnu (64-bit)
 ## 
 ## locale:
 ##  [1] LC_CTYPE=en_GB.UTF-8       LC_NUMERIC=C              
@@ -108,22 +108,23 @@ sessionInfo()
 ## [8] methods   base     
 ## 
 ## other attached packages:
-##  [1] hgu95av2cdf_2.11.0   AnnotationDbi_1.20.3 svDialogs_0.9-52    
-##  [4] svMisc_0.9-65        svGUI_0.9-53         microbiome_0.3.63   
-##  [7] vegan_2.0-5          permute_0.7-0        RPA_1.14.0          
-## [10] affydata_1.11.17     affy_1.36.0          Biobase_2.18.0      
-## [13] BiocGenerics_0.4.0   reshape2_1.2.2       qvalue_1.32.0       
-## [16] plyr_1.8             ggplot2_0.9.3        knitr_0.9           
+##  [1] hgu95av2cdf_2.10.0    AnnotationDbi_1.18.3  microbiome_0.3.63    
+##  [4] vegan_2.0-4           permute_0.7-0         svDialogs_0.9-52     
+##  [7] svMisc_0.9-65         svGUI_0.9-53          RPA_1.13.06          
+## [10] affydata_1.11.16      reshape2_1.2.1        qvalue_1.30.0        
+## [13] preprocessCore_1.18.0 plyr_1.7.1            ggplot2_0.9.2.1      
+## [16] DBI_0.2-5             affy_1.34.0           Biobase_2.16.0       
+## [19] BiocGenerics_0.2.0    knitr_0.8            
 ## 
 ## loaded via a namespace (and not attached):
-##  [1] affyio_1.26.0         BiocInstaller_1.8.3   colorspace_1.2-0     
-##  [4] DBI_0.2-5             dichromat_1.2-4       digest_0.6.0         
-##  [7] evaluate_0.4.3        formatR_0.7           grid_2.15.2          
-## [10] gtable_0.1.2          IRanges_1.16.4        labeling_0.1         
-## [13] lattice_0.20-10       MASS_7.3-22           munsell_0.4          
-## [16] preprocessCore_1.20.0 proto_0.3-10          RColorBrewer_1.0-5   
-## [19] RSQLite_0.11.2        scales_0.2.3          stats4_2.15.2        
-## [22] stringr_0.6.2         tools_2.15.2          zlibbioc_1.4.0
+##  [1] affyio_1.24.0       BiocInstaller_1.4.7 colorspace_1.1-1   
+##  [4] dichromat_1.2-4     digest_0.5.2        evaluate_0.4.2     
+##  [7] formatR_0.6         grid_2.15.2         gtable_0.1.1       
+## [10] IRanges_1.14.4      labeling_0.1        lattice_0.20-10    
+## [13] MASS_7.3-22         memoise_0.1         munsell_0.4        
+## [16] proto_0.3-9.2       RColorBrewer_1.0-5  RSQLite_0.11.1     
+## [19] scales_0.2.2        stats4_2.15.2       stringr_0.6.1      
+## [22] tools_2.15.2        zlibbioc_1.2.0
 ```
 
 
