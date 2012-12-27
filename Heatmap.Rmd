@@ -24,9 +24,9 @@ dc <- t(centerData(t(L1.log10.simulated)))
 tmp <- PlotMatrix(dc, type = "twoway", mar = c(5, 10, 1, 1))
 ```
 
-Denote significant correlations with stars:
+Denote significant correlations with stars. First, cross-correlate two data sets:
 
-```{r heatmap-example-stars, fig.width=8, fig.height=8, message=FALSE, warning=FALSE}
+```{r heatmap-example-stars, message=FALSE, warning=FALSE}
 # Here, cross-correlate the data with itself. 
 # Also possible to cross-correlate two different data sets.
 # that are from the same samples.
@@ -37,7 +37,11 @@ dat2 <- dc
 # n.signif: remove rows and columns without at least 1 significant association
 # order in visually appealing order
 cors <- cross.correlate(dat1, dat2, method = "spearman", n.signif = 1, mode = "matrix", order = TRUE, qth = 0.05)
+```
 
+Then rearrange the data and plot the heatmap and mark significant correlations with stars: 
+
+```{r heatmap-example-stars2, fig.width=8, fig.height=8, message=FALSE, warning=FALSE}
 # Arrange correlation matrix into a table format
 df <- melt(cors$cor)
 

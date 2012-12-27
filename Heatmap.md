@@ -8,16 +8,6 @@ own data:
 
 ```r
 library(microbiome)
-```
-
-```
-##      Package    LibPath                                        Item      
-## [1,] "affydata" "/home/lei/R/x86_64-pc-linux-gnu-library/2.15" "Dilution"
-##      Title                        
-## [1,] "AffyBatch instance Dilution"
-```
-
-```r
 
 # Load example data
 data.directory <- system.file("extdata", package = "microbiome")
@@ -36,7 +26,7 @@ tmp <- PlotMatrix(dc, type = "twoway", mar = c(5, 10, 1, 1))
 ![plot of chunk heatmap-example](figure/heatmap-example.png) 
 
 
-Denote significant correlations with stars:
+Denote significant correlations with stars. First, cross-correlate two data sets:
 
 
 ```r
@@ -55,8 +45,11 @@ cors <- cross.correlate(dat1, dat2, method = "spearman", n.signif = 1, mode = "m
 
 ![plot of chunk heatmap-example-stars](figure/heatmap-example-stars.png) 
 
-```r
 
+Then rearrange the data and plot the heatmap and mark significant correlations with stars: 
+
+
+```r
 # Arrange correlation matrix into a table format
 df <- melt(cors$cor)
 
@@ -83,6 +76,8 @@ p <- p + geom_text(data = subset(df, qvalue < 0.05), aes(x = Var1, y = Var2,
 
 print(p)
 ```
+
+![plot of chunk heatmap-example-stars2](figure/heatmap-example-stars2.png) 
 
 
 
