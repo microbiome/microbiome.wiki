@@ -43,7 +43,7 @@ cors <- cross.correlate(dat1, dat2, method = "spearman", n.signif = 1, mode = "m
     order = TRUE, qth = 0.05)
 ```
 
-![plot of chunk heatmap-example-stars](figure/heatmap-example-stars.png) 
+![plot of chunk heatmap-crosscorrelate](figure/heatmap-crosscorrelate.png) 
 
 
 Then rearrange the data and plot the heatmap and mark significant correlations with stars: 
@@ -61,16 +61,17 @@ df$Var1 <- factor(df$Var1, levels = rownames(cors$cor))
 df$Var2 <- factor(df$Var2, levels = rev(colnames(cors$cor)))
 
 # Plot the image
+theme_set(theme_bw())
 p <- ggplot(df, aes(x = Var1, y = Var2, fill = value))
 p <- p + geom_tile()
 p <- p + scale_fill_gradientn("Correlation", breaks = seq(from = -1, to = 1, 
-    by = 0.1), colours = c("darkblue", "blue", "white", "red", "darkred"), limits = c(-1, 
+    by = 0.2), colours = c("darkblue", "blue", "white", "red", "darkred"), limits = c(-1, 
     1))
-p <- p + theme_bw()
 p <- p + xlab("") + ylab("")
 
-# Mark significant cells with stars
-p <- p + opts(axis.text.x = theme_text(angle = 90, size = 6))
+# Mark significant cells with stars p <- p +
+# opts(axis.text.x=theme_text(angle = 90, size = 6))
+p <- p + opts(axis.text.x = theme_text(angle = 90))
 p <- p + geom_text(data = subset(df, qvalue < 0.05), aes(x = Var1, y = Var2, 
     label = "+"), col = "white", size = 5)
 
