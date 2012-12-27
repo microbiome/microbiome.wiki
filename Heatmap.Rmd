@@ -26,7 +26,7 @@ tmp <- PlotMatrix(dc, type = "twoway", mar = c(5, 10, 1, 1))
 
 Denote significant correlations with stars. First, cross-correlate two data sets:
 
-```{r heatmap-crosscorrelate, message=FALSE, warning=FALSE, echo=FALSE}
+```{r heatmap-crosscorrelate, message=FALSE, warning=FALSE}
 # Here, cross-correlate the data with itself. 
 # Also possible to cross-correlate two different data sets.
 # that are from the same samples.
