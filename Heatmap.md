@@ -28,21 +28,6 @@ tmp <- PlotMatrix(dc, type = "twoway", mar = c(5, 10, 1, 1))
 
 Denote significant correlations with stars. First, cross-correlate two data sets:
 
-
-```r
-# Here, cross-correlate the data with itself.  Also possible to
-# cross-correlate two different data sets.  that are from the same
-# samples.
-dat1 <- dc
-dat2 <- dc
-
-# Cross-correlate the two data sets n.signif: remove rows and columns
-# without at least 1 significant association order in visually appealing
-# order
-cors <- cross.correlate(dat1, dat2, method = "spearman", n.signif = 1, mode = "matrix", 
-    order = TRUE, qth = 0.05)
-```
-
 ![plot of chunk heatmap-crosscorrelate](figure/heatmap-crosscorrelate.png) 
 
 
@@ -69,8 +54,7 @@ p <- p + scale_fill_gradientn("Correlation", breaks = seq(from = -1, to = 1,
     1))
 p <- p + xlab("") + ylab("")
 
-# Mark significant cells with stars p <- p +
-# opts(axis.text.x=theme_text(angle = 90, size = 6))
+# Mark significant cells with stars
 p <- p + opts(axis.text.x = theme_text(angle = 90))
 p <- p + geom_text(data = subset(df, qvalue < 0.05), aes(x = Var1, y = Var2, 
     label = "+"), col = "white", size = 5)
@@ -78,7 +62,7 @@ p <- p + geom_text(data = subset(df, qvalue < 0.05), aes(x = Var1, y = Var2,
 print(p)
 ```
 
-![plot of chunk heatmap-example-stars2](figure/heatmap-example-stars2.png) 
+![plot of chunk heatmap-example-stars](figure/heatmap-example-stars.png) 
 
 
 

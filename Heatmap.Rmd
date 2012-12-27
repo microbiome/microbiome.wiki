@@ -26,7 +26,7 @@ tmp <- PlotMatrix(dc, type = "twoway", mar = c(5, 10, 1, 1))
 
 Denote significant correlations with stars. First, cross-correlate two data sets:
 
-```{r heatmap-crosscorrelate, message=FALSE, warning=FALSE}
+```{r heatmap-crosscorrelate, message=FALSE, warning=FALSE, echo=FALSE}
 # Here, cross-correlate the data with itself. 
 # Also possible to cross-correlate two different data sets.
 # that are from the same samples.
@@ -41,7 +41,7 @@ cors <- cross.correlate(dat1, dat2, method = "spearman", n.signif = 1, mode = "m
 
 Then rearrange the data and plot the heatmap and mark significant correlations with stars: 
 
-```{r heatmap-example-stars2, fig.width=8, fig.height=8, message=FALSE, warning=FALSE}
+```{r heatmap-example-stars, fig.width=8, fig.height=8, message=FALSE, warning=FALSE}
 # Arrange correlation matrix into a table format
 df <- melt(cors$cor)
 
@@ -60,7 +60,6 @@ p <- p + scale_fill_gradientn("Correlation", breaks=seq(from=-1, to=1, by=0.2), 
 p <- p + xlab("") + ylab("")
 
 # Mark significant cells with stars
-#p <- p + opts(axis.text.x=theme_text(angle = 90, size = 6))
 p <- p + opts(axis.text.x=theme_text(angle = 90))
 p <- p + geom_text(data=subset(df, qvalue < 0.05), aes(x = Var1, y = Var2, label = "+"), col = "white", size = 5)
 
