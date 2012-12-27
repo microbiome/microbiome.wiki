@@ -8,6 +8,16 @@ own data:
 
 ```r
 library(microbiome)
+```
+
+```
+##      Package    LibPath                                        Item      
+## [1,] "affydata" "/home/lei/R/x86_64-pc-linux-gnu-library/2.15" "Dilution"
+##      Title                        
+## [1,] "AffyBatch instance Dilution"
+```
+
+```r
 
 # Load example data
 data.directory <- system.file("extdata", package = "microbiome")
@@ -58,21 +68,7 @@ df$qvalue <- melt(cors$qval)$value
 
 # Order the entities for appealing visualization
 df$Var1 <- factor(df$Var1, levels = rownames(cors$cor))
-```
-
-```
-## Error: replacement has 0 rows, data has 400
-```
-
-```r
 df$Var2 <- factor(df$Var2, levels = rev(colnames(cors$cor)))
-```
-
-```
-## Error: replacement has 0 rows, data has 400
-```
-
-```r
 
 # Plot the image
 theme_set(theme_bw())
@@ -91,9 +87,7 @@ p <- p + geom_text(data = subset(df, qvalue < 0.05), aes(x = Var1, y = Var2,
 print(p)
 ```
 
-```
-## Error: object 'Var1' not found
-```
+![plot of chunk heatmap-example-stars](figure/heatmap-example-stars.png) 
 
 
 
