@@ -1,6 +1,6 @@
 # Robust Probabilistic Averaging (RPA)
 
-[Robust Probabilistic Averaging (RPA)](http://bioconductor.org/packages/release/bioc/html/RPA.html) is a probabilistic algorithm for summarizing signals across multiple probes that observe the same target with varying degrees of Gaussian noise. RPA has particular applications in probe performance analytics and fully scalable preprocessing of short oligonucleotide gene expression microarray atlases involving tens of thousands of arrays. For details, see [Lahti et al. 2011](http://www.computer.org/csdl/trans/tb/2011/01/ttb2011010217-abs.html), [Lahti et al. 2012]().
+[Robust Probabilistic Averaging (RPA)](http://bioconductor.org/packages/release/bioc/html/RPA.html) is a probabilistic algorithm for summarizing signals across multiple probes that observe the same target with varying degrees of Gaussian noise. RPA has particular applications in probe performance analytics and fully scalable preprocessing of short oligonucleotide gene expression microarray atlases involving tens of thousands of arrays. For details, see [Lahti et al. 2011](http://www.computer.org/csdl/trans/tb/2011/01/ttb2011010217-abs.html), [Lahti et al. 2012](http://arxiv.org/abs/1212.5932).
 
 
 ### Fully scalable preprocessing for Affymetrix expression atlases 
@@ -22,6 +22,16 @@ RPA is a state-of-the-art approach for standard preprocessing of Affymetrix and 
 ```r
 # Load RPA
 library(RPA)
+```
+
+```
+##      Package    LibPath                                        Item      
+## [1,] "affydata" "/home/lei/R/x86_64-pc-linux-gnu-library/2.15" "Dilution"
+##      Title                        
+## [1,] "AffyBatch instance Dilution"
+```
+
+```r
 
 # Load example data (Dilution affybatch)
 require(affy)
@@ -104,27 +114,20 @@ sessionInfo()
 ## [11] LC_MEASUREMENT=en_GB.UTF-8 LC_IDENTIFICATION=C       
 ## 
 ## attached base packages:
-## [1] tcltk     parallel  stats     graphics  grDevices utils     datasets 
-## [8] methods   base     
+## [1] parallel  stats     graphics  grDevices utils     datasets  methods  
+## [8] base     
 ## 
 ## other attached packages:
-##  [1] hgu95av2cdf_2.10.0    AnnotationDbi_1.18.3  microbiome_0.3.63    
-##  [4] vegan_2.0-4           permute_0.7-0         svDialogs_0.9-52     
-##  [7] svMisc_0.9-65         svGUI_0.9-53          RPA_1.13.06          
-## [10] affydata_1.11.16      reshape2_1.2.1        qvalue_1.30.0        
-## [13] preprocessCore_1.18.0 plyr_1.7.1            ggplot2_0.9.2.1      
-## [16] DBI_0.2-5             affy_1.34.0           Biobase_2.16.0       
-## [19] BiocGenerics_0.2.0    knitr_0.8            
+## [1] hgu95av2cdf_2.10.0   AnnotationDbi_1.18.3 RPA_1.15.13         
+## [4] affydata_1.11.16     affy_1.34.0          Biobase_2.16.0      
+## [7] BiocGenerics_0.2.0   knitr_0.8           
 ## 
 ## loaded via a namespace (and not attached):
-##  [1] affyio_1.24.0       BiocInstaller_1.4.7 colorspace_1.1-1   
-##  [4] dichromat_1.2-4     digest_0.5.2        evaluate_0.4.2     
-##  [7] formatR_0.6         grid_2.15.2         gtable_0.1.1       
-## [10] IRanges_1.14.4      labeling_0.1        lattice_0.20-10    
-## [13] MASS_7.3-22         memoise_0.1         munsell_0.4        
-## [16] proto_0.3-9.2       RColorBrewer_1.0-5  RSQLite_0.11.1     
-## [19] scales_0.2.2        stats4_2.15.2       stringr_0.6.1      
-## [22] tools_2.15.2        zlibbioc_1.2.0
+##  [1] affyio_1.24.0         BiocInstaller_1.4.7   DBI_0.2-5            
+##  [4] digest_0.5.2          evaluate_0.4.2        formatR_0.6          
+##  [7] IRanges_1.14.4        plyr_1.7.1            preprocessCore_1.18.0
+## [10] RSQLite_0.11.1        stats4_2.15.2         stringr_0.6.1        
+## [13] tools_2.15.2          zlibbioc_1.2.0
 ```
 
 
