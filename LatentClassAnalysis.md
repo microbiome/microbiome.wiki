@@ -8,26 +8,12 @@ library(netresponse)
 
 # Generate simulated data
 res <- generate.toydata(Dim = 2)
-```
-
-```
-## Error: unused argument(s) (Dim = 2)
-```
-
-```r
 D <- res$data
 component.means <- res$means
 component.sds <- res$sds
 
 # Fit the mixture
 m <- mixture.model(D, mixture.method = "vdp", pca.basis = FALSE)
-```
-
-```
-## Error: non-numeric matrix extent
-```
-
-```r
 
 # Plot the data, and indicate estimated modes with colors.  If data
 # dimensionality exceeds 2, the results are visualized on PCA projection
@@ -40,9 +26,7 @@ p <- PlotMixtureMultivariate(D, means = m$mu, sds = m$sd, ws = m$w, modes = appl
     1, which.max))
 ```
 
-```
-## Error: 'x' must be an array of at least two dimensions
-```
+![plot of chunk LCA2](figure/LCA2.png) 
 
 
 ### Univariate (infinite) Gaussian mixture model
@@ -62,20 +46,11 @@ m <- mixture.model(x, mixture.method = "vdp", max.responses = 10)
 # Plot the data and estimated modes
 p <- PlotMixtureUnivariate(x, means = m$mu, sds = m$sd, ws = m$w, binwidth = 0.1, 
     qofz = m$qofz)
-```
-
-```
-## Error: could not find function "PlotMixtureUnivariate"
-```
-
-```r
 
 print(p)
 ```
 
-```
-## Error: object 'Var1' not found
-```
+![plot of chunk LCA1](figure/LCA1.png) 
 
 
 
@@ -99,31 +74,24 @@ sessionInfo()
 ## [11] LC_MEASUREMENT=en_GB.UTF-8 LC_IDENTIFICATION=C       
 ## 
 ## attached base packages:
-##  [1] grid      tcltk     parallel  stats     graphics  grDevices utils    
-##  [8] datasets  methods   base     
+## [1] grid      parallel  stats     graphics  grDevices utils     datasets 
+## [8] methods   base     
 ## 
 ## other attached packages:
-##  [1] googleVis_0.2.17      RJSONIO_0.98-1        netresponse_1.11.01  
-##  [4] Rgraphviz_1.34.2      reshape_0.8.4         RColorBrewer_1.0-5   
-##  [7] minet_3.10.0          infotheo_1.1.0        mclust_4.0           
-## [10] graph_1.34.0          igraph0_0.5.5-2       dmt_0.8.11           
-## [13] MASS_7.3-22           Matrix_1.0-9          lattice_0.20-10      
-## [16] mvtnorm_0.9-9992      hgu95av2cdf_2.10.0    AnnotationDbi_1.18.3 
-## [19] microbiome_0.3.63     vegan_2.0-4           permute_0.7-0        
-## [22] svDialogs_0.9-52      svMisc_0.9-65         svGUI_0.9-53         
-## [25] RPA_1.13.06           affydata_1.11.16      reshape2_1.2.1       
-## [28] qvalue_1.30.0         preprocessCore_1.18.0 plyr_1.7.1           
-## [31] ggplot2_0.9.2.1       DBI_0.2-5             affy_1.34.0          
-## [34] Biobase_2.16.0        BiocGenerics_0.2.0    knitr_0.8            
+##  [1] knitr_0.8           netresponse_1.11.15 Rgraphviz_1.34.2   
+##  [4] reshape_0.8.4       plyr_1.7.1          RColorBrewer_1.0-5 
+##  [7] qvalue_1.30.0       minet_3.10.0        mclust_4.0         
+## [10] graph_1.34.0        ggplot2_0.9.2.1     infotheo_1.1.0     
+## [13] igraph0_0.5.5-2     dmt_0.8.11          MASS_7.3-22        
+## [16] Matrix_1.0-9        lattice_0.20-10     mvtnorm_0.9-9992   
 ## 
 ## loaded via a namespace (and not attached):
-##  [1] affyio_1.24.0       BiocInstaller_1.4.7 colorspace_1.1-1   
-##  [4] dichromat_1.2-4     digest_0.5.2        evaluate_0.4.2     
-##  [7] formatR_0.6         gtable_0.1.1        IRanges_1.14.4     
-## [10] labeling_0.1        memoise_0.1         munsell_0.4        
-## [13] proto_0.3-9.2       RSQLite_0.11.1      scales_0.2.2       
-## [16] stats4_2.15.2       stringr_0.6.1       tools_2.15.2       
-## [19] zlibbioc_1.2.0
+##  [1] BiocGenerics_0.2.0 colorspace_1.1-1   dichromat_1.2-4   
+##  [4] digest_0.5.2       evaluate_0.4.2     formatR_0.6       
+##  [7] gtable_0.1.1       labeling_0.1       memoise_0.1       
+## [10] munsell_0.4        proto_0.3-9.2      reshape2_1.2.1    
+## [13] scales_0.2.2       stats4_2.15.2      stringr_0.6.1     
+## [16] tcltk_2.15.2       tools_2.15.2
 ```
 
 
