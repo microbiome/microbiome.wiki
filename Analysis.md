@@ -22,7 +22,9 @@ Kindly report any problems to [the admins](contact).
 ## Miscellaneous
 [Utilities](utilities)  
 [General visualization routines](visualization)  
+[SQL Database routines](sql)  
 [Experimental code](experimental)  
+
 
 ## Data
 [Description of data formats](data)  

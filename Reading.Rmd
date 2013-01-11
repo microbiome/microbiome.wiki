@@ -91,19 +91,3 @@ oligo.nolog <- read.profiling(level = "oligo",
 	       data.dir = "data.directory/", log10 = FALSE)  
 ```
 
-### Read data from SQL database
-
-Read MySQL data for specified projects
-
-```{r reading-example4, eval=FALSE, warning=FALSE, message=FALSE}
-library(microbiome)
-
-proj <- c("My.Project1")
-dbuser = "myusername"; dbpwd = "mypasswd"; 
-
-# Get sample information matrix for the selected projects	
-project.info <- fetch.sample.info(proj, dbuser = dbuser, dbpwd = dbpwd, dbname = "Phyloarray")
-```
-
-
-
