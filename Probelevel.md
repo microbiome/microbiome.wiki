@@ -19,6 +19,10 @@ dat <- summarize.probesets(phylogeny.info, log10(oligo.matrix.nolog.simulated),
     "sum", "species", verbose = TRUE, phylotype.rm.list("HITChip"))
 ```
 
+```
+## Error: could not find function "phylotype.rm.list"
+```
+
 
 
 ### Retrieve probe-level data

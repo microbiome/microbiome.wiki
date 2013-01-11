@@ -32,11 +32,12 @@ plot(hc, hang = -1, main = "Hierarchical clustering (log10 scale)")
 
 ## Saving clustering image to a file
 
-The output options include pdf, jpeg, png, tiff, postscript, and emf. Save the file into a file as follows. The examples show how to plot PDF and TIFF output. Modify accordingly to store to the other formats.
+The output options include pdf, jpeg, png, tiff, postscript, and emf. Save the file into a file as follows. The examples show how to plot PDF and TIFF output. Modify accordingly to store to the other formats. You can also change the figure dimenions if necessary - the examples increase figure width with sample size:
 
 
 ```r
-pdf("myplot.pdf")
+
+pdf("myplot.pdf", width = 7, height = 7 * length(hc$order)/20)
 plot(hc, hang = -1, main = "Hierarchical clustering (log10 scale)")
 dev.off()
 ```
@@ -44,13 +45,14 @@ dev.off()
 
 
 ```r
-tiff("myplot.tif")
+tiff("myplot.tif", width = 480, height = 480 * length(hc$order)/20)
 plot(hc, hang = -1, main = "Hierarchical clustering (log10 scale)")
 dev.off()
 ```
 
 
-To save in Microsoft format, you can try (not tested yet, reports welcome):
+To save in Microsoft format, you can try the following. If you find a
+way to tune figure width for emf files kindly let the admins know.
 
 
 ```r

@@ -33,6 +33,10 @@ tmp <- Core2D(core, colnum = 3)
 
 
 
+
+
+
+
 <!--
 ### Bootstrap, cumulative plot and core frequencies 
 

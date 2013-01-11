@@ -7,6 +7,7 @@ Kindly report any problems to [the admins](contact).
 [Read preprocessed data](reading)
 
 ## Analysis 
+[Barplots](barplots)  
 [Clustering](clustering)  
 [Core microbiota](core)  
 [Correlation analysis](metrics)  

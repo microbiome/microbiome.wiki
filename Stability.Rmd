@@ -12,3 +12,10 @@ genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa",
 
 stability <- calculate.stability(genus.matrix.log10.simulated)$stability
 ```
+
+### Version information
+
+```{r versioninfo}
+sessionInfo()
+```
+

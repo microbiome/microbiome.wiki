@@ -8,6 +8,16 @@ own data:
 
 ```r
 library(microbiome)
+```
+
+```
+##      Package    LibPath                                        Item      
+## [1,] "affydata" "/home/lei/R/x86_64-pc-linux-gnu-library/2.15" "Dilution"
+##      Title                        
+## [1,] "AffyBatch instance Dilution"
+```
+
+```r
 
 # Load example data
 data.directory <- system.file("extdata", package = "microbiome")
@@ -24,6 +34,61 @@ tmp <- PlotMatrix(dc, type = "twoway", mar = c(5, 10, 1, 1))
 ```
 
 ![plot of chunk heatmap-example](figure/heatmap-example.png) 
+
+
+Denote significant correlations with stars. First, cross-correlate two data sets:
+
+
+```r
+# Here, cross-correlate the data with itself.  Also possible to
+# cross-correlate two different data sets.  that are from the same
+# samples.
+dat1 <- dc
+dat2 <- dc
+
+# Cross-correlate the two data sets n.signif: remove rows and columns
+# without at least 1 significant association order in visually appealing
+# order
+cors <- cross.correlate(dat1, dat2, method = "spearman", n.signif = 1, mode = "matrix", 
+    order = TRUE, qth = 0.05)
+```
+
+![plot of chunk heatmap-crosscorrelate](figure/heatmap-crosscorrelate.png) 
+
+
+Then rearrange the data and plot the heatmap and mark significant correlations with stars: 
+
+
+```r
+# Arrange correlation matrix into a table format
+df <- melt(cors$cor)
+
+# Add pre-calculated q-values
+df$qvalue <- melt(cors$qval)$value
+
+# Order the entities for appealing visualization
+df$Var1 <- factor(df$Var1, levels = rownames(cors$cor))
+df$Var2 <- factor(df$Var2, levels = rev(colnames(cors$cor)))
+
+# Plot the image
+theme_set(theme_bw())
+p <- ggplot(df, aes(x = Var1, y = Var2, fill = value))
+p <- p + geom_tile()
+p <- p + scale_fill_gradientn("Correlation", breaks = seq(from = -1, to = 1, 
+    by = 0.2), colours = c("darkblue", "blue", "white", "red", "darkred"), limits = c(-1, 
+    1))
+p <- p + xlab("") + ylab("")
+
+# Mark significant cells with stars
+p <- p + opts(axis.text.x = theme_text(angle = 90))
+p <- p + geom_text(data = subset(df, qvalue < 0.05), aes(x = Var1, y = Var2, 
+    label = "+"), col = "white", size = 5)
+
+print(p)
+```
+
+![plot of chunk heatmap-example-stars](figure/heatmap-example-stars.png) 
+
 
 
 
