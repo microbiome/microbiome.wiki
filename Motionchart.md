@@ -21,15 +21,6 @@ df <- cbind(metadata.simulated, t(genus.matrix.log10.simulated))
 # internet connection use install.packages('googleVis') to install the
 # library if needed
 library(googleVis)
-```
-
-```
-## Warning: A specification for S3 class "AsIs" in package 'RJSONIO' seems
-## equivalent to one from package 'IRanges' and is not turning on duplicate
-## class definitions for this class
-```
-
-```r
 
 # Form a motion chart from example data NOTE: the data set must be given
 # as data.frame which can contain NUMERIC and CHARACTER fields (NO

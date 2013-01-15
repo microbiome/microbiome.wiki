@@ -1,0 +1,21 @@
+### Read data from SQL database
+
+Read MySQL data for specified projects
+
+```{r reading-example4, eval=FALSE, warning=FALSE, message=FALSE}
+library(HITChipDB)
+
+proj <- c("My.Project1")
+dbuser = "myusername"; dbpwd = "mypasswd"; 
+
+# Get sample information matrix for the selected projects	
+project.info <- fetch.sample.info(proj, dbuser = dbuser, dbpwd = dbpwd, dbname = "Phyloarray")
+```
+
+List projects in MySQL database
+
+```{r reading-example5, eval=FALSE, warning=FALSE, message=FALSE}
+projs <- list.mysql.projects(dbuser, dbpwd, dbname, host = NULL, port = NULL)
+```
+
+

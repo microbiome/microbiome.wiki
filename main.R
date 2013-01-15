@@ -1,17 +1,17 @@
 library(knitr)
 
-#fs <- sample(list.files(pattern = ".Rmd$"))
+fs <- sample(list.files(pattern = ".Rmd$"))
 #fs <- c("LatentClassAnalysis.Rmd", "NetResponse.Rmd")
 #fs <- c("Barplots.Rmd", "RPA.Rmd")
 #fs <- c("Clustering.Rmd")
 #fs <- c("Heatmap.Rmd")
-fs <- c("RPA.Rmd")
+#fs <- c("RPA.Rmd")
 
 for (f in fs) { knit(f) }
 
-system("git add *.md")
-system("git add figure/*")
-system("git add *.Rmd")
-system("git commit -a -m'markdown update'")
-system("git push")
+#system("git add *.md")
+#system("git add figure/*")
+#system("git add *.Rmd")
+#system("git commit -a -m'markdown update'")
+#system("git push")
 
