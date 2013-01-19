@@ -8,7 +8,7 @@
 RPA provides tools for fully scalable preprocessing of large microarray collections based on Bayesian hyperparameter updates. To speed up processing, the intermediate results are saved to temporary files. To preprocess large CEL file collections, use:
 
 ```{rpaonline, message=FALSE, warning=FALSE, eval=FALSE}
-eset <- rpa.online(cel.files, save.batches.dir = ".")
+eset <- rpa.online(cel.files = cel.files, save.batches.dir = ".")
 ```
 
 

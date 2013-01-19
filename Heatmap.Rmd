@@ -86,7 +86,9 @@ phylogeny.info <- read.profiling(level = "phylogeny.info",
 ```
 
 
-Finally, store the image in a file (too large to be opened directly in R):
+Finally, store the image in a file (too large to be opened directly in
+R). To prevent ordering of the rows, use hclust.method = NULL in the
+function call:
 
 ```{r example3, message=FALSE, eval=FALSE}
 ppcm <- 150
