@@ -66,7 +66,17 @@ p <- p + geom_text(data=subset(df, qvalue < 0.05), aes(x = Var1, y = Var2, label
 print(p)
 ```
 
+Note the shortcut for correlation heatmap visualization in the microbiome package:
 
+```{r heatmap-example-stars2, fig.width=8, fig.height=8, message=FALSE, warning=FALSE}
+
+cors <- cross.correlate(dat1, dat2, method = "spearman", mode = "table", qth = TRUE)
+
+p <- correlation.heatmap(cors, "X1", "X2", fill = "spearman", star = "qvalue", qvalue.threshold = 0.05) 
+
+print(p)
+
+```
 
 ### Oligoprofile heatmap
 

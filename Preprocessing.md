@@ -22,6 +22,10 @@ splitted.data <- pick.training.samples(metadata.simulated, training.fraction = 0
     rseed = 1463)
 ```
 
+```
+## Error: could not find function "pick.training.samples"
+```
+
 
 
 

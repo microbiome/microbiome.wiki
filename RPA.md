@@ -9,7 +9,7 @@ RPA provides tools for fully scalable preprocessing of large microarray collecti
 
 
 ```r
-eset <- rpa.online(cel.files, save.batches.dir = ".")
+eset <- rpa.online(cel.files = cel.files, save.batches.dir = ".")
 ```
 
 
@@ -35,7 +35,7 @@ eset <- rpa(Dilution)
 ```
 ## 
 ## The downloaded source packages are in
-## 	'/tmp/RtmpE40hGL/downloaded_packages'
+## 	'/tmp/RtmpyB8Hcz/downloaded_packages'
 ```
 
 
@@ -98,7 +98,7 @@ sessionInfo()
 ```
 
 ```
-## R version 2.15.2 (2012-10-26)
+## R version 2.15.1 (2012-06-22)
 ## Platform: x86_64-pc-linux-gnu (64-bit)
 ## 
 ## locale:
@@ -110,31 +110,35 @@ sessionInfo()
 ## [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 ## 
 ## attached base packages:
-##  [1] grid      tcltk     parallel  stats     graphics  grDevices utils    
-##  [8] datasets  methods   base     
+##  [1] grid      splines   tcltk     parallel  stats     graphics  grDevices
+##  [8] utils     datasets  methods   base     
 ## 
 ## other attached packages:
-##  [1] hgu95av2cdf_2.11.0   AnnotationDbi_1.20.2 netresponse_1.11.15 
-##  [4] Rgraphviz_2.2.1      reshape_0.8.4        RColorBrewer_1.0-5  
-##  [7] minet_3.12.0         mclust_4.0           graph_1.36.0        
-## [10] infotheo_1.1.0       igraph0_0.5.5-3      dmt_0.8.10          
-## [13] MASS_7.3-22          Matrix_1.0-10        lattice_0.20-13     
-## [16] mvtnorm_0.9-9993     googleVis_0.3.0      RJSONIO_1.0-1       
-## [19] svDialogs_0.9-52     svMisc_0.9-65        svGUI_0.9-53        
-## [22] microbiome_0.3.64    vegan_2.0-5          permute_0.7-0       
-## [25] RPA_1.15.11          affydata_1.11.17     affy_1.36.0         
-## [28] Biobase_2.18.0       BiocGenerics_0.4.0   reshape2_1.2.1      
-## [31] qvalue_1.32.0        plyr_1.7.1           ggplot2_0.9.2.1     
-## [34] knitr_0.8           
+##  [1] hgu95av2cdf_2.11.0   AnnotationDbi_1.20.3 netresponse_1.11.19 
+##  [4] Rgraphviz_2.2.1      RColorBrewer_1.0-5   mclust_4.0          
+##  [7] graph_1.36.1         dmt_0.8.10           Matrix_1.0-10       
+## [10] mvtnorm_0.9-9994     microbiome_0.3.66    WGCNA_1.25-2        
+## [13] doParallel_1.0.1     iterators_1.0.6      foreach_1.4.0       
+## [16] reshape_0.8.4        cluster_1.14.2       Hmisc_3.10-1        
+## [19] survival_2.36-14     flashClust_1.01-2    dynamicTreeCut_1.21 
+## [22] impute_1.32.0        vegan_2.0-5          permute_0.7-0       
+## [25] svDialogs_0.9-52     svMisc_0.9-65        svGUI_0.9-53        
+## [28] RPA_1.15.13          affydata_1.11.17     affy_1.36.0         
+## [31] Biobase_2.18.0       BiocGenerics_0.4.0   reshape2_1.2.2      
+## [34] qvalue_1.32.0        plyr_1.8             multicore_0.1-7     
+## [37] mixOmics_4.0-2       pheatmap_0.7.4       lattice_0.20-6      
+## [40] rgl_0.92.894         igraph0_0.5.6-2      minet_3.12.0        
+## [43] infotheo_1.1.1       MASS_7.3-23          ggplot2_0.9.3       
+## [46] knitr_0.9           
 ## 
 ## loaded via a namespace (and not attached):
-##  [1] affyio_1.26.0         BiocInstaller_1.8.3   colorspace_1.2-0     
-##  [4] DBI_0.2-5             dichromat_1.2-4       digest_0.5.2         
-##  [7] evaluate_0.4.2        formatR_0.6           gtable_0.1.1         
-## [10] IRanges_1.16.3        labeling_0.1          memoise_0.1          
-## [13] munsell_0.4           preprocessCore_1.20.0 proto_0.3-9.2        
-## [16] RSQLite_0.11.2        scales_0.2.2          stats4_2.15.2        
-## [19] stringr_0.6.1         tools_2.15.2          zlibbioc_1.4.0
+##  [1] affyio_1.26.0         BiocInstaller_1.8.3   codetools_0.2-8      
+##  [4] colorspace_1.2-0      DBI_0.2-5             dichromat_1.2-4      
+##  [7] digest_0.6.0          evaluate_0.4.3        formatR_0.7          
+## [10] gtable_0.1.2          IRanges_1.16.4        labeling_0.1         
+## [13] munsell_0.4           preprocessCore_1.20.0 proto_0.3-10         
+## [16] RSQLite_0.11.2        scales_0.2.3          stats4_2.15.1        
+## [19] stringr_0.6.2         tools_2.15.1          zlibbioc_1.4.0
 ```
 
 

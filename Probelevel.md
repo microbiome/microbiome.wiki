@@ -13,10 +13,21 @@ oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", data.dir = data.
 
 # Read phylogeny map
 phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.directory)
+```
+
+```
+## Error: no lines available in input
+```
+
+```r
 
 # Summarize oligos into higher level phylotypes
 dat <- summarize.probesets(phylogeny.info, log10(oligo.matrix.nolog.simulated), 
     "sum", "species", verbose = TRUE, phylotype.rm.list("HITChip"))
+```
+
+```
+## Error: could not find function "summarize.probesets"
 ```
 
 

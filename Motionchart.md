@@ -21,6 +21,13 @@ df <- cbind(metadata.simulated, t(genus.matrix.log10.simulated))
 # internet connection use install.packages('googleVis') to install the
 # library if needed
 library(googleVis)
+```
+
+```
+## Error: there is no package called 'googleVis'
+```
+
+```r
 
 # Form a motion chart from example data NOTE: the data set must be given
 # as data.frame which can contain NUMERIC and CHARACTER fields (NO
@@ -34,9 +41,21 @@ library(googleVis)
 
 # See help(gvisMotionChart) for further details
 mchart <- gvisMotionChart(df, idvar = "sampleID", timevar = "time")
+```
+
+```
+## Error: could not find function "gvisMotionChart"
+```
+
+```r
 
 # Plot immediately (opens in browser, requires flash)
 plot(mchart)
+```
+
+```
+## Error: error in evaluating the argument 'x' in selecting a method for
+## function 'plot': Error: object 'mchart' not found
 ```
 
 

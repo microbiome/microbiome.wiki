@@ -96,6 +96,29 @@ print(p)
 ```
 
 
+Note the shortcut for correlation heatmap visualization in the microbiome package:
+
+
+```r
+
+cors <- cross.correlate(dat1, dat2, method = "spearman", mode = "table", qth = TRUE)
+```
+
+```
+## The following object(s) are masked from 'x (position 5)':
+## 
+##     correlation, qvalue, X1, X2
+```
+
+```r
+
+p <- correlation.heatmap(cors, "X1", "X2", fill = "spearman", star = "qvalue", 
+    qvalue.threshold = 0.05)
+
+print(p)
+```
+
+![plot of chunk heatmap-example-stars2](figure/heatmap-example-stars2.png) 
 
 
 ### Oligoprofile heatmap
@@ -117,7 +140,9 @@ phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.direc
 
 
 
-Finally, store the image in a file (too large to be opened directly in R):
+Finally, store the image in a file (too large to be opened directly in
+R). To prevent ordering of the rows, use hclust.method = NULL in the
+function call:
 
 
 ```r
