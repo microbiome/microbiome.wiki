@@ -22,11 +22,12 @@ proj <- project.data(t(genus.matrix.log10.simulated), type = "MDS.nonmetric")
 # Plot the projection
 library(ggplot2); 
 theme_set(theme_bw(15))
-ggplot(aes(x = Comp.1, y = Comp.2), data = proj) + geom_point()
+ggplot(aes(x = Comp.1, y = Comp.2), data = proj) + geom_point(
+```
 
+Plot the projection with sample names:
 
 ```{r visu-example2, message=FALSE, message=FALSE, fig.height=8, fig.width=8}
-# Plot the projection with sample names
 ggplot(aes(x = Comp.1, y = Comp.2, label = rownames(proj)), data = proj) + geom_text()
 ```
 

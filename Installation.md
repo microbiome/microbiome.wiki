@@ -9,7 +9,7 @@ this is already installed in WUR R-2.15.1)
   1. Open R
   1. Install dependencies from the Tools panel, or with the following commands in R:
 <pre><code>source("http://www.bioconductor.org/biocLite.R")
-biocLite(c("affy", "limma", "preprocessCore", "qvalue", "RPA", "brew","DBI","fields","ggplot2","gplots","MASS","minet","mixOmics","netresponse","nlme","outliers","plyr","RColorBrewer","reshape2","R2HTML","svDialogs","vegan","WGCNA"))
+biocLite(c("ggplot2","MASS","methods","minet","mixOmics","multicore","plyr","qvalue","reshape2","RPA","svDialogs","vegan","WGCNA"))
 </pre></code>
   1. If some of these installations fail, ensure from the tools panel that you have access to CRAN, Bioconductor and RForge repositories, then return to previous step. 
   1. Install microbiome package from GitHub by giving the following installation commands in R:
@@ -23,4 +23,5 @@ install_github(repo = "microbiome", username = "microbiome")
   1. Test installation by loading the microbiome package in R
 <pre><code>library("microbiome")</pre></code>
   1. Try out [examples with simulated data](analysis)
+
 

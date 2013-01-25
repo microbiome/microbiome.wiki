@@ -13,7 +13,10 @@ The following instructions describe how to extract and preprocess HITChip/MITChi
 
 To extract and preprocess HITChip data, give the following commands in R (on the database computer):
 
-<pre><code>library(microbiome) 
+<pre><code>
+library(devtools)  
+install_github(repo = "HITChipDB", username = "microbiome")
+library(HITChipDB) 
 params <- run.profiling.script("root", "array", "Phyloarray") 
 </pre></code>
 
