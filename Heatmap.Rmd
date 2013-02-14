@@ -95,17 +95,19 @@ phylogeny.info <- read.profiling(level = "phylogeny.info",
 	       	  		       data.dir = data.directory)
 ```
 
-
 Finally, store the image in a file (too large to be opened directly in
 R). To prevent ordering of the rows, use hclust.method = NULL in the
 function call:
 
 ```{r example3, message=FALSE, eval=FALSE}
+library(microbiome)
 ppcm <- 150
 png(filename = "oligoprofileClustering.png", 
      width = max(trunc(ppcm*21), 
                  trunc(ppcm*21*ncol(oligo.matrix.nolog.simulated)/70)), 
      height = trunc(ppcm*29.7))
+phylogeny.info <- read.profiling(level = "phylogeny.info", 
+	       	  data.dir = system.file("extdata", package = "microbiome"))
 tmp <- PlotPhylochipHeatmap(oligo.matrix.nolog.simulated, 
 				phylogeny.info, level = "L1")
 dev.off()

@@ -8,6 +8,46 @@ own data:
 
 ```r
 library(microbiome)
+```
+
+```
+##      Package    LibPath                                        Item      
+## [1,] "affydata" "/home/lei/R/x86_64-pc-linux-gnu-library/2.15" "Dilution"
+##      Title                        
+## [1,] "AffyBatch instance Dilution"
+```
+
+```
+## ==========================================================================
+## *
+## *  Package WGCNA 1.23.1 loaded.
+## *
+## *    Important note: It appears that your system supports multi-threading,
+## *    but it is not enabled within WGCNA in R. 
+## *    To allow multi-threading within WGCNA with all available cores, use 
+## *
+## *          allowWGCNAThreads()
+## *
+## *    within R. Use disableWGCNAThreads() to disable threading if necessary.
+## *    Alternatively, set the following environment variable on your system:
+## *
+## *          ALLOW_WGCNA_THREADS=<number_of_processors>
+## *
+## *    for example 
+## *
+## *          ALLOW_WGCNA_THREADS=12
+## *
+## *    To set the environment variable in linux bash shell, type 
+## *
+## *           export ALLOW_WGCNA_THREADS=12
+## *
+## *     before running R. Other operating systems or shells will
+## *     have a similar command to achieve the same aim.
+## *
+## ==========================================================================
+```
+
+```r
 
 # Load example data
 data.directory <- system.file("extdata", package = "microbiome")
@@ -102,15 +142,6 @@ Note the shortcut for correlation heatmap visualization in the microbiome packag
 ```r
 
 cors <- cross.correlate(dat1, dat2, method = "spearman", mode = "table", qth = TRUE)
-```
-
-```
-## The following object(s) are masked from 'x (position 5)':
-## 
-##     correlation, qvalue, X1, X2
-```
-
-```r
 
 p <- correlation.heatmap(cors, "X1", "X2", fill = "spearman", star = "qvalue", 
     qvalue.threshold = 0.05)
@@ -133,11 +164,23 @@ data.directory <- system.file("extdata", package = "microbiome")
 # Read Oligo level data in original domain
 oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", data.dir = data.directory, 
     log10 = FALSE)
+```
+
+```
+## Reading
+## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/oligoprofile.tab
+```
+
+```r
 
 # Read Oligo-phylogeny mapping table
 phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.directory)
 ```
 
+```
+## Reading
+## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/phylogeny.tab
+```
 
 
 Finally, store the image in a file (too large to be opened directly in
@@ -146,9 +189,12 @@ function call:
 
 
 ```r
+library(microbiome)
 ppcm <- 150
 png(filename = "oligoprofileClustering.png", width = max(trunc(ppcm * 21), trunc(ppcm * 
     21 * ncol(oligo.matrix.nolog.simulated)/70)), height = trunc(ppcm * 29.7))
+phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = system.file("extdata", 
+    package = "microbiome"))
 tmp <- PlotPhylochipHeatmap(oligo.matrix.nolog.simulated, phylogeny.info, level = "L1")
 dev.off()
 ```
