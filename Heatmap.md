@@ -193,8 +193,9 @@ library(microbiome)
 ppcm <- 150
 png(filename = "oligoprofileClustering.png", width = max(trunc(ppcm * 21), trunc(ppcm * 
     21 * ncol(oligo.matrix.nolog.simulated)/70)), height = trunc(ppcm * 29.7))
-phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = system.file("extdata", 
-    package = "microbiome"))
+phylogeny.info <- GetPhylogeny("HITChip")
+# Or get the data from your data directory phylogeny.info <-
+# read.profiling(level = 'phylogeny.info', data.dir = data.directory)
 tmp <- PlotPhylochipHeatmap(oligo.matrix.nolog.simulated, phylogeny.info, level = "L1")
 dev.off()
 ```
