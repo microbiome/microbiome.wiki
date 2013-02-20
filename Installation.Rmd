@@ -15,7 +15,7 @@ combinations. Kindly report any problems to [developers](Contact).
 
 ```{r installation, message=FALSE, warning=FALSE}
 source("http://www.bioconductor.org/biocLite.R")
-biocLite(c("affy", "DBI", "ggplot2","MASS","methods","minet","mixOmics","plyr","qvalue","reshape2","RPA","svDialogs","vegan","WGCNA", "preprocessCore", "RMySQL", "tcltk", "ggplot2", "qvalue"))
+biocLite(c("affy", "DBI", "ggplot2","MASS","methods","minet","mixOmics", "multicore", "plyr","qvalue","reshape2","RPA","svDialogs","vegan","WGCNA", "preprocessCore", "RMySQL", "tcltk", "ggplot2", "qvalue"))
 ```
 
 If some of these installations fail, ensure from the tools panel that
