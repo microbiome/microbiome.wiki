@@ -13,10 +13,6 @@ email list](contact). A typical workflow is as follows:
  1. [Read preprocessed data](reading)
  1. [Analyse the data](analysis)
 
-
-* [Using microbiome R package](wiki/Documentation)
-
-
 If you have any problems with the package, kindly [contact the
 admins](wiki/Contact).
 

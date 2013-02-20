@@ -1,8 +1,17 @@
 ### Updating microbiome R package
 
-Update to the latest version of the microbiome package with the following commands in R:
+Run the following commands in R to get the latest version:
 
 <pre><code>library(devtools)
 install_github(repo = "microbiome", username = "microbiome")
 library(microbiome)
+</pre></code>
+
+### Updating HITChipDB R package
+
+Run the following commands in R to get the latest version:
+
+<pre><code>library(devtools)
+install_github(repo = "HITChipDB", username = "microbiome")
+library(HITChipDB)
 </pre></code>

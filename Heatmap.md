@@ -1,6 +1,6 @@
 ## Visualization routines
 
-Examples with simulated data. See [read.profiling](reading) to use your 
+Examples below with simulated data. See [read.profiling](reading) to use your 
 own data:
 
 ### General-purpose matrix heatmap
@@ -49,8 +49,10 @@ library(microbiome)
 
 ```r
 
-# Load example data
+# Define data directory (here example data)
 data.directory <- system.file("extdata", package = "microbiome")
+
+# Load example data
 L1.log10.simulated <- read.profiling(level = "L1", method = "rpa", data.dir = data.directory, 
     log10 = TRUE)
 
@@ -86,7 +88,23 @@ cors <- cross.correlate(dat1, dat2, method = "spearman", n.signif = 1, mode = "m
 ![plot of chunk heatmap-crosscorrelate](figure/heatmap-crosscorrelate.png) 
 
 
-Then rearrange the data and plot the heatmap and mark significant correlations with stars: 
+Rearrange the data and plot the heatmap and mark significant correlations with stars using shortcuts in the microbiome package:
+
+
+```r
+
+cors <- cross.correlate(dat1, dat2, method = "spearman", mode = "table", qth = TRUE)
+
+p <- correlation.heatmap(cors, "X1", "X2", fill = "spearman", star = "qvalue", 
+    qvalue.threshold = 0.05)
+
+print(p)
+```
+
+![plot of chunk heatmap-example-stars2](figure/heatmap-example-stars2.png) 
+
+
+Or by modifying the source code:
 
 
 ```r
@@ -95,24 +113,17 @@ df <- melt(cors$cor)
 
 # Add pre-calculated q-values
 df$qvalue <- melt(cors$qval)$value
+```
+
+```
+## Error: replacement has 400 rows, data has 0
+```
+
+```r
 
 # Order the entities for appealing visualization
 df$Var1 <- factor(df$Var1, levels = rownames(cors$cor))
-```
-
-```
-## Error: replacement has 0 rows, data has 400
-```
-
-```r
 df$Var2 <- factor(df$Var2, levels = rev(colnames(cors$cor)))
-```
-
-```
-## Error: replacement has 0 rows, data has 400
-```
-
-```r
 
 # Plot the image
 theme_set(theme_bw())
@@ -132,24 +143,10 @@ print(p)
 ```
 
 ```
-## Error: object 'Var1' not found
+## Error: object 'value' not found
 ```
 
 
-Note the shortcut for correlation heatmap visualization in the microbiome package:
-
-
-```r
-
-cors <- cross.correlate(dat1, dat2, method = "spearman", mode = "table", qth = TRUE)
-
-p <- correlation.heatmap(cors, "X1", "X2", fill = "spearman", star = "qvalue", 
-    qvalue.threshold = 0.05)
-
-print(p)
-```
-
-![plot of chunk heatmap-example-stars2](figure/heatmap-example-stars2.png) 
 
 
 ### Oligoprofile heatmap
@@ -183,7 +180,7 @@ phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.direc
 ```
 
 
-Finally, store the image in a file (too large to be opened directly in
+Save the image in a file (too large to be opened directly in
 R). To prevent ordering of the rows, use hclust.method = NULL in the
 function call:
 

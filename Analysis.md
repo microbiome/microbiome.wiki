@@ -1,4 +1,4 @@
-## Overview of H/M/PITChip analysis
+# Overview of H/M/PITChip analysis
 
 Analysis of the H/M/PITChip data includes the following steps. 
 Dedicated routines and example code are provided for each task:
@@ -8,37 +8,40 @@ Dedicated routines and example code are provided for each task:
  1. [Analysis and visualization](analysis)
 
 
+# Analysis tools in R
 
+Ensure that you always [update to the latest version](update)! For
+full function documentation, see
+[manpages](http://microbiome.github.com/staticdocs/).  Kindly report
+any problems to [the admins](contact).
 
-This page lists the available tools for the microbiome R package. 
-Ensure that you have [updated to the latest version](update)! For full function documentation, see [manpages](http://microbiome.github.com/staticdocs/).
-Kindly report any problems to [the admins](contact).
-
-## Data preprocessing and I/O
-[Extract and preprocess data from MySQL database](profiling)  
-[Read preprocessed data](reading)
-
-## Analysis 
-[Barplots](barplots)  
+### Analysis 
 [Clustering](clustering)  
 [Core microbiota](core)  
 [Correlation analysis](metrics)  
 [Diversity analysis](diversity)  
+[Functional Network Analysis](NetResponse)  
+[Latent Class Analysis](LatentClassAnalysis)  
 [Group-wise comparisons](comparisons)  
-[Heatmaps](visualization)  
 [Phylogeny analysis](phylogeny)  
 [Similarity/Dissimilarity matrices](metrics)  
 [Stability analysis](stability)  
-[Latent Class Analysis](LatentClassAnalysis)  
-[Functional Network Analysis](NetResponse)  
 
-## Miscellaneous
+### Visualization
+[Barplots](barplots)  
+[Heatmaps](visualization)  
+[Visualization](visualization)  
+
+### Data preprocessing and I/O
+[Extract data from SQL database (profiling)](profiling)  
+[Read preprocessed data](reading)
+[SQL tools](sql)  
+
+### Miscellaneous
 [Utilities](utilities)  
-[General visualization routines](visualization)  
-[SQL Database routines](sql)  
 [Experimental code](experimental)  
 
-## Data
-[Data and examples](data)  
-[Generate the toy data](data)
+### Data
+[Data sets](data)  
+[Generate toy data](data)
 
