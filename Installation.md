@@ -1,4 +1,22 @@
+The microbiome R package provides tools for the analysis of 
+HITChip, PITChip and MITChip microbiota profiling data. 
+
 Carry out the following steps to install the microbiome R package. Note that admin rights may be required to complete the installation. Kindly report any problems to [developers](Contact).
+
+
+
+
+To get started, you need to complete the following steps:
+ 1. [Join the microbiome-devel@googlegroups.com email list](contact)
+ 1. [Install the package](installation)
+ 1. [Extract and preprocess data from the MySQL database on the database computer](profiling)
+ 1. [Install the R package on your own computer](installation)
+ 1. [Read preprocessed data to your own computer](reading)
+ 1. [Analyse the data](analysis)
+
+
+
+
 
   1. Install [R](http://www.r-project.org/) (NOTE: >=R-2.15.1 is
 required!)
