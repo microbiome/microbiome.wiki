@@ -21,6 +21,10 @@ genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa",
 ```
 
 ```
+## Reading /home/antagomir/bin/R-2.15.2/library/microbiome/extdata/L2-rpa.tab
+```
+
+```
 ## Logarithmizing the data
 ```
 

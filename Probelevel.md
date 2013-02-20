@@ -10,13 +10,22 @@ data.directory <- system.file("extdata", package = "microbiome")
 # Read oligo-level data (here: simulated example data)
 oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", data.dir = data.directory, 
     log10 = FALSE)
+```
+
+```
+## Reading
+## /home/antagomir/bin/R-2.15.2/library/microbiome/extdata/oligoprofile.tab
+```
+
+```r
 
 # Read phylogeny map
 phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.directory)
 ```
 
 ```
-## Error: no lines available in input
+## Reading
+## /home/antagomir/bin/R-2.15.2/library/microbiome/extdata/phylogeny.tab
 ```
 
 ```r

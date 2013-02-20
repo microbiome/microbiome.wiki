@@ -22,7 +22,7 @@ proj <- project.data(t(genus.matrix.log10.simulated), type = "MDS.nonmetric")
 # Plot the projection
 library(ggplot2); 
 theme_set(theme_bw(15))
-ggplot(aes(x = Comp.1, y = Comp.2), data = proj) + geom_point(
+ggplot(aes(x = Comp.1, y = Comp.2), data = proj) + geom_point()
 ```
 
 Plot the projection with sample names:

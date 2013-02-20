@@ -5,46 +5,6 @@ Examples on determining the common core microbiota for the given profiling data 
 
 ```r
 library(microbiome)
-```
-
-```
-##      Package    LibPath                                             
-## [1,] "affydata" "/home/antagomir/R/x86_64-pc-linux-gnu-library/2.15"
-##      Item       Title                        
-## [1,] "Dilution" "AffyBatch instance Dilution"
-```
-
-```
-## ==========================================================================
-## *
-## *  Package WGCNA 1.25.2 loaded.
-## *
-## *    Important note: It appears that your system supports multi-threading,
-## *    but it is not enabled within WGCNA in R. 
-## *    To allow multi-threading within WGCNA with all available cores, use 
-## *
-## *          allowWGCNAThreads()
-## *
-## *    within R. Use disableWGCNAThreads() to disable threading if necessary.
-## *    Alternatively, set the following environment variable on your system:
-## *
-## *          ALLOW_WGCNA_THREADS=<number_of_processors>
-## *
-## *    for example 
-## *
-## *          ALLOW_WGCNA_THREADS=4
-## *
-## *    To set the environment variable in linux bash shell, type 
-## *
-## *           export ALLOW_WGCNA_THREADS=4
-## *
-## *     before running R. Other operating systems or shells will
-## *     have a similar command to achieve the same aim.
-## *
-## ==========================================================================
-```
-
-```r
 data.directory <- system.file("extdata", package = "microbiome")
 genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", 
     data.dir = data.directory, log10 = TRUE)

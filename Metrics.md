@@ -35,18 +35,30 @@ metadata.simulated <- data.frame(list(sampleID = colnames(genus.matrix.log10.sim
 
 # Calculate correlations between metadata and profiling data
 cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode = "table")
+```
+
+```
+## The following object(s) are masked from 'x (position 14)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 15)':
+## 
+##     correlation, qvalue, X1, X2
+```
+
+```r
 
 print(head(cc))
 ```
 
 ```
-##      X1                X2 pearson qvalue
-## 83  age    Micrococcaceae -0.4910 0.4987
-## 4   age       Akkermansia  0.4882 0.4987
-## 26  age Bilophila et rel. -0.4845 0.4987
-## 103 age       Pseudomonas -0.4803 0.4987
-## 130 age  Yersinia et rel. -0.4784 0.4987
-## 67  age           Gemella -0.4673 0.4987
+##      X1                                 X2 pearson qvalue
+## 93  age          Peptococcus niger et rel.  0.5581 0.9889
+## 63  age        Eubacterium siraeum et rel.  0.5259 0.9889
+## 111 age     Sporobacter termitidis et rel.  0.4640 0.9889
+## 120 age           Uncultured Chroococcales  0.4424 0.9889
+## 122 age        Uncultured Clostridiales II  0.4379 0.9889
+## 88  age Oscillospira guillermondii et rel.  0.4269 0.9889
 ```
 
 

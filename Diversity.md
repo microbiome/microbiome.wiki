@@ -8,6 +8,14 @@ library(microbiome)
 data.directory <- system.file("extdata", package = "microbiome")
 oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", data.dir = data.directory, 
     log10 = FALSE)
+```
+
+```
+## Reading
+## /home/antagomir/bin/R-2.15.2/library/microbiome/extdata/oligoprofile.tab
+```
+
+```r
 
 # NOTE: use absolute-scale data for diversity calculations (no logarithm!)
 my.data <- oligo.matrix.nolog.simulated
@@ -75,9 +83,25 @@ library(microbiome)
 data.directory <- system.file("extdata", package = "microbiome")
 oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", data.dir = data.directory, 
     log10 = FALSE)
+```
+
+```
+## Reading
+## /home/antagomir/bin/R-2.15.2/library/microbiome/extdata/oligoprofile.tab
+```
+
+```r
 
 # Read mappings between taxonomic levels
 phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.directory)
+```
+
+```
+## Reading
+## /home/antagomir/bin/R-2.15.2/library/microbiome/extdata/phylogeny.tab
+```
+
+```r
 
 # Produce phylotypes vs. samples diversity table
 divtab <- diversity.table(oligo.matrix.nolog.simulated, phylogeny.info, level.from = "L1", 
