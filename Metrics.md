@@ -38,10 +38,25 @@ cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode 
 ```
 
 ```
-## The following object(s) are masked from 'x (position 14)':
+## The following object(s) are masked from 'x (position 3)':
 ## 
 ##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 15)':
+## The following object(s) are masked from 'x (position 23)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 24)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 25)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 26)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 27)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 28)':
 ## 
 ##     correlation, qvalue, X1, X2
 ```
@@ -52,13 +67,13 @@ print(head(cc))
 ```
 
 ```
-##      X1                                 X2 pearson qvalue
-## 93  age          Peptococcus niger et rel.  0.5581 0.9889
-## 63  age        Eubacterium siraeum et rel.  0.5259 0.9889
-## 111 age     Sporobacter termitidis et rel.  0.4640 0.9889
-## 120 age           Uncultured Chroococcales  0.4424 0.9889
-## 122 age        Uncultured Clostridiales II  0.4379 0.9889
-## 88  age Oscillospira guillermondii et rel.  0.4269 0.9889
+##      X1                             X2 pearson qvalue
+## 109 age     Ruminococcus obeum et rel.  0.4925 0.7954
+## 54  age      Eggerthella lenta et rel.  0.4764 0.7954
+## 71  age Klebisiella pneumoniae et rel. -0.4577 0.7954
+## 31  age Butyrivibrio crossotus et rel.  0.4158 0.7954
+## 72  age   Lachnobacillus bovis et rel.  0.3934 0.7954
+## 57  age       Escherichia coli et rel. -0.3872 0.7954
 ```
 
 
