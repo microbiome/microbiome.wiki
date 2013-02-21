@@ -11,8 +11,7 @@ combinations. Kindly report any problems to [developers](Contact).
 
 ### Install dependent packages
 
-  1. Open R
-  1. Install dependencies from the Tools panel, or by running the following commands in R:
+Open R. Then Install dependencies from the Tools panel, or run the following commands:
 
 ```{r installation, message=FALSE, warning=FALSE}
 source("http://www.bioconductor.org/biocLite.R")
