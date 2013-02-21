@@ -14,7 +14,7 @@ forwarding, ask for more instructions. The program will guide you
 through preprocessing by asking to specify the projects, samples, and
 preprocessing parameters.
 
-```{r prof, message=FALSE, warning=FALSE}
+```{r prof, message=FALSE, warning=FALSE, eval=FALSE}
 # Update HITChipDB package library(devtools)
 install_github(repo = "HITChipDB", username = "microbiome")
 

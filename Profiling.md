@@ -26,14 +26,6 @@ library(HITChipDB)
 # localhost first !
 params <- run.profiling.script(dbuser = "root", dbpwd = "array", dbname = "Phyloarray", 
     host = "127.0.0.1", port = 123456)
-```
-
-```
-## Error: RS-DBI driver: (Failed to connect to database: Error: Can't connect
-## to MySQL server on '127.0.0.1' (111) )
-```
-
-```r
 
 # Alternative option: run profiling script (local database) params <-
 # run.profiling.script('root', 'array', 'Phyloarray')
