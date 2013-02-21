@@ -1,51 +1,57 @@
 ## Overview
 
-The HITChip/MITChip/PITChip database is currently installed only on
-the shared database computer. The instructions on this page apply only
-for the specific database computers, where the MySQL chip database has
-been installed. Experimental FTP connection is also available.
-
-The preprocessed data files will be stored into the output directory
-which you specify during preprocessing. To carry out further analysis
-on your data, copy the output directory on your own computer and use
-the tools in the microbiome R package to [read](reading) and
-[analyse](analysis) the preprocessed chip data.
+The instructions on this page assume access to the MySQL database.
 
 ## Extract data from the MySQL database ('profiling')
+
+The preprocessed data files will be stored into the output directory
+which you specify during preprocessing. 
 
 Run the following commands in R (on a computer with access to the
 database). You can request the username, password, database name and
 port from the [admins](contact). Then you also need make ssh port
-forwarding, ask for more instructions:
+forwarding, ask for more instructions. The program will guide you
+through preprocessing by asking to specify the projects, samples, and
+preprocessing parameters.
 
-<pre><code>
-# Update HITChipDB package
-library(devtools) 
+
+```r
+# Update HITChipDB package library(devtools)
 install_github(repo = "HITChipDB", username = "microbiome")
 
 # Load the package
 library(HITChipDB)
 
-# Run profiling script (over FTP)
-# NOTE: need to ssh port forwarding for localhost first !
-params <- run.profiling.script(dbuser = "root", dbpwd = "array", dbname = "Phyloarray", host = '127.0.0.1', port = 123456) 
+# Run profiling script (over FTP) NOTE: need to ssh port forwarding for
+# localhost first !
+params <- run.profiling.script(dbuser = "root", dbpwd = "array", dbname = "Phyloarray", 
+    host = "127.0.0.1", port = 123456)
+```
 
-# Alternative option: run profiling script (local database)
-# params <- run.profiling.script("root", "array", "Phyloarray") 
-</pre></code>
+```
+## Error: RS-DBI driver: (Failed to connect to database: Error: Can't connect
+## to MySQL server on '127.0.0.1' (111) )
+```
 
-The program will guide you through preprocessing by asking to specify
-the projects, samples, and preprocessing parameters. 
+```r
+
+# Alternative option: run profiling script (local database) params <-
+# run.profiling.script('root', 'array', 'Phyloarray')
+```
+
+
+
+## Downstream data analysis
+
+The program will write the result files into your specified output
+directory. You can then read the output files in R with the
+[read.profiling](reading) function and [analyse them
+further](analysis).
 
 If needed, you can reproduce and modify the
 L2-oligoprofileClustering.png (see [PlotPhylochipHeatmap](heatmap))
 and hierarchical clustering (see [calculate.hclust](clustering))
 images generated during profiling.
-
-The program will write the result files into your specified output
-directory. Copy this output directory to your own computer. You can
-then read the output files in R with the [read.profiling](reading)
-function and [analyse them further](analysis).
 
 
 ## Working with PITChip or MITChip?
