@@ -3,13 +3,14 @@ and analyze HITChip data. Note that admin rights may be required to
 complete the installation, and the data is protected by password/IP
 combinations. Kindly report any problems to [developers](Contact).
 
-## Install R
+### Install R
 
   1. Install [R](http://www.r-project.org/) (NOTE: >=R-2.15.1 is required!)
   1. Consider installing [RStudio](http://rstudio.org); a high-quality graphical user interface to R
   1. If you use Windows, install also [RTools](http://cran.r-project.org/bin/windows/Rtools/) (version 216 for R-2.15.2, or version 215 for R-2.15.1; if not already in your system; WUR currently has 215)
 
-## Install dependent packages
+### Install dependent packages
+
   1. Open R
   1. Install dependencies from the Tools panel, or by running the following commands in R:
 
@@ -25,7 +26,7 @@ packages, you can still try installing the microbiome/HITChipDB
 packages but some functionality therein may not work.
 
 
-## Install microbiome package
+### Install microbiome package
 
 The microbiome package contains general data analysis routines. Install the package with the following installation commands in R:
 
