@@ -1,7 +1,8 @@
 ## Reading data from profiling script output
 
 The examples are with example files. To use your own files, just
-replace the file paths accordingly. 
+replace the file paths accordingly (setting path to the profiling
+output directory):
 
 
 ```r
@@ -49,7 +50,7 @@ metadata.simulated <- read.csv(metadata.example.file, sep = "\t", as.is = TRUE)
 
 
 
-### Read data from old profiling script versions
+## Read data from old profiling script versions
 
 
 ```r

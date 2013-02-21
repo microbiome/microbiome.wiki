@@ -73,7 +73,9 @@ p <- PlotMixtureUnivariate(x, means = m$mu, sds = m$sd, ws = m$w, binwidth = 0.1
 print(p)
 ```
 
-![plot of chunk LCA1](figure/LCA1.png) 
+```
+## Error: object 'value' not found
+```
 
 
 
@@ -97,27 +99,27 @@ sessionInfo()
 ## [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 ## 
 ## attached base packages:
-##  [1] grid      tcltk     splines   parallel  stats     graphics  grDevices
+##  [1] tcltk     splines   grid      parallel  stats     graphics  grDevices
 ##  [8] utils     datasets  methods   base     
 ## 
 ## other attached packages:
-##  [1] netresponse_1.10.0    Rgraphviz_2.2.1       mclust_4.0           
-##  [4] graph_1.36.2          dmt_0.8.10            Matrix_1.0-11        
-##  [7] mvtnorm_0.9-9994      HITChipDB_0.3.77      RMySQL_0.9-3         
-## [10] preprocessCore_1.20.0 DBI_0.2-5             microbiome_0.3.77    
-## [13] devtools_1.1          BiocInstaller_1.8.3   hgu95av2cdf_2.11.0   
-## [16] AnnotationDbi_1.20.3  RColorBrewer_1.0-5    WGCNA_1.25-2         
-## [19] doParallel_1.0.1      iterators_1.0.6       foreach_1.4.0        
-## [22] reshape_0.8.4         cluster_1.14.3        Hmisc_3.10-1         
-## [25] survival_2.37-2       flashClust_1.01-2     dynamicTreeCut_1.21  
-## [28] impute_1.32.0         vegan_2.0-6           permute_0.7-0        
-## [31] svDialogs_0.9-54      svGUI_0.9-54          RPA_1.14.0           
-## [34] affydata_1.11.17      affy_1.36.1           Biobase_2.18.0       
-## [37] BiocGenerics_0.4.0    reshape2_1.2.2        qvalue_1.32.0        
-## [40] plyr_1.8              mixOmics_4.1-3        pheatmap_0.7.4       
-## [43] lattice_0.20-13       rgl_0.93.928          igraph0_0.5.6-2      
-## [46] minet_3.12.0          infotheo_1.1.1        MASS_7.3-23          
-## [49] ggplot2_0.9.3         knitr_1.1            
+##  [1] HITChipDB_0.3.77      RMySQL_0.9-3          preprocessCore_1.20.0
+##  [4] DBI_0.2-5             microbiome_0.3.77     devtools_1.1         
+##  [7] BiocInstaller_1.8.3   WGCNA_1.25-2          doParallel_1.0.1     
+## [10] iterators_1.0.6       foreach_1.4.0         cluster_1.14.3       
+## [13] Hmisc_3.10-1          survival_2.37-2       flashClust_1.01-2    
+## [16] dynamicTreeCut_1.21   impute_1.32.0         vegan_2.0-6          
+## [19] permute_0.7-0         svDialogs_0.9-54      svGUI_0.9-54         
+## [22] reshape2_1.2.2        mixOmics_4.1-3        pheatmap_0.7.4       
+## [25] rgl_0.93.928          netresponse_1.10.0    Rgraphviz_2.2.1      
+## [28] reshape_0.8.4         plyr_1.8              RColorBrewer_1.0-5   
+## [31] qvalue_1.32.0         minet_3.12.0          infotheo_1.1.1       
+## [34] mclust_4.0            graph_1.36.2          ggplot2_0.9.3        
+## [37] igraph0_0.5.6-2       dmt_0.8.10            MASS_7.3-23          
+## [40] Matrix_1.0-11         lattice_0.20-13       mvtnorm_0.9-9994     
+## [43] hgu95av2cdf_2.11.0    AnnotationDbi_1.20.3  RPA_1.14.0           
+## [46] affydata_1.11.17      affy_1.36.1           Biobase_2.18.0       
+## [49] BiocGenerics_0.4.0    knitr_1.1            
 ## 
 ## loaded via a namespace (and not attached):
 ##  [1] affyio_1.26.0    codetools_0.2-8  colorspace_1.2-1 dichromat_2.0-0 

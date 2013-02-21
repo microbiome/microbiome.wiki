@@ -16,15 +16,15 @@ Open R. Then Install dependencies from the Tools panel, or run the following com
 
 ```r
 source("http://www.bioconductor.org/biocLite.R")
-biocLite(c("affy", "DBI", "ggplot2", "MASS", "methods", "minet", "mixOmics", 
-    "multicore", "plyr", "qvalue", "reshape2", "RPA", "svDialogs", "vegan", 
-    "WGCNA", "preprocessCore", "RMySQL", "tcltk", "ggplot2", "qvalue"))
+biocLite(c("affy", "devtools", "DBI", "ggplot2", "MASS", "methods", "minet", 
+    "mixOmics", "multicore", "plyr", "qvalue", "reshape2", "RPA", "svDialogs", 
+    "vegan", "WGCNA", "preprocessCore", "RMySQL", "tcltk", "ggplot2", "qvalue"))
 ```
 
 ```
 ## 
 ## The downloaded source packages are in
-## 	'/tmp/RtmpngFPzz/downloaded_packages'
+## 	'/tmp/RtmpaVzXlZ/downloaded_packages'
 ```
 
 
@@ -41,17 +41,6 @@ The microbiome package contains general data analysis routines. Install the pack
 
 
 ```r
-install.packages("devtools")  # Install the devtools package
-```
-
-```
-## --- Please select a CRAN mirror for use in this session ---
-## 
-## The downloaded source packages are in
-## 	'/tmp/RtmpngFPzz/downloaded_packages'
-```
-
-```r
 library(devtools)  # Load the devtools package
 install_github(repo = "microbiome", username = "microbiome")  # Install the package
 # Test installation by loading the microbiome package in R
@@ -66,16 +55,6 @@ Try out [examples](analysis)!
 
 The HITChipDB package contains routines to fetch and preprocess HITChip (or MIT/PITChip) data from the MySQL database. Install the package with the following installation commands in R:
 
-
-```r
-install.packages("devtools")  # Install the devtools package
-```
-
-```
-## 
-## The downloaded source packages are in
-## 	'/tmp/RtmpngFPzz/downloaded_packages'
-```
 
 ```r
 library(devtools)  # Load the devtools package

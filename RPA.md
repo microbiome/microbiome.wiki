@@ -22,6 +22,16 @@ RPA is a state-of-the-art approach for standard preprocessing of Affymetrix and 
 ```r
 # Load RPA
 library(RPA)
+```
+
+```
+##      Package    LibPath                                Item      
+## [1,] "affydata" "/home/antagomir/bin/R-2.15.2/library" "Dilution"
+##      Title                        
+## [1,] "AffyBatch instance Dilution"
+```
+
+```r
 
 # Load example data (Dilution affybatch)
 require(affy)
@@ -45,31 +55,15 @@ sets <- geneNames(Dilution)[1:2]
 
 # RPA probe parameters
 rpa.results <- RPA.pointestimate(Dilution, sets)
-```
-
-```
-## Error: could not find function "RPA.pointestimate"
-```
-
-```r
 
 # Table of probe affinity and variance parameters
 probe.parameter.table <- probe.performance(rpa.results)
-```
-
-```
-## Error: object 'rpa.results' not found
-```
-
-```r
 
 # plots options: 'all', 'data', 'toydata.comparison'
 dat <- plot(rpa.results, set = "1000_at", plots = "all")
 ```
 
-```
-## Error: object 'rpa.results' not found
-```
+![plot of chunk pa-noise](figure/pa-noise.png) 
 
 
 
@@ -85,10 +79,6 @@ priors$beta[[set]] <- rep(1, 16)
 probe.index <- 5
 priors$beta[[set]][[probe.index]] <- 3
 rpa.results <- RPA.pointestimate(Dilution, sets, priors = priors)
-```
-
-```
-## Error: could not find function "RPA.pointestimate"
 ```
 
 
@@ -124,33 +114,20 @@ sessionInfo()
 ## [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 ## 
 ## attached base packages:
-## [1] splines   parallel  stats     graphics  grDevices utils     datasets 
-## [8] methods   base     
+## [1] parallel  stats     graphics  grDevices utils     datasets  methods  
+## [8] base     
 ## 
 ## other attached packages:
-##  [1] hgu95av2cdf_2.11.0   AnnotationDbi_1.20.3 RColorBrewer_1.0-5  
-##  [4] microbiome_0.3.77    WGCNA_1.25-2         doParallel_1.0.1    
-##  [7] iterators_1.0.6      foreach_1.4.0        reshape_0.8.4       
-## [10] cluster_1.14.3       Hmisc_3.10-1         survival_2.37-2     
-## [13] flashClust_1.01-2    dynamicTreeCut_1.21  impute_1.32.0       
-## [16] vegan_2.0-6          permute_0.7-0        svDialogs_0.9-54    
-## [19] svGUI_0.9-54         RPA_1.15.31          affydata_1.11.17    
-## [22] affy_1.36.1          Biobase_2.18.0       BiocGenerics_0.4.0  
-## [25] reshape2_1.2.2       qvalue_1.32.0        plyr_1.8            
-## [28] mixOmics_4.1-3       pheatmap_0.7.4       lattice_0.20-13     
-## [31] rgl_0.93.928         igraph0_0.5.6-2      minet_3.12.0        
-## [34] infotheo_1.1.1       MASS_7.3-23          ggplot2_0.9.3       
-## [37] knitr_1.1           
+## [1] hgu95av2cdf_2.11.0   AnnotationDbi_1.20.3 RPA_1.14.0          
+## [4] affydata_1.11.17     affy_1.36.1          Biobase_2.18.0      
+## [7] BiocGenerics_0.4.0   knitr_1.1           
 ## 
 ## loaded via a namespace (and not attached):
-##  [1] affyio_1.26.0         BiocInstaller_1.8.3   codetools_0.2-8      
-##  [4] colorspace_1.2-1      DBI_0.2-5             dichromat_2.0-0      
-##  [7] digest_0.6.3          evaluate_0.4.3        formatR_0.7          
-## [10] grid_2.15.2           gtable_0.1.2          IRanges_1.16.5       
-## [13] labeling_0.1          munsell_0.4           preprocessCore_1.20.0
-## [16] proto_0.3-10          RSQLite_0.11.2        scales_0.2.3         
-## [19] stats4_2.15.2         stringr_0.6.2         tcltk_2.15.2         
-## [22] tools_2.15.2          zlibbioc_1.4.0
+##  [1] affyio_1.26.0         BiocInstaller_1.8.3   DBI_0.2-5            
+##  [4] digest_0.6.3          evaluate_0.4.3        formatR_0.7          
+##  [7] IRanges_1.16.5        preprocessCore_1.20.0 RSQLite_0.11.2       
+## [10] stats4_2.15.2         stringr_0.6.2         tools_2.15.2         
+## [13] zlibbioc_1.4.0
 ```
 
 

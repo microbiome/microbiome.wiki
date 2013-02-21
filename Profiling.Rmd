@@ -25,7 +25,7 @@ library(HITChipDB)
 # NOTE: need to ssh port forwarding for localhost first !
 params <- run.profiling.script(dbuser = "root", dbpwd = "array", dbname = "Phyloarray", host = '127.0.0.1', port = 123456) 
 
-# Alternative option: run profiling script (local database)
+# Alternative option: run profiling script (local database)  
 # params <- run.profiling.script("root", "array", "Phyloarray") 
 ```
 
