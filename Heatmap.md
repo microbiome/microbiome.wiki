@@ -69,6 +69,9 @@ cors <- cross.correlate(dat1, dat2, method = "spearman", mode = "table", qth = T
 ## The following object(s) are masked from 'x (position 6)':
 ## 
 ##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 7)':
+## 
+##     correlation, qvalue, X1, X2
 ```
 
 ```r
