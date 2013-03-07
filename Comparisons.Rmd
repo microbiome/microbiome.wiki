@@ -9,12 +9,12 @@ See [read.profiling](reading) to use your own data files:
 Compare two sample groups and return adjusted p-values for each phylotype. This test uses unpaired Wilcoxon test with BH correction. For more options, see the command line version below.
 
 
-```{r comparisons-example}
+```{r comparisons-example, warning=FALSE, message=FALSE}
 # Load the package
 library(microbiome)  
 
 # Load simulated data 
-data.directory <- system.file("extdata", package = "microbiome")
+data.directory <- system.file("extdata", package = "microbiome", warning=FALSE, message=FALSE)
 genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", data.dir = data.directory, log10 = TRUE)  
 ```
 
