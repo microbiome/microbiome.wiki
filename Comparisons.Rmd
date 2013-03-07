@@ -18,6 +18,7 @@ data.directory <- system.file("extdata", package = "microbiome")
 genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", data.dir = data.directory, log10 = TRUE)  
 ```
 
+
 ```{r comparisons-example.ia, eval=FALSE}
 # Calculate Wilcoxon test without p-value correction 
 pval.raw <- check.wilcoxon(genus.matrix.log10.simulated, p.adjust.method = NULL)  
@@ -38,6 +39,7 @@ my.file <- paste(data.directory, "L2-nmf.tab", sep = "/")
 pval <- check.wilcoxon(fnam = my.file, p.adjust.method = "BH")  
 ```
 
+
 ### Command line examples
 
 More flexibility and further options are available through command line. Modify the function arguments as needed:
@@ -51,10 +53,16 @@ groups[["group2"]] <- colnames(genus.matrix.log10.simulated)[4:6]
 # Alternatively, read metadata from file. See
 # https://github.com/microbiome/microbiome/wiki/reading for details
 # groups <- lapply(split(metadata.simulated, metadata.simulated$group), function (x) {as.character(x$sampleID)})
+
 # Run Wilcoxon test for each phylotype between groups 1 and 2 (paired: TRUE/FALSE)
-group1 <- groups[[1]]
+group1 <- groups[[1]] # NOTE: group is list of indices or names for elements
 group2 <- groups[[2]]
 pval <- apply(genus.matrix.log10.simulated, 1, function (x) {wilcox.test(x[group1], x[group2], paired = FALSE)$p.value})  
+
+# Split the data in two matrices and perform comparison row-wise:
+mat1 <- genus.matrix.log10.simulated[, group1]
+mat2 <- genus.matrix.log10.simulated[, group2]
+pval <- sapply(rownames(mat1), function (nam) {wilcox.test(as.numeric(mat1[nam, ]), as.numeric(mat2[nam, ]), paired = FALSE)$p.value})
 
 # Get false discovery rates (FDR); see help(p.adjust) for further options; defaults to Benjamini-Hochberg fdr
 pval.adj <- p.adjust(pval, method = "fdr")  
