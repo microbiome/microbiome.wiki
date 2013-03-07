@@ -15,14 +15,9 @@ Compare two sample groups and return adjusted p-values for each phylotype. This 
 library(microbiome)
 
 # Load simulated data
-data.directory <- system.file("extdata", package = "microbiome", warning = FALSE, 
-    message = FALSE)
+data.directory <- system.file("extdata", package = "microbiome")
 genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", 
     data.dir = data.directory, log10 = TRUE)
-```
-
-```
-## Error: cannot open the connection
 ```
 
 
