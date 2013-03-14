@@ -14,7 +14,7 @@ data.directory <- system.file("extdata", package = "microbiome")
 oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", data.dir = data.directory, log10 = FALSE)  
 
 # Hierarchical clustering plot (write into png file)
-hc <- calculate.hclust(oligo.matrix.nolog.simulated, method = "complete", metric = "correlation")
+hc <- calculate.hclust(oligo.matrix.nolog.simulated, method = "complete", metric = "spearman")
 plot(hc, hang=-1, main = "Hierarchical clustering (absolute scale)")  
 ```
 
