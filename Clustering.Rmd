@@ -4,18 +4,19 @@ Examples below with simulated data; see [read.profiling](reading) for how to rea
 
 ```{r clustering-example, message=FALSE, warning=FALSE, fig.width=8, fig.heigth=8}
 # Load the package
-library(microbiome)  
+library(microbiome, quietly = TRUE)  
 
 # Load simulated oligo-level data:
 data.directory <- system.file("extdata", package = "microbiome")
 # or use: data.directory <- "your.own.path/"
 
-# Read oligo-level data (original scale - no logarithm)
-oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", data.dir = data.directory, log10 = FALSE)  
+# Read oligo-level data
+mydata <- read.profiling(level = "oligo", data.dir = data.directory, log10 = TRUE)  
 
 # Hierarchical clustering plot (write into png file)
-hc <- calculate.hclust(oligo.matrix.nolog.simulated, method = "complete", metric = "spearman")
-plot(hc, hang=-1, main = "Hierarchical clustering (absolute scale)")  
+metric <- "spearman"
+hc <- calculate.hclust(mydata, method = "complete", metric = metric)
+plot(hc, hang=-1, main = paste("Hierarchical clustering (", metric, ")", sep = ""), las = 1, xlab = "")
 ```
 
 ## Save clustering image to a file
