@@ -1,10 +1,10 @@
 ### Update R packages
 
-Always [update R packages](wiki/update) before the analysis.
+Always [update R packages](update) before the analysis.
 
 ### Read data from SQL database
 
-Read MySQL data for specified projects:
+Read MySQL data for specified projects (request usernames, passwords, etc. from the admins):
 
 
 ```r
@@ -21,7 +21,7 @@ project.info <- fetch.sample.info(proj, dbuser = dbuser, dbpwd = dbpwd, dbname =
 ```
 
 
-List projects in MySQL database
+### List projects in MySQL database
 
 
 ```r
