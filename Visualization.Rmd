@@ -11,9 +11,9 @@
 Project high-dimensional data on two-dimensional plane by various methods including PCA, MDS, Sammons mapping etc. (for visualization purposes; see help(project.data) for details):  
 
 ```{r visu-example, message=FALSE, message=FALSE, fig.height=8, fig.width=8}
-library(microbiome)
+library(microbiome, quietly = TRUE)
 data.directory <- system.file("extdata", package = "microbiome")
-genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", 
+genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "frpa", 
 			              data.dir = data.directory, log10 = TRUE)
 
 # Note: transpose the data matrix into samples x features
@@ -45,6 +45,9 @@ p <- p + xlab("Age (y)") + ylab("HITChip Signal")
 print(p)
 ```
 
+### Visualization utilities
+
+* theme_bottom_border: ggplot2 theme
 
 ### Version information
 

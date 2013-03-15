@@ -13,19 +13,44 @@ library(microbiome)
 data.directory <- system.file("extdata", package = "microbiome")
 
 # Load example data
-L1.log10.simulated <- read.profiling(level = "L1", method = "rpa", data.dir = data.directory, 
+L1.log10.simulated <- read.profiling(level = "L1", method = "frpa", data.dir = data.directory, 
     log10 = TRUE)
+```
+
+```
+## Warning: cannot open file
+## '/home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/L1-frpa.tab':
+## No such file or directory
+```
+
+```
+## Error: cannot open the connection
+```
+
+```r
 
 # Manipulate the data matrix: compare each phylotype to its own mean
 # across samples. This will shift the mean of each phylotype to 0
 dc <- t(centerData(t(L1.log10.simulated)))
+```
+
+```
+## Error: error in evaluating the argument 'x' in selecting a method for
+## function 't': Error in t(L1.log10.simulated) : error in evaluating the
+## argument 'x' in selecting a method for function 't': Error: object
+## 'L1.log10.simulated' not found
+```
+
+```r
 
 # Visualize the data matrix: values less than average are blue; values
 # higher than average are red;
 tmp <- PlotMatrix(dc, type = "twoway", mar = c(5, 10, 1, 1))
 ```
 
-![plot of chunk heatmap-example](figure/heatmap-example.png) 
+```
+## Error: object 'dc' not found
+```
 
 
 Denote significant correlations with stars. First, cross-correlate two data sets:
@@ -36,7 +61,21 @@ Denote significant correlations with stars. First, cross-correlate two data sets
 # cross-correlate two different data sets.  that are from the same
 # samples.
 dat1 <- dc
+```
+
+```
+## Error: object 'dc' not found
+```
+
+```r
 dat2 <- dc
+```
+
+```
+## Error: object 'dc' not found
+```
+
+```r
 
 # Cross-correlate the two data sets n.signif: remove rows and columns
 # without at least 1 significant association order in visually appealing
@@ -45,7 +84,9 @@ cors <- cross.correlate(dat1, dat2, method = "spearman", n.signif = 1, mode = "m
     order = TRUE, qth = 0.05)
 ```
 
-![plot of chunk heatmap-crosscorrelate](figure/heatmap-crosscorrelate.png) 
+```
+## Error: object 'dat1' not found
+```
 
 
 Rearrange the data and plot the heatmap and mark significant correlations with stars using shortcuts in the microbiome package:
@@ -57,15 +98,20 @@ cors <- cross.correlate(dat1, dat2, method = "spearman", mode = "table", qth = T
 ```
 
 ```
-## The following object(s) are masked from 'x (position 13)':
-## 
-##     correlation, qvalue, X1, X2
+## Error: object 'dat1' not found
 ```
 
 ```r
 
 p <- correlation.heatmap(cors, "X1", "X2", fill = "spearman", star = "qvalue", 
     qvalue.threshold = 0.05)
+```
+
+```
+## Error: object 'cors' not found
+```
+
+```r
 
 print(p)
 ```
@@ -79,20 +125,43 @@ Or by modifying the source code:
 ```r
 # Arrange correlation matrix into a table format
 df <- melt(cors$cor)
+```
+
+```
+## Error: object 'cors' not found
+```
+
+```r
 
 # Add pre-calculated q-values
 df$qvalue <- melt(cors$qval)$value
 ```
 
 ```
-## Error: replacement has 400 rows, data has 0
+## Error: object 'cors' not found
 ```
 
 ```r
 
 # Order the entities for appealing visualization
 df$Var1 <- factor(df$Var1, levels = rownames(cors$cor))
+```
+
+```
+## Error: error in evaluating the argument 'x' in selecting a method for
+## function 'rownames': Error: object 'cors' not found
+```
+
+```r
 df$Var2 <- factor(df$Var2, levels = rev(colnames(cors$cor)))
+```
+
+```
+## Error: error in evaluating the argument 'x' in selecting a method for
+## function 'colnames': Error: object 'cors' not found
+```
+
+```r
 
 # Plot the image
 theme_set(theme_bw())
@@ -107,12 +176,19 @@ p <- p + xlab("") + ylab("")
 p <- p + opts(axis.text.x = theme_text(angle = 90))
 p <- p + geom_text(data = subset(df, qvalue < 0.05), aes(x = Var1, y = Var2, 
     label = "+"), col = "white", size = 5)
+```
+
+```
+## Error: comparison (3) is possible only for atomic and list types
+```
+
+```r
 
 print(p)
 ```
 
 ```
-## Error: object 'value' not found
+## Error: object 'Var1' not found
 ```
 
 

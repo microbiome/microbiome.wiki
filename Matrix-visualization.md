@@ -8,17 +8,23 @@ library(microbiome)
 
 data.directory <- system.file("extdata", package = "microbiome")
 
-genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", 
+genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "frpa", 
     data.dir = data.directory, log10 = TRUE)
 ```
 
 ```
 ## Reading
-## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/L2-rpa.tab
+## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/L2-frpa.tab
 ```
 
 ```
-## Logarithmizing the data
+## Warning: cannot open file
+## '/home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/L2-frpa.tab':
+## No such file or directory
+```
+
+```
+## Error: cannot open the connection
 ```
 
 ```r
@@ -26,7 +32,9 @@ genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa",
 tmp <- PlotMatrix(genus.matrix.log10.simulated, type = "twoway")
 ```
 
-![plot of chunk matvisu-example](figure/matvisu-example.png) 
+```
+## Error: object 'genus.matrix.log10.simulated' not found
+```
 
 
 

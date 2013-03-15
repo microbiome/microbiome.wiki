@@ -5,14 +5,31 @@ Examples with simulated data. See [read.profiling](reading) to use your own data
 
 
 ```r
-library(microbiome)
+library(microbiome, quietly = TRUE)
 
 data.directory <- system.file("extdata", package = "microbiome")
 
-genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", 
+genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "frpa", 
     data.dir = data.directory, log10 = TRUE)
+```
+
+```
+## Warning: cannot open file
+## '/home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/L2-frpa.tab':
+## No such file or directory
+```
+
+```
+## Error: cannot open the connection
+```
+
+```r
 
 d <- distance.matrix(genus.matrix.log10.simulated, method = "pearson")
+```
+
+```
+## Error: object 'genus.matrix.log10.simulated' not found
 ```
 
 
@@ -25,6 +42,14 @@ Cross-correlate input variables between two data sets (samples x features matric
 ```r
 # Determine sample size
 N <- ncol(genus.matrix.log10.simulated)
+```
+
+```
+## Error: error in evaluating the argument 'x' in selecting a method for
+## function 'ncol': Error: object 'genus.matrix.log10.simulated' not found
+```
+
+```r
 
 # Create some random sample information for the metadata
 metadata.simulated <- data.frame(list(sampleID = colnames(genus.matrix.log10.simulated), 
@@ -32,21 +57,33 @@ metadata.simulated <- data.frame(list(sampleID = colnames(genus.matrix.log10.sim
         rep(1:4, 5))), time = paste("group", rep(1:4, 5)), age = runif(N, 0, 
         100), gender = sample(c("M", "F"), N, replace = TRUE), diet = sample(c("Apricots", 
         "Beverages", "Carrots"), N, replace = TRUE)))
+```
+
+```
+## Error: error in evaluating the argument 'x' in selecting a method for
+## function 'colnames': Error: object 'genus.matrix.log10.simulated' not
+## found
+```
+
+```r
 
 # Calculate correlations between metadata and profiling data
 cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode = "table")
+```
+
+```
+## Error: object 'metadata.simulated' not found
+```
+
+```r
 
 print(head(cc))
 ```
 
 ```
-##      X1                                X2 pearson   qvalue
-## 97  age Prevotella melaninogenica et rel.  0.7990 0.001433
-## 98  age         Prevotella oralis et rel.  0.7602 0.003014
-## 90  age    Oxalobacter formigenes et rel.  0.6702 0.024447
-## 129 age                  Xanthomonadaceae  0.6520 0.026569
-## 122 age       Uncultured Clostridiales II  0.6298 0.026569
-## 121 age        Uncultured Clostridiales I  0.6256 0.026569
+## Error: error in evaluating the argument 'x' in selecting a method for
+## function 'print': Error in head(cc) : error in evaluating the argument 'x'
+## in selecting a method for function 'head': Error: object 'cc' not found
 ```
 
 
@@ -56,9 +93,19 @@ Matrix mode plus visualization for the similarity matrix:
 
 ```r
 cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode = "matrix")
+```
+
+```
+## Error: object 'metadata.simulated' not found
+```
+
+```r
 
 tmp <- PlotMatrix(t(cc$cor), type = "twoway")
 ```
 
-![plot of chunk metrics-example3](figure/metrics-example3.png) 
+```
+## Error: error in evaluating the argument 'x' in selecting a method for
+## function 't': Error: object 'cc' not found
+```
 

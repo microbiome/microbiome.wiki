@@ -12,7 +12,7 @@ library(microbiome)
 data.directory <- system.file("extdata", package = "microbiome")
 
 # Load example data
-L1.log10.simulated <- read.profiling(level = "L1", method = "rpa", 
+L1.log10.simulated <- read.profiling(level = "L1", method = "frpa", 
 		      		data.dir = data.directory, log10 = TRUE)
 
 # Manipulate the data matrix: compare each phylotype 

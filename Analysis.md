@@ -34,7 +34,7 @@ any problems to [the admins](contact).
 
 ### Data preprocessing and I/O
 [Extract data from SQL database (profiling)](profiling)  
-[Read preprocessed data](reading)
+[Read preprocessed data](reading)  
 [SQL tools](sql)  
 
 ### Miscellaneous

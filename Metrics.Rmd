@@ -4,11 +4,11 @@ Calculate dissimilarity matrix between input matrix columns.
 Examples with simulated data. See [read.profiling](reading) to use your own data files:
 
 ```{r metrics-example, fig.width=8, fig.height=8, message=FALSE}
-library(microbiome)
+library(microbiome, quietly = TRUE)
 
 data.directory <- system.file("extdata", package = "microbiome")
 
-genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", 
+genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "frpa", 
 			     	      data.dir = data.directory, log10 = TRUE)  
 
 d <- distance.matrix(genus.matrix.log10.simulated, method = "pearson")

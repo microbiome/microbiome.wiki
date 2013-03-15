@@ -44,11 +44,32 @@ The metadata needs to contain the following fields: sampleID, subjectID, group, 
 data.directory <- system.file("extdata", package = "microbiome")
 
 # Read logarithmized L2-nmf data (phylotypes vs. samples):
-genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", 
+genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "frpa", 
     data.dir = data.directory, log10 = TRUE)
+```
+
+```
+## Warning: cannot open file
+## '/home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/L2-frpa.tab':
+## No such file or directory
+```
+
+```
+## Error: cannot open the connection
+```
+
+```r
 
 # Determine sample size
 N <- ncol(genus.matrix.log10.simulated)
+```
+
+```
+## Error: error in evaluating the argument 'x' in selecting a method for
+## function 'ncol': Error: object 'genus.matrix.log10.simulated' not found
+```
+
+```r
 
 # Create some random sample information for the metadata
 metadata.simulated <- data.frame(list(sampleID = colnames(genus.matrix.log10.simulated), 
@@ -56,6 +77,12 @@ metadata.simulated <- data.frame(list(sampleID = colnames(genus.matrix.log10.sim
         rep(1:4, 5))), time = paste("group", rep(1:4, 5)), age = runif(N, 0, 
         100), gender = sample(c("M", "F"), N, replace = TRUE), diet = sample(c("Apricots", 
         "Beverages", "Carrots"), N, replace = TRUE)))
+```
+
+```
+## Error: error in evaluating the argument 'x' in selecting a method for
+## function 'colnames': Error: object 'genus.matrix.log10.simulated' not
+## found
 ```
 
 

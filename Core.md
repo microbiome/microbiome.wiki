@@ -6,9 +6,20 @@ Examples on determining the common core microbiota for the given profiling data 
 ```r
 library(microbiome)
 data.directory <- system.file("extdata", package = "microbiome")
-genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", 
+genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "frpa", 
     data.dir = data.directory, log10 = TRUE)
+```
+
+```
+## Error: cannot open the connection
+```
+
+```r
 core <- createCore(genus.matrix.log10.simulated, I.thr = 1.8)
+```
+
+```
+## Error: object 'genus.matrix.log10.simulated' not found
 ```
 
 
@@ -20,7 +31,9 @@ core <- createCore(genus.matrix.log10.simulated, I.thr = 1.8)
 tmp <- Core3D(core)
 ```
 
-![plot of chunk core-example2](figure/core-example21.png) 
+```
+## Error: object 'core' not found
+```
 
 ```r
 
@@ -28,7 +41,9 @@ tmp <- Core3D(core)
 tmp <- Core2D(core, colnum = 3)
 ```
 
-![plot of chunk core-example2](figure/core-example22.png) 
+```
+## Error: object 'core' not found
+```
 
 
 

@@ -2,16 +2,19 @@
 
 The examples are with example files. To use your own files, just
 replace the file paths accordingly (setting path to the profiling
-output directory):
+output directory). Note that fRPA is the recommended default method
+for oligo summarization (kindly cite [this
+article](http://www.computer.org/csdl/trans/tb/2011/01/ttb2011010217-abs.html)). This
+has systematically outperformed sum and ave in benchmarking tests.
 
 ```{r reading-example2, warning=FALSE, message=FALSE}
 # Load the package
-library(microbiome)  
+library(microbiome, quietly = TRUE)  
 
 # Same but specify the data on command line. 
 # Replace the data.directory with the directory where your own data is stored.
 data.directory <- system.file("extdata", package = "microbiome")
-genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", 
+genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "frpa", 
 			     data.dir = data.directory, log10 = TRUE)  
 
 # Oligo level data in original domain: specifying the data directory on command line
@@ -54,10 +57,6 @@ library(microbiome)
 
 # Read L2 sum in log10
 L2.log10 <- read.profiling(level = "L2", method = "sum", 
-	    			 data.dir = "data.directory/", log10 = TRUE)  
-
-# Read species ave in log10
-L2.log10 <- read.profiling(level = "species", method = "ave", 
 	    			 data.dir = "data.directory/", log10 = TRUE)  
 
 # Oligo level data in original domain

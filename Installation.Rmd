@@ -45,6 +45,7 @@ The HITChipDB package contains routines to fetch and preprocess HITChip (or MIT/
 
 ```{r HITChipDBinstall, message=FALSE, warning=FALSE}
 library(devtools) # Load the devtools package
+#install_github(repo = "RPA", username = "antagomir", subdir = "pkg") # Install the package
 install_github(repo = "HITChipDB", username = "microbiome") # Install the package
 # Test installation by loading the microbiome package in R
 library("HITChipDB")

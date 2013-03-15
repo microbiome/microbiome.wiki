@@ -12,25 +12,31 @@ Project high-dimensional data on two-dimensional plane by various methods includ
 
 
 ```r
-library(microbiome)
+library(microbiome, quietly = TRUE)
 data.directory <- system.file("extdata", package = "microbiome")
-genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", 
+genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "frpa", 
     data.dir = data.directory, log10 = TRUE)
+```
+
+```
+## Warning: cannot open file
+## '/home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/L2-frpa.tab':
+## No such file or directory
+```
+
+```
+## Error: cannot open the connection
+```
+
+```r
 
 # Note: transpose the data matrix into samples x features
 proj <- project.data(t(genus.matrix.log10.simulated), type = "MDS.nonmetric")
 ```
 
 ```
-## initial  value 15.632295 
-## iter   5 value 12.895757
-## iter  10 value 11.421017
-## iter  15 value 11.072375
-## iter  15 value 11.064577
-## iter  20 value 10.139051
-## iter  25 value 9.781502
-## final  value 9.705087 
-## converged
+## Error: error in evaluating the argument 'x' in selecting a method for
+## function 't': Error: object 'genus.matrix.log10.simulated' not found
 ```
 
 ```r
@@ -41,7 +47,9 @@ theme_set(theme_bw(15))
 ggplot(aes(x = Comp.1, y = Comp.2), data = proj) + geom_point()
 ```
 
-![plot of chunk visu-example](figure/visu-example.png) 
+```
+## Error: ggplot2 doesn't know how to deal with data of class function
+```
 
 
 Plot the projection with sample names:
@@ -51,7 +59,9 @@ Plot the projection with sample names:
 ggplot(aes(x = Comp.1, y = Comp.2, label = rownames(proj)), data = proj) + geom_text()
 ```
 
-![plot of chunk visu-example2](figure/visu-example2.png) 
+```
+## Error: ggplot2 doesn't know how to deal with data of class function
+```
 
 
 
@@ -72,6 +82,9 @@ print(p)
 ![plot of chunk visu-example3](figure/visu-example3.png) 
 
 
+### Visualization utilities
+
+* theme_bottom_border: ggplot2 theme
 
 ### Version information
 
@@ -93,29 +106,31 @@ sessionInfo()
 ## [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 ## 
 ## attached base packages:
-## [1] splines   parallel  stats     graphics  grDevices utils     datasets 
-## [8] methods   base     
+##  [1] grid      splines   parallel  stats     graphics  grDevices utils    
+##  [8] datasets  methods   base     
 ## 
 ## other attached packages:
-##  [1] RColorBrewer_1.0-5  microbiome_0.3.84   WGCNA_1.26         
-##  [4] doParallel_1.0.1    iterators_1.0.6     foreach_1.4.0      
-##  [7] reshape_0.8.4       cluster_1.14.3      Hmisc_3.10-1       
-## [10] survival_2.37-2     flashClust_1.01-2   dynamicTreeCut_1.21
-## [13] impute_1.32.0       vegan_2.0-6         permute_0.7-0      
-## [16] svDialogs_0.9-54    svGUI_0.9-54        RPA_1.14.0         
-## [19] affydata_1.11.17    affy_1.36.1         Biobase_2.18.0     
-## [22] BiocGenerics_0.4.0  reshape2_1.2.2      qvalue_1.32.0      
-## [25] plyr_1.8            mixOmics_4.1-4      pheatmap_0.7.4     
-## [28] lattice_0.20-13     rgl_0.93.928        igraph0_0.5.6-2    
-## [31] minet_3.12.0        infotheo_1.1.1      MASS_7.3-23        
-## [34] ggplot2_0.9.3.1     knitr_1.1          
+##  [1] netresponse_1.11.24 Rgraphviz_2.2.1     RColorBrewer_1.0-5 
+##  [4] mclust_4.0          graph_1.36.2        dmt_0.8.10         
+##  [7] Matrix_1.0-11       mvtnorm_0.9-9994    microbiome_0.3.85  
+## [10] WGCNA_1.26          doParallel_1.0.1    iterators_1.0.6    
+## [13] foreach_1.4.0       reshape_0.8.4       cluster_1.14.3     
+## [16] Hmisc_3.10-1        survival_2.37-4     flashClust_1.01-2  
+## [19] dynamicTreeCut_1.21 impute_1.32.0       vegan_2.0-6        
+## [22] permute_0.7-0       svDialogs_0.9-54    svGUI_0.9-54       
+## [25] RPA_1.15.40         affydata_1.11.17    affy_1.36.1        
+## [28] Biobase_2.18.0      BiocGenerics_0.4.0  reshape2_1.2.2     
+## [31] qvalue_1.32.0       plyr_1.8            mixOmics_4.1-4     
+## [34] pheatmap_0.7.4      lattice_0.20-13     rgl_0.93.928       
+## [37] igraph0_0.5.6-2     minet_3.12.0        infotheo_1.1.1     
+## [40] MASS_7.3-23         ggplot2_0.9.3.1     knitr_1.1          
 ## 
 ## loaded via a namespace (and not attached):
 ##  [1] affyio_1.26.0         BiocInstaller_1.8.3   codetools_0.2-8      
 ##  [4] colorspace_1.2-1      dichromat_2.0-0       digest_0.6.3         
-##  [7] evaluate_0.4.3        formatR_0.7           grid_2.15.3          
-## [10] gtable_0.1.2          labeling_0.1          munsell_0.4          
-## [13] preprocessCore_1.20.0 proto_0.3-10          scales_0.2.3         
+##  [7] evaluate_0.4.3        formatR_0.7           gtable_0.1.2         
+## [10] labeling_0.1          munsell_0.4           preprocessCore_1.20.0
+## [13] proto_0.3-10          scales_0.2.3          stats4_2.15.3        
 ## [16] stringr_0.6.2         tcltk_2.15.3          tools_2.15.3         
 ## [19] zlibbioc_1.4.0
 ```

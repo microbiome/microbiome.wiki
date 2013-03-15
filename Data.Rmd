@@ -32,7 +32,7 @@ The metadata needs to contain the following fields: sampleID, subjectID, group, 
 data.directory <- system.file("extdata", package = "microbiome")  
 
 # Read logarithmized L2-nmf data (phylotypes vs. samples):
-genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "rpa", 
+genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "frpa", 
 			             data.dir = data.directory, log10 = TRUE)  
 
 # Determine sample size

@@ -11,18 +11,5 @@
 * include.fig
 * include.figs
 
-## ggplot utilities 
-
-* theme_bottom_border: ggplot2 theme
 
 
-## MySQL database functions
-
-* get.phylogeny.info: from the MySQL db
-* list.mysql.projects: List projects in MySQL database
-* fetch.projects: Fetch projects from the phyloarray MySQL database
-* fetch.samples: Fetch samples from the phyloarray MySQL database
-* fetch.sample.info: Fetch sample information from HITChip atlas
-
-## Preprocessing
-[Further preprocessing functions](preprocessing)  
