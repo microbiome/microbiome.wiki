@@ -12,91 +12,26 @@ library(microbiome)
 data.directory <- system.file("extdata", package = "microbiome")
 species.matrix.log.simulated <- read.profiling(level = "species", data.dir = data.directory, 
     log10 = TRUE)
-```
-
-```
-## Error: cannot open the connection
-```
-
-```r
 phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.directory)
 
 # Pick 20 species from first sample at random
 species <- rownames(species.matrix.log.simulated)[sample(1033, 20)]
-```
-
-```
-## Error: error in evaluating the argument 'x' in selecting a method for
-## function 'rownames': Error: object 'species.matrix.log.simulated' not
-## found
-```
-
-```r
 
 # Signal of the selected species at first sample
 signal <- species.matrix.log.simulated[species, 1]
-```
-
-```
-## Error: object 'species.matrix.log.simulated' not found
-```
-
-```r
 
 # Higher-level taxonomic groups for the species
 l2 <- droplevels(levelmap(species, level.from = "species", level.to = "L2", 
     phylogeny.info = phylogeny.info)$L2)
-```
-
-```
-## Error: object 'species' not found
-```
-
-```r
 l1 <- droplevels(levelmap(species, level.from = "species", level.to = "L1", 
     phylogeny.info = phylogeny.info)$L1)
-```
-
-```
-## Error: object 'species' not found
-```
-
-```r
 
 # Collect all into a data.frame
 df <- list()
 df$species <- species
-```
-
-```
-## Error: object 'species' not found
-```
-
-```r
 df$L2 <- l2
-```
-
-```
-## Error: object 'l2' not found
-```
-
-```r
 df$L1 <- l1
-```
-
-```
-## Error: object 'l1' not found
-```
-
-```r
 df$signal <- signal
-```
-
-```
-## Error: object 'signal' not found
-```
-
-```r
 df <- data.frame(df)
 
 # Define colors for L1/L2 groups
@@ -111,13 +46,6 @@ m <- melt(df)
 
 # Sort by signal (ie. change order of factors for plot)
 df <- within(df, species <- factor(species, levels = species[order(abs(signal))]))
-```
-
-```
-## Error: object 'species' not found
-```
-
-```r
 
 # Plot the image
 p <- ggplot(aes(x = species, y = signal, fill = L2), data = df)
@@ -131,7 +59,5 @@ p <- p + theme(panel.border = element_rect())
 print(p)
 ```
 
-```
-## Error: object 'species' not found
-```
+![plot of chunk barplot-example](figure/barplot-example.png) 
 

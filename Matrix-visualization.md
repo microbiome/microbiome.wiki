@@ -18,13 +18,7 @@ genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "frpa",
 ```
 
 ```
-## Warning: cannot open file
-## '/home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/L2-frpa.tab':
-## No such file or directory
-```
-
-```
-## Error: cannot open the connection
+## Logarithmizing the data
 ```
 
 ```r
@@ -32,9 +26,7 @@ genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "frpa",
 tmp <- PlotMatrix(genus.matrix.log10.simulated, type = "twoway")
 ```
 
-```
-## Error: object 'genus.matrix.log10.simulated' not found
-```
+![plot of chunk matvisu-example](figure/matvisu-example.png) 
 
 
 

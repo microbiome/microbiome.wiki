@@ -50,25 +50,8 @@ data.directory <- system.file("extdata", package = "microbiome")
 
 genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "frpa", 
     data.dir = data.directory, log10 = TRUE)
-```
-
-```
-## Warning: cannot open file
-## '/home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/L2-frpa.tab':
-## No such file or directory
-```
-
-```
-## Error: cannot open the connection
-```
-
-```r
 
 stability <- calculate.stability(genus.matrix.log10.simulated)$stability
-```
-
-```
-## Error: object 'genus.matrix.log10.simulated' not found
 ```
 
 
@@ -96,7 +79,7 @@ sessionInfo()
 ## [8] methods   base     
 ## 
 ## other attached packages:
-##  [1] microbiome_0.3.85   WGCNA_1.26          doParallel_1.0.1   
+##  [1] microbiome_0.3.86   WGCNA_1.26          doParallel_1.0.1   
 ##  [4] iterators_1.0.6     foreach_1.4.0       reshape_0.8.4      
 ##  [7] cluster_1.14.3      Hmisc_3.10-1        survival_2.37-4    
 ## [10] flashClust_1.01-2   dynamicTreeCut_1.21 impute_1.32.0      

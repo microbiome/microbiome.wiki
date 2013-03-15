@@ -13,30 +13,9 @@ metadata.example.file <- paste(data.directory, "/metadata.tab", sep = "")
 metadata.simulated <- read.csv(metadata.example.file, sep = "\t", as.is = TRUE)
 genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "frpa", 
     data.dir = data.directory, log10 = TRUE)
-```
-
-```
-## Warning: cannot open file
-## '/home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/L2-frpa.tab':
-## No such file or directory
-```
-
-```
-## Error: cannot open the connection
-```
-
-```r
 
 # Combine phylotype profiling data and sample metadata
 df <- cbind(metadata.simulated, t(genus.matrix.log10.simulated))
-```
-
-```
-## Error: error in evaluating the argument 'x' in selecting a method for
-## function 't': Error: object 'genus.matrix.log10.simulated' not found
-```
-
-```r
 
 # Plot a Motion Chart using googleVis - package Note: requires flash and
 # internet connection use install.packages('googleVis') to install the
@@ -55,21 +34,9 @@ library(googleVis)
 
 # See help(gvisMotionChart) for further details
 mchart <- gvisMotionChart(df, idvar = "sampleID", timevar = "time")
-```
-
-```
-## Error: Column sampleID does not exist.
-```
-
-```r
 
 # Plot immediately (opens in browser, requires flash)
 plot(mchart)
-```
-
-```
-## Error: error in evaluating the argument 'x' in selecting a method for
-## function 'plot': Error: object 'mchart' not found
 ```
 
 

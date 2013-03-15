@@ -8,18 +8,7 @@ library(microbiome)
 data.directory <- system.file("extdata", package = "microbiome")
 genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "frpa", 
     data.dir = data.directory, log10 = TRUE)
-```
-
-```
-## Error: cannot open the connection
-```
-
-```r
 core <- createCore(genus.matrix.log10.simulated, I.thr = 1.8)
-```
-
-```
-## Error: object 'genus.matrix.log10.simulated' not found
 ```
 
 
@@ -31,9 +20,7 @@ core <- createCore(genus.matrix.log10.simulated, I.thr = 1.8)
 tmp <- Core3D(core)
 ```
 
-```
-## Error: object 'core' not found
-```
+![plot of chunk core-example2](figure/core-example21.png) 
 
 ```r
 
@@ -41,9 +28,7 @@ tmp <- Core3D(core)
 tmp <- Core2D(core, colnum = 3)
 ```
 
-```
-## Error: object 'core' not found
-```
+![plot of chunk core-example2](figure/core-example22.png) 
 
 
 

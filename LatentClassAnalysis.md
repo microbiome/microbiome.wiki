@@ -80,7 +80,7 @@ sessionInfo()
 ## other attached packages:
 ##  [1] netresponse_1.11.24 Rgraphviz_2.2.1     RColorBrewer_1.0-5 
 ##  [4] mclust_4.0          graph_1.36.2        dmt_0.8.10         
-##  [7] Matrix_1.0-11       mvtnorm_0.9-9994    microbiome_0.3.85  
+##  [7] Matrix_1.0-11       mvtnorm_0.9-9994    microbiome_0.3.86  
 ## [10] WGCNA_1.26          doParallel_1.0.1    iterators_1.0.6    
 ## [13] foreach_1.4.0       reshape_0.8.4       cluster_1.14.3     
 ## [16] Hmisc_3.10-1        survival_2.37-4     flashClust_1.01-2  

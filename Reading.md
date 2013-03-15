@@ -17,13 +17,6 @@ library(microbiome, quietly = TRUE)
 data.directory <- system.file("extdata", package = "microbiome")
 genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "frpa", 
     data.dir = data.directory, log10 = TRUE)
-```
-
-```
-## Error: cannot open the connection
-```
-
-```r
 
 # Oligo level data in original domain: specifying the data directory on
 # command line
