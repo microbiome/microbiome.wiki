@@ -12,7 +12,7 @@ data.directory <- system.file("extdata", package = "microbiome")
 genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "frpa", 
     data.dir = data.directory, log10 = TRUE)
 
-d <- distance.matrix(genus.matrix.log10.simulated, method = "pearson")
+d <- distance.matrix(genus.matrix.log10.simulated, method = "spearman")
 ```
 
 
@@ -41,6 +41,9 @@ cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode 
 ## The following object(s) are masked from 'x (position 3)':
 ## 
 ##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 4)':
+## 
+##     correlation, qvalue, X1, X2
 ```
 
 ```r
@@ -49,13 +52,13 @@ print(head(cc))
 ```
 
 ```
-##      X1                             X2 pearson  qvalue
-## 117 age Sutterella wadsworthia et rel. -0.6284 0.07149
-## 36  age    Clostridium colinum et rel. -0.6276 0.07149
-## 99  age  Prevotella ruminicola et rel. -0.6010 0.07149
-## 5   age   Alcaligenes faecalis et rel. -0.5795 0.07149
-## 6   age             Allistipes et rel. -0.5771 0.07149
-## 22  age  Bacteroides stercoris et rel. -0.5688 0.07149
+##      X1                                X2 pearson qvalue
+## 47  age                       Collinsella  0.5278 0.9787
+## 42  age       Clostridium ramosum et rel. -0.4733 0.9787
+## 10  age Anaerotruncus colihominis et rel.  0.4388 0.9787
+## 93  age         Peptococcus niger et rel.  0.3990 0.9787
+## 111 age    Sporobacter termitidis et rel.  0.3868 0.9787
+## 40  age        Clostridium nexile et rel.  0.3799 0.9787
 ```
 
 

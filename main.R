@@ -2,6 +2,7 @@ library(knitr)
 
 fs <- sample(list.files(pattern = ".Rmd$"))
 #fs <- "Profiling.Rmd"
+fs <- "Metrics.Rmd"
 #fs <- "SQL.Rmd"
 #fs <- "Heatmap.Rmd"
 #fs <- c("LatentClassAnalysis.Rmd", "NetResponse.Rmd")
