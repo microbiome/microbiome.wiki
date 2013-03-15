@@ -57,7 +57,7 @@ cors <- cross.correlate(dat1, dat2, method = "spearman", mode = "table", qth = T
 ```
 
 ```
-## The following object(s) are masked from 'x (position 11)':
+## The following object(s) are masked from 'x (position 13)':
 ## 
 ##     correlation, qvalue, X1, X2
 ```
@@ -134,7 +134,7 @@ oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", data.dir = data.
 
 ```
 ## Reading
-## /home/antagomir/bin/R-2.15.2/library/microbiome/extdata/oligoprofile.tab
+## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/oligoprofile.tab
 ```
 
 ```r
@@ -145,7 +145,7 @@ phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.direc
 
 ```
 ## Reading
-## /home/antagomir/bin/R-2.15.2/library/microbiome/extdata/phylogeny.tab
+## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/phylogeny.tab
 ```
 
 

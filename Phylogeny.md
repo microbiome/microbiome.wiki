@@ -8,39 +8,6 @@ your own data files:
 ```r
 # Load the package
 library(microbiome)
-```
-
-```
-## ==========================================================================
-## *
-## *  Package WGCNA 1.25.2 loaded.
-## *
-## *    Important note: It appears that your system supports multi-threading,
-## *    but it is not enabled within WGCNA in R. 
-## *    To allow multi-threading within WGCNA with all available cores, use 
-## *
-## *          allowWGCNAThreads()
-## *
-## *    within R. Use disableWGCNAThreads() to disable threading if necessary.
-## *    Alternatively, set the following environment variable on your system:
-## *
-## *          ALLOW_WGCNA_THREADS=<number_of_processors>
-## *
-## *    for example 
-## *
-## *          ALLOW_WGCNA_THREADS=4
-## *
-## *    To set the environment variable in linux bash shell, type 
-## *
-## *           export ALLOW_WGCNA_THREADS=4
-## *
-## *     before running R. Other operating systems or shells will
-## *     have a similar command to achieve the same aim.
-## *
-## ==========================================================================
-```
-
-```r
 
 # Load phylogeny.info, from the output directory
 data.directory <- system.file("extdata", package = "microbiome")
@@ -75,7 +42,8 @@ print(enr$pval.adj)
 ```
 
 ```
-## NULL
+##                 pvals estimates
+## Cyanobacteria 0.01927       Inf
 ```
 
 

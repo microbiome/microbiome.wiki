@@ -40,13 +40,13 @@ print(head(cc))
 ```
 
 ```
-##      X1                                    X2 pearson qvalue
-## 15  age                             Atopobium  0.3710 0.9828
-## 59  age      Eubacterium cylindroides et rel.  0.3689 0.9828
-## 27  age                           Brachyspira  0.3674 0.9828
-## 96  age Phascolarctobacterium faecium et rel. -0.3495 0.9828
-## 48  age    Coprobacillus catenaformis et rel.  0.3297 0.9828
-## 107 age           Ruminococcus gnavus et rel. -0.3240 0.9828
+##      X1                                X2 pearson   qvalue
+## 97  age Prevotella melaninogenica et rel.  0.7990 0.001433
+## 98  age         Prevotella oralis et rel.  0.7602 0.003014
+## 90  age    Oxalobacter formigenes et rel.  0.6702 0.024447
+## 129 age                  Xanthomonadaceae  0.6520 0.026569
+## 122 age       Uncultured Clostridiales II  0.6298 0.026569
+## 121 age        Uncultured Clostridiales I  0.6256 0.026569
 ```
 
 
