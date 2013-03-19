@@ -70,8 +70,7 @@ phylogeny.info <- read.profiling(level = "phylogeny.info",
 	       	  		       data.dir = data.directory)
 
 # Produce phylotypes vs. samples diversity table
-divtab <- diversity.table(oligo.matrix.nolog.simulated, phylogeny.info, 
-       	  level.from = "L1", level.to = "oligo", diversity.index = "shannon") 
+divtab <- diversity.table(oligo.matrix.nolog.simulated, phylogeny.info, level.from = "L1", level.to = "oligo", diversity.index = "shannon") 
 ```
 
 ### Estimating relative abundancies

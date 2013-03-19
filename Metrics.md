@@ -41,12 +41,12 @@ print(head(cc))
 
 ```
 ##      X1                             X2 pearson qvalue
-## 124 age    Uncultured Selenomonadaceae -0.4888 0.9808
-## 71  age Klebisiella pneumoniae et rel. -0.4435 0.9808
-## 1   age               Actinomycetaceae -0.4159 0.9808
-## 120 age       Uncultured Chroococcales -0.4059 0.9808
-## 57  age       Escherichia coli et rel. -0.3991 0.9808
-## 125 age                    Veillonella -0.3954 0.9808
+## 110 age                       Serratia -0.4120 0.9997
+## 29  age       Bulleidia moorei et rel.  0.3878 0.9997
+## 49  age   Coprococcus eutactus et rel. -0.3622 0.9997
+## 45  age  Clostridium symbiosum et rel.  0.3530 0.9997
+## 117 age Sutterella wadsworthia et rel.  0.3158 0.9997
+## 63  age    Eubacterium siraeum et rel. -0.3070 0.9997
 ```
 
 

@@ -84,8 +84,8 @@ sessionInfo()
 ```
 
 ```
-## R version 2.15.2 (2012-10-26)
-## Platform: x86_64-unknown-linux-gnu (64-bit)
+## R version 2.15.3 (2013-03-01)
+## Platform: x86_64-pc-linux-gnu (64-bit)
 ## 
 ## locale:
 ##  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
@@ -103,12 +103,12 @@ sessionInfo()
 ##  [1] netresponse_1.11.24 Rgraphviz_2.2.1     RColorBrewer_1.0-5 
 ##  [4] mclust_4.0          graph_1.36.2        dmt_0.8.10         
 ##  [7] Matrix_1.0-11       mvtnorm_0.9-9994    googleVis_0.3.3    
-## [10] RJSONIO_1.0-1       microbiome_0.3.87   WGCNA_1.26         
+## [10] RJSONIO_1.0-1       microbiome_0.3.90   WGCNA_1.26         
 ## [13] doParallel_1.0.1    iterators_1.0.6     foreach_1.4.0      
 ## [16] reshape_0.8.4       cluster_1.14.3      Hmisc_3.10-1       
 ## [19] survival_2.37-4     flashClust_1.01-2   dynamicTreeCut_1.21
 ## [22] impute_1.32.0       vegan_2.0-6         permute_0.7-0      
-## [25] svDialogs_0.9-54    svGUI_0.9-54        RPA_1.14.0         
+## [25] svDialogs_0.9-54    svGUI_0.9-54        RPA_1.15.40        
 ## [28] affydata_1.11.17    affy_1.36.1         Biobase_2.18.0     
 ## [31] BiocGenerics_0.4.0  reshape2_1.2.2      qvalue_1.32.0      
 ## [34] plyr_1.8            mixOmics_4.1-4      pheatmap_0.7.4     
@@ -121,8 +121,8 @@ sessionInfo()
 ##  [4] colorspace_1.2-1      dichromat_2.0-0       digest_0.6.3         
 ##  [7] evaluate_0.4.3        formatR_0.7           gtable_0.1.2         
 ## [10] labeling_0.1          munsell_0.4           preprocessCore_1.20.0
-## [13] proto_0.3-10          scales_0.2.3          stats4_2.15.2        
-## [16] stringr_0.6.2         tcltk_2.15.2          tools_2.15.2         
+## [13] proto_0.3-10          scales_0.2.3          stats4_2.15.3        
+## [16] stringr_0.6.2         tcltk_2.15.3          tools_2.15.3         
 ## [19] zlibbioc_1.4.0
 ```
 
