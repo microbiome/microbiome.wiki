@@ -54,6 +54,15 @@ Rearrange the data and plot the heatmap and mark significant correlations with s
 ```r
 
 cors <- cross.correlate(dat1, dat2, method = "spearman", mode = "table", qth = TRUE)
+```
+
+```
+## The following object(s) are masked from 'x (position 3)':
+## 
+##     correlation, qvalue, X1, X2
+```
+
+```r
 
 p <- correlation.heatmap(cors, "X1", "X2", fill = "spearman", star = "qvalue", 
     qvalue.threshold = 0.05)
@@ -125,7 +134,7 @@ oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", data.dir = data.
 
 ```
 ## Reading
-## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/oligoprofile.tab
+## /home/antagomir/bin/R-2.15.2/library/microbiome/extdata/oligoprofile.tab
 ```
 
 ```r
@@ -136,7 +145,7 @@ phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.direc
 
 ```
 ## Reading
-## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/phylogeny.tab
+## /home/antagomir/bin/R-2.15.2/library/microbiome/extdata/phylogeny.tab
 ```
 
 

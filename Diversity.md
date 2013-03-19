@@ -12,7 +12,7 @@ oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", data.dir = data.
 
 ```
 ## Reading
-## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/oligoprofile.tab
+## /home/antagomir/bin/R-2.15.2/library/microbiome/extdata/oligoprofile.tab
 ```
 
 ```r
@@ -87,7 +87,7 @@ oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", data.dir = data.
 
 ```
 ## Reading
-## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/oligoprofile.tab
+## /home/antagomir/bin/R-2.15.2/library/microbiome/extdata/oligoprofile.tab
 ```
 
 ```r
@@ -98,7 +98,7 @@ phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.direc
 
 ```
 ## Reading
-## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/phylogeny.tab
+## /home/antagomir/bin/R-2.15.2/library/microbiome/extdata/phylogeny.tab
 ```
 
 ```r
