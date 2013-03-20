@@ -66,11 +66,14 @@ cors <- cross.correlate(dat1, dat2, method = "spearman", mode = "table", qth = T
 
 p <- correlation.heatmap(cors, "X1", "X2", fill = "spearman", star = "qvalue", 
     qvalue.threshold = 0.05)
-
-print(p)
 ```
 
 ![plot of chunk heatmap-example-stars2](figure/heatmap-example-stars2.png) 
+
+```r
+
+print(p)
+```
 
 
 Or by modifying the source code:

@@ -40,13 +40,13 @@ print(head(cc))
 ```
 
 ```
-##      X1                             X2 pearson qvalue
-## 110 age                       Serratia -0.4120 0.9997
-## 29  age       Bulleidia moorei et rel.  0.3878 0.9997
-## 49  age   Coprococcus eutactus et rel. -0.3622 0.9997
-## 45  age  Clostridium symbiosum et rel.  0.3530 0.9997
-## 117 age Sutterella wadsworthia et rel.  0.3158 0.9997
-## 63  age    Eubacterium siraeum et rel. -0.3070 0.9997
+##      X1                                   X2 pearson qvalue
+## 44  age     Clostridium stercorarium et rel. -0.6769 0.1099
+## 8   age                         Anaerofustis -0.6290 0.1200
+## 76  age      Lactobacillus plantarum et rel. -0.6217 0.1200
+## 127 age                    Weissella et rel. -0.5931 0.1386
+## 65  age Faecalibacterium prausnitzii et rel. -0.5862 0.1386
+## 11  age      Anaerovorax odorimutans et rel. -0.5650 0.1488
 ```
 
 
