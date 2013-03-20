@@ -14,7 +14,7 @@ data.directory <- system.file("extdata", package = "microbiome")
 mydata <- read.profiling(level = "oligo", data.dir = data.directory, log10 = TRUE)  
 
 # Hierarchical clustering plot (write into png file)
-metric <- "spearman"
+metric <- "pearson" # note: use log10 with Pearson!
 hc <- calculate.hclust(mydata, method = "complete", metric = metric)
 plot(hc, hang=-1, main = paste("Hierarchical clustering (", metric, ")", sep = ""), las = 1, xlab = "")
 ```

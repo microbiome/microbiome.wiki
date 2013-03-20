@@ -41,7 +41,7 @@ dat2 <- dc
 # Cross-correlate the two data sets n.signif: remove rows and columns
 # without at least 1 significant association order in visually appealing
 # order
-cors <- cross.correlate(dat1, dat2, method = "spearman", n.signif = 1, mode = "matrix", 
+cors <- cross.correlate(dat1, dat2, method = "pearson", n.signif = 1, mode = "matrix", 
     order = TRUE, qth = 0.05)
 ```
 
@@ -53,7 +53,7 @@ Rearrange the data and plot the heatmap and mark significant correlations with s
 
 ```r
 
-cors <- cross.correlate(dat1, dat2, method = "spearman", mode = "table", qth = TRUE)
+cors <- cross.correlate(dat1, dat2, method = "pearson", mode = "table", qth = TRUE)
 ```
 
 ```
@@ -64,7 +64,7 @@ cors <- cross.correlate(dat1, dat2, method = "spearman", mode = "table", qth = T
 
 ```r
 
-p <- correlation.heatmap(cors, "X1", "X2", fill = "spearman", star = "qvalue", 
+p <- correlation.heatmap(cors, "X1", "X2", fill = "pearson", star = "qvalue", 
     qvalue.threshold = 0.05)
 ```
 
@@ -131,8 +131,8 @@ Reproduce and modify the oligo heatmap of the [run.profiling.script](profiling).
 data.directory <- system.file("extdata", package = "microbiome")
 
 # Read Oligo level data in original domain
-oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", data.dir = data.directory, 
-    log10 = FALSE)
+oligo.matrix.log10.simulated <- read.profiling(level = "oligo", data.dir = data.directory, 
+    log10 = TRUE)
 ```
 
 ```
@@ -140,9 +140,22 @@ oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", data.dir = data.
 ## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/oligoprofile.tab
 ```
 
+```
+## Logarithmizing the data
+```
+
 ```r
 
-# Read Oligo-phylogeny mapping table
+# Read Oligo-phylogeny mapping table (two methods):
+phylogeny.info <- GetPhylogeny("HITChip")
+```
+
+```
+## Reading
+## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/phylogeny.tab
+```
+
+```r
 phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.directory)
 ```
 
@@ -161,11 +174,9 @@ function call:
 library(microbiome)
 ppcm <- 150
 png(filename = "oligoprofileClustering.png", width = max(trunc(ppcm * 21), trunc(ppcm * 
-    21 * ncol(oligo.matrix.nolog.simulated)/70)), height = trunc(ppcm * 29.7))
-phylogeny.info <- GetPhylogeny("HITChip")
-# Or get the data from your data directory phylogeny.info <-
-# read.profiling(level = 'phylogeny.info', data.dir = data.directory)
-tmp <- PlotPhylochipHeatmap(oligo.matrix.nolog.simulated, phylogeny.info, level = "L1")
+    21 * ncol(oligo.matrix.log10.simulated)/70)), height = trunc(ppcm * 29.7))
+tmp <- PlotPhylochipHeatmap(oligo.matrix.log10.simulated, phylogeny.info, level = "L1", 
+    metric = "pearson")
 dev.off()
 ```
 
