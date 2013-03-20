@@ -9,8 +9,9 @@ library(knitr)
 #fs <- c("Barplots.Rmd", "RPA.Rmd")
 #fs <- c("Clustering.Rmd")
 #fs <- c("Heatmap.Rmd")
-fs <- c("Comparisons.Rmd")
+#fs <- c("Comparisons.Rmd")
 #fs <- c("RPAtest.Rmd")
+fs <- c("Stability.Rmd")
 
 
 for (f in setdiff(fs, "Installation.Rmd")) { 

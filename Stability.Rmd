@@ -7,9 +7,13 @@ library(microbiome)
 
 data.directory <- system.file("extdata", package = "microbiome")
 
-genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "frpa", 
-			     data.dir = data.directory, log10 = TRUE)  
+genus.matrix.log10.simulated <- read.profiling(level = "oligo",		
+			     	  	      method = "frpa", 
+			                    data.dir = data.directory, 
+			     	      	       log10 = TRUE)  
 
+# Stability: average correlation between samples within the group
+# (excluding self-correlations)
 stability <- calculate.stability(genus.matrix.log10.simulated)$stability
 ```
 
