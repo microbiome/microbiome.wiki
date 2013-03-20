@@ -1,7 +1,7 @@
 library(knitr)
 
 #fs <- sample(list.files(pattern = ".Rmd$"))
-#fs <- "Profiling.Rmd"
+fs <- "Profiling.Rmd"
 #fs <- "Metrics.Rmd"
 #fs <- "SQL.Rmd"
 #fs <- "Heatmap.Rmd"
@@ -11,7 +11,7 @@ library(knitr)
 #fs <- c("Heatmap.Rmd")
 #fs <- c("Comparisons.Rmd")
 #fs <- c("RPAtest.Rmd")
-fs <- c("Stability.Rmd")
+#fs <- c("Stability.Rmd")
 
 
 for (f in setdiff(fs, "Installation.Rmd")) { 
