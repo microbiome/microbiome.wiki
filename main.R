@@ -9,6 +9,7 @@ fs <- "Profiling.Rmd"
 #fs <- c("Barplots.Rmd", "RPA.Rmd")
 #fs <- c("Clustering.Rmd")
 #fs <- c("Heatmap.Rmd")
+fs <- c("Heatmap2.Rmd")
 #fs <- c("Comparisons.Rmd")
 #fs <- c("RPAtest.Rmd")
 #fs <- c("Stability.Rmd")

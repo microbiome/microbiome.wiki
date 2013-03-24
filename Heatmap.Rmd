@@ -1,5 +1,3 @@
-## Visualization routines
-
 Examples below with simulated data. See [read.profiling](reading) to use your 
 own data:
 
