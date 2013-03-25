@@ -36,7 +36,7 @@ tmp <- microbiome::PlotMatrix(t(scale(dat2)), type = "twoway", mar = c(5, 12, 1,
 
 Cross-correlate the two data sets. The function returns correlations as well as uncorrected p-values and q-value estimates. Note that the q-value estimates are not strictly proper, as the comparisons are not independent. We use here the robust biweight midcorrelation measure (bicor) from the WGCNA package:
 
-```{r heatmap-crosscorrelate, message=FALSE, warning=FALSE, fig=FALSE}
+```{r heatmap-crosscorrelate, message=FALSE, warning=FALSE, fig.keep='none'}
 # n.signif: remove rows and columns without at least n.signif significant association
 # order: order rows and columns to highlight possible similarities
 correlation.matrix <- microbiome::cross.correlate(dat1, dat2, method = "bicor", mode = "matrix", order = TRUE, qth = 0.05)
