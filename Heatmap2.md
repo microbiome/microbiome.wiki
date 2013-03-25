@@ -6,18 +6,6 @@ Reproducible examples on heatmap visualization in R. Tested in Linux with R-2.15
 Load (and install if needed) the necessary R libraries:
 
 
-```r
-# Install and load the necessary libraries
-if (try(library(devtools)) == "try-error") {
-    install.packages("devtools")
-}
-library(devtools, quietly = TRUE)
-
-# Microbiome package, see: https://github.com/microbiome/microbiome
-install_github("microbiome", "microbiome", ref = "master")
-library(microbiome, quietly = TRUE)
-```
-
 ```
 ##      Package    LibPath                                Item      
 ## [1,] "affydata" "/home/antagomir/bin/R-2.15.2/library" "Dilution"
@@ -75,8 +63,8 @@ Visualize the data matrix. For each bacteria, visualize deviation from the mean:
 
 
 ```r
-tmp <- microbiome::PlotMatrix(t(scale(t(dat2))), type = "twoway", mar = c(5, 
-    12, 1, 1))
+tmp <- microbiome::PlotMatrix(t(scale(dat2)), type = "twoway", mar = c(5, 12, 
+    1, 1))
 ```
 
 <img src="figure/heatmap-example.png" title="plot of chunk heatmap-example" alt="plot of chunk heatmap-example" width="1\linewidth" />
@@ -94,6 +82,8 @@ Cross-correlate the two data sets. The function returns correlations as well as 
 correlation.matrix <- microbiome::cross.correlate(dat1, dat2, method = "bicor", 
     mode = "matrix", order = TRUE, qth = 0.05)
 ```
+
+![plot of chunk heatmap-crosscorrelate](figure/heatmap-crosscorrelate.png) 
 
 
 Arrange the results in handy table format: 
@@ -129,8 +119,8 @@ The above examples provide handy shortcuts for heatmap visualization. If you nee
 ```r
 
 # Order the rows and columns according to levels argument:
-correlation.table$X1 <- factor(correlation.table$X1, levels = as.character(correlation.table$X1))
-correlation.table$X2 <- factor(correlation.table$X2, levels = as.character(correlation.table$X2))
+correlation.table$X1 <- factor(correlation.table$X1, levels = unique(as.character(correlation.table$X1)))
+correlation.table$X2 <- factor(correlation.table$X2, levels = unique(as.character(correlation.table$X2)))
 
 # Plot the image
 theme_set(theme_bw())
