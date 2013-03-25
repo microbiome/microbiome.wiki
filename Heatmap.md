@@ -17,6 +17,43 @@ library(devtools, quietly = TRUE, verbose = FALSE)
 library(microbiome, quietly = TRUE, verbose = FALSE)
 ```
 
+```
+##      Package    LibPath                                Item      
+## [1,] "affydata" "/home/antagomir/bin/R-2.15.2/library" "Dilution"
+##      Title                        
+## [1,] "AffyBatch instance Dilution"
+```
+
+```
+## ==========================================================================
+## *
+## *  Package WGCNA 1.26 loaded.
+## *
+## *    Important note: It appears that your system supports multi-threading,
+## *    but it is not enabled within WGCNA in R. 
+## *    To allow multi-threading within WGCNA with all available cores, use 
+## *
+## *          allowWGCNAThreads()
+## *
+## *    within R. Use disableWGCNAThreads() to disable threading if necessary.
+## *    Alternatively, set the following environment variable on your system:
+## *
+## *          ALLOW_WGCNA_THREADS=<number_of_processors>
+## *
+## *    for example 
+## *
+## *          ALLOW_WGCNA_THREADS=4
+## *
+## *    To set the environment variable in linux bash shell, type 
+## *
+## *           export ALLOW_WGCNA_THREADS=4
+## *
+## *     before running R. Other operating systems or shells will
+## *     have a similar command to achieve the same aim.
+## *
+## ==========================================================================
+```
+
 
 ### Get example data
 
@@ -64,42 +101,7 @@ correlation.table <- microbiome::cmat2table(correlations)
 ```
 
 ```
-## The following object(s) are masked _by_ '.GlobalEnv':
-## 
-##     correlation
-## The following object(s) are masked from 'x (position 3)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 4)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 5)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 6)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 7)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 8)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 9)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 10)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 11)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 12)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 13)':
-## 
-##     correlation, qvalue, X1, X2
+## Error: Non-numeric argument to mathematical function
 ```
 
 ```r
@@ -107,13 +109,7 @@ head(correlation.table)
 ```
 
 ```
-##               X1                               X2 Correlation   qvalue
-## 41579 TG.54.5..1      Ruminococcus.gnavus.et.rel.      0.7208 0.001510
-## 41553   TG.52.5.      Ruminococcus.gnavus.et.rel.      0.6996 0.002773
-## 41530   TG.50.4.      Ruminococcus.gnavus.et.rel.      0.6852 0.003301
-## 26968  PC.40.7e.                     Helicobacter     -0.6838 0.003301
-## 22689  PC.40.7e. Eubacterium.cylindroides.et.rel.     -0.6771 0.003301
-## 41577 TG.54.4..1      Ruminococcus.gnavus.et.rel.      0.6768 0.003301
+## Error: object 'correlation.table' not found
 ```
 
 
@@ -127,12 +123,18 @@ p <- microbiome::correlation.heatmap(correlation.table, "X1", "X2", fill = "Corr
     star = "qvalue", qvalue.threshold = 0.05)
 ```
 
+```
+## Error: object 'correlation.table' not found
+```
+
 
 ```r
 print(p)
 ```
 
-![plot of chunk heatmap-example-stars3](figure/heatmap-example-stars3.png) 
+```
+## Error: object 'p' not found
+```
 
 
 
@@ -144,22 +146,82 @@ The above examples provide handy shortcuts for heatmap visualization. You can al
 ```r
 # Order the rows and columns according to levels argument:
 correlation.table$X1 <- factor(correlation.table$X1, levels = unique(as.character(correlation.table$X1)))
+```
+
+```
+## Error: object 'correlation.table' not found
+```
+
+```r
 correlation.table$X2 <- factor(correlation.table$X2, levels = unique(as.character(correlation.table$X2)))
+```
+
+```
+## Error: object 'correlation.table' not found
+```
+
+```r
 
 # Plot the image
 theme_set(theme_bw())
 subtable <- subset(correlation.table, qvalue < 0.2)
+```
+
+```
+## Error: object 'correlation.table' not found
+```
+
+```r
 p <- ggplot(subtable, aes(x = X1, y = X2, fill = Correlation))
+```
+
+```
+## Error: object 'subtable' not found
+```
+
+```r
 p <- p + geom_tile()
+```
+
+```
+## Error: object 'p' not found
+```
+
+```r
 p <- p + scale_fill_gradientn("Correlation", breaks = seq(from = -1, to = 1, 
     by = 0.2), colours = c("darkblue", "blue", "white", "red", "darkred"), limits = c(-1, 
     1))
+```
+
+```
+## Error: object 'p' not found
+```
+
+```r
 p <- p + xlab("") + ylab("")
+```
+
+```
+## Error: object 'p' not found
+```
+
+```r
 
 # Mark significant cells with stars
 p <- p + opts(axis.text.x = theme_text(angle = 90))
+```
+
+```
+## Error: object 'p' not found
+```
+
+```r
 p <- p + geom_text(data = subset(correlation.table, qvalue < 0.05), aes(x = X1, 
     y = X2, label = "+"), col = "white", size = 5)
+```
+
+```
+## Error: object 'p' not found
 ```
 
 
@@ -168,7 +230,9 @@ p <- p + geom_text(data = subset(correlation.table, qvalue < 0.05), aes(x = X1,
 print(p)
 ```
 
-![plot of chunk heatmap-example-starsB](figure/heatmap-example-starsB.png) 
+```
+## Error: object 'p' not found
+```
 
 
 
