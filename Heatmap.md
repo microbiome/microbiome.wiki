@@ -17,40 +17,6 @@ suppressPackageStartupMessages(require(devtools, quietly = TRUE))
 suppressPackageStartupMessages(require(microbiome, quietly = TRUE))
 ```
 
-```
-##      Package    LibPath                                Item      
-## [1,] "affydata" "/home/antagomir/bin/R-2.15.2/library" "Dilution"
-##      Title                        
-## [1,] "AffyBatch instance Dilution"
-## ==========================================================================
-## *
-## *  Package WGCNA 1.26 loaded.
-## *
-## *    Important note: It appears that your system supports multi-threading,
-## *    but it is not enabled within WGCNA in R. 
-## *    To allow multi-threading within WGCNA with all available cores, use 
-## *
-## *          allowWGCNAThreads()
-## *
-## *    within R. Use disableWGCNAThreads() to disable threading if necessary.
-## *    Alternatively, set the following environment variable on your system:
-## *
-## *          ALLOW_WGCNA_THREADS=<number_of_processors>
-## *
-## *    for example 
-## *
-## *          ALLOW_WGCNA_THREADS=4
-## *
-## *    To set the environment variable in linux bash shell, type 
-## *
-## *           export ALLOW_WGCNA_THREADS=4
-## *
-## *     before running R. Other operating systems or shells will
-## *     have a similar command to achieve the same aim.
-## *
-## ==========================================================================
-```
-
 
 ### Get example data
 
@@ -100,12 +66,12 @@ head(correlation.table)
 
 ```
 ##               X1                               X2 Correlation   qvalue
-## 41579 TG.54.5..1      Ruminococcus.gnavus.et.rel.      0.7208 0.001501
-## 41553   TG.52.5.      Ruminococcus.gnavus.et.rel.      0.6996 0.002757
-## 41530   TG.50.4.      Ruminococcus.gnavus.et.rel.      0.6852 0.003282
-## 26968  PC.40.7e.                     Helicobacter     -0.6838 0.003282
-## 22689  PC.40.7e. Eubacterium.cylindroides.et.rel.     -0.6771 0.003282
-## 41577 TG.54.4..1      Ruminococcus.gnavus.et.rel.      0.6768 0.003282
+## 41579 TG.54.5..1      Ruminococcus.gnavus.et.rel.      0.7208 0.001514
+## 41553   TG.52.5.      Ruminococcus.gnavus.et.rel.      0.6996 0.002780
+## 41530   TG.50.4.      Ruminococcus.gnavus.et.rel.      0.6852 0.003310
+## 26968  PC.40.7e.                     Helicobacter     -0.6838 0.003310
+## 22689  PC.40.7e. Eubacterium.cylindroides.et.rel.     -0.6771 0.003310
+## 41577 TG.54.4..1      Ruminococcus.gnavus.et.rel.      0.6768 0.003310
 ```
 
 
@@ -140,7 +106,7 @@ correlation.table$X2 <- factor(correlation.table$X2, levels = unique(as.characte
 
 # Plot the image
 theme_set(theme_bw())
-subtable <- subset(correlation.table, qvalue < 0.2)
+subtable <- subset(correlation.table, qvalue < 0.05)
 p <- ggplot(subtable, aes(x = X1, y = X2, fill = Correlation))
 p <- p + geom_tile()
 p <- p + scale_fill_gradientn("Correlation", breaks = seq(from = -1, to = 1, 
@@ -150,7 +116,7 @@ p <- p + xlab("") + ylab("")
 
 # Mark significant cells with stars
 p <- p + opts(axis.text.x = theme_text(angle = 90))
-p <- p + geom_text(data = subset(correlation.table, qvalue < 0.05), aes(x = X1, 
+p <- p + geom_text(data = subset(correlation.table, qvalue < 0.02), aes(x = X1, 
     y = X2, label = "+"), col = "white", size = 5)
 ```
 
