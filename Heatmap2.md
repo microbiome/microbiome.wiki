@@ -40,7 +40,7 @@ tmp <- microbiome::PlotMatrix(t(scale(dat2)), type = "twoway", mar = c(5, 12,
     1, 1))
 ```
 
-<img src="figure/heatmapexample.png" title="plot of chunk heatmapexample" alt="plot of chunk heatmapexample" width="1\linewidth" />
+![plot of chunk heatmapexample](figure/heatmapexample.png) 
 
 
 ### Cross-correlating data sets
@@ -61,6 +61,9 @@ correlation.matrix <- microbiome::cross.correlate(dat1, dat2, method = "bicor",
 ## 
 ##     correlation, qvalue, X1, X2
 ## The following object(s) are masked from 'x (position 4)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 5)':
 ## 
 ##     correlation, qvalue, X1, X2
 ```
