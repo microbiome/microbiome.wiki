@@ -1,110 +1,131 @@
-Examples below with simulated data. See [read.profiling](reading) to use your 
-own data:
 
-### General-purpose matrix heatmap
+The [microbiome package](https://github.com/microbiome/microbiome) contains handy tools for heatmap visualization and cross-correlating data sets. Tested in Ubuntu with R-2.15.2.
 
 
-```r
-library(microbiome)
+### Load R libraries
 
-# Define data directory (here example data)
-data.directory <- system.file("extdata", package = "microbiome")
-
-# Load example data
-L1.log10.simulated <- read.profiling(level = "L1", method = "frpa", data.dir = data.directory, 
-    log10 = TRUE)
-
-# Manipulate the data matrix: compare each phylotype to its own mean
-# across samples. This will shift the mean of each phylotype to 0
-dc <- t(centerData(t(L1.log10.simulated)))
-
-# Visualize the data matrix: values less than average are blue; values
-# higher than average are red;
-tmp <- PlotMatrix(dc, type = "twoway", mar = c(5, 10, 1, 1))
-```
-
-![plot of chunk heatmap-example](figure/heatmap-example.png) 
-
-
-Denote significant correlations with stars. First, cross-correlate two data sets:
+Load (and install if needed) the necessary R libraries:
 
 
 ```r
-# Here, cross-correlate the data with itself.  Also possible to
-# cross-correlate two different data sets.  that are from the same
-# samples.
-dat1 <- dc
-dat2 <- dc
+# Install and load the necessary libraries if (try(library(devtools)) ==
+# 'try-error') {install.packages('devtools')}
+library(devtools, quietly = TRUE, verbose = FALSE)
 
-# Cross-correlate the two data sets n.signif: remove rows and columns
-# without at least 1 significant association order in visually appealing
-# order
-cors <- cross.correlate(dat1, dat2, method = "pearson", n.signif = 1, mode = "matrix", 
-    order = TRUE, qth = 0.05)
+# Microbiome package, see: https://github.com/microbiome/microbiome
+# install_github('microbiome', 'microbiome', ref = 'master')
+library(microbiome, quietly = TRUE, verbose = FALSE)
 ```
 
-![plot of chunk heatmap-crosscorrelate](figure/heatmap-crosscorrelate.png) 
 
+### Get example data
 
-Rearrange the data and plot the heatmap and mark significant correlations with stars using shortcuts in the microbiome package:
+Let us use example data from [Lahti et al. PeerJ 1:e32, 2013](https://peerj.com/articles/32/) to visualize correlations between intestinal bacteria and host metabolism.
 
 
 ```r
-
-cors <- cross.correlate(dat1, dat2, method = "pearson", mode = "table", qth = TRUE)
+dat1 <- log10(read.csv(system.file("extdata/ProvasI-Lipid.tab", package = "microbiome"), 
+    sep = ";"))
+dat2 <- log10(read.csv(system.file("extdata/ProvasI-L2.tab", package = "microbiome"), 
+    sep = ";"))
 ```
 
+
+### Two-way matrix heatmap
+
+For 20 randomly selected bacteria, visualize deviation from the mean: values less than average are drawn in blue; values higher than average are in red. 
+
+
+```r
+scaled.data <- t(scale(dat2))
+scaled.data <- scaled.data[sample(rownames(scaled.data), 20), ]
+tmp <- microbiome::PlotMatrix(scaled.data, type = "twoway", mar = c(5, 12, 1, 
+    1))
 ```
+
+![plot of chunk heatmapexample](figure/heatmapexample.png) 
+
+
+### Cross-correlating data sets
+
+Cross-correlate the two data sets. The function returns correlations as well as uncorrected p-values and q-value estimates. Note that the q-value estimates are not strictly proper, as the comparisons are not independent. In this examples, let's use robust biweight midcorrelation ('bicor'):
+
+
+```r
+correlations <- microbiome::cross.correlate(dat1, dat2, method = "bicor", mode = "matrix", 
+    order = TRUE)
+```
+
+
+Arrange the results in handy table format: 
+
+
+```
+## The following object(s) are masked _by_ '.GlobalEnv':
+## 
+##     correlation
 ## The following object(s) are masked from 'x (position 3)':
 ## 
 ##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 16)':
+## The following object(s) are masked from 'x (position 4)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 5)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 6)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 7)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 8)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 9)':
 ## 
 ##     correlation, qvalue, X1, X2
 ```
 
-```r
-
-p <- correlation.heatmap(cors, "X1", "X2", fill = "pearson", star = "qvalue", 
-    qvalue.threshold = 0.05)
-```
-
-```
-## Error: number of items to replace is not a multiple of replacement length
-```
 
 ```r
+correlation.table <- microbiome::cmat2table(correlations)
+```
 
+
+### Correlation heatmaps
+
+Rearrange the data and plot the heatmap and mark significant correlations with stars to reproduce Figure 3 of [this article](https://peerj.com/articles/32/): 
+
+
+```r
+p <- microbiome::correlation.heatmap(correlation.table, "X1", "X2", fill = "Correlation", 
+    star = "qvalue", qvalue.threshold = 0.05)
+```
+
+
+```r
 print(p)
 ```
 
-![plot of chunk heatmap-example-stars2](figure/heatmap-example-stars2.png) 
+![plot of chunk heatmap-example-stars3](figure/heatmap-example-stars3.png) 
 
 
-Or by modifying the source code:
+
+### Heatmaps with ggplot2
+
+The above examples provide handy shortcuts for heatmap visualization. If you need to tweak the code, modify directly the function source code, or use the following ggplot2 routines:
 
 
 ```r
-# Arrange correlation matrix into a table format
-df <- melt(cors$cor)
-
-# Add pre-calculated q-values
-df$qvalue <- melt(cors$qval)$value
-```
-
-```
-## Error: replacement has 400 rows, data has 0
-```
-
-```r
-
-# Order the entities for appealing visualization
-df$Var1 <- factor(df$Var1, levels = rownames(cors$cor))
-df$Var2 <- factor(df$Var2, levels = rev(colnames(cors$cor)))
+# Order the rows and columns according to levels argument:
+correlation.table$X1 <- factor(correlation.table$X1, levels = unique(as.character(correlation.table$X1)))
+correlation.table$X2 <- factor(correlation.table$X2, levels = unique(as.character(correlation.table$X2)))
 
 # Plot the image
 theme_set(theme_bw())
-p <- ggplot(df, aes(x = Var1, y = Var2, fill = value))
+subtable <- subset(correlation.table, qvalue < 0.05)
+p <- ggplot(subtable, aes(x = X1, y = X2, fill = Correlation))
 p <- p + geom_tile()
 p <- p + scale_fill_gradientn("Correlation", breaks = seq(from = -1, to = 1, 
     by = 0.2), colours = c("darkblue", "blue", "white", "red", "darkred"), limits = c(-1, 
@@ -113,76 +134,17 @@ p <- p + xlab("") + ylab("")
 
 # Mark significant cells with stars
 p <- p + opts(axis.text.x = theme_text(angle = 90))
-p <- p + geom_text(data = subset(df, qvalue < 0.05), aes(x = Var1, y = Var2, 
-    label = "+"), col = "white", size = 5)
+p <- p + geom_text(data = subset(correlation.table, qvalue < 0.05), aes(x = X1, 
+    y = X2, label = "+"), col = "white", size = 5)
+```
 
+
+
+```r
 print(p)
 ```
 
-```
-## Error: object 'value' not found
-```
+![plot of chunk heatmap-example-starsB](figure/heatmap-example-starsB.png) 
 
-
-
-
-### Oligoprofile heatmap
-
-Reproduce and modify the oligo heatmap of the [run.profiling.script](profiling). Plots heatmap of the oligo profiles together with phylotype groups and sample clusters. Reload and plot preprocessed data from the [run.profiling.script](profiling) by using the [read.profiling](reading) function, assuming you have stored the output in directory "datadirectory/". Start by reading the data:
-
-
-```r
-# Define data directory (here: simulated data directory)
-data.directory <- system.file("extdata", package = "microbiome")
-
-# Read Oligo level data in original domain
-oligo.matrix.log10.simulated <- read.profiling(level = "oligo", data.dir = data.directory, 
-    log10 = TRUE)
-```
-
-```
-## Reading
-## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/oligoprofile.tab
-```
-
-```
-## Logarithmizing the data
-```
-
-```r
-
-# Read Oligo-phylogeny mapping table (two methods):
-phylogeny.info <- GetPhylogeny("HITChip")
-```
-
-```
-## Reading
-## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/phylogeny.full.tab
-```
-
-```r
-phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.directory)
-```
-
-```
-## Reading
-## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/phylogeny.tab
-```
-
-
-Save the image in a file (too large to be opened directly in
-R). To prevent ordering of the rows, use hclust.method = NULL in the
-function call:
-
-
-```r
-library(microbiome)
-ppcm <- 150
-png(filename = "oligoprofileClustering.png", width = max(trunc(ppcm * 21), trunc(ppcm * 
-    21 * ncol(oligo.matrix.log10.simulated)/70)), height = trunc(ppcm * 29.7))
-tmp <- PlotPhylochipHeatmap(oligo.matrix.log10.simulated, phylogeny.info, level = "L1", 
-    metric = "pearson")
-dev.off()
-```
 
 
