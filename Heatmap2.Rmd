@@ -17,7 +17,7 @@ library(microbiome, quietly = TRUE)
 
 ### Get example data
 
-Download example data from [Lahti et al. PeerJ 1:e32, 2013](https://peerj.com/articles/32/) to visualize correlations between intestinal bacteria and host metabolism.
+Let us use example data from [Lahti et al. PeerJ 1:e32, 2013](https://peerj.com/articles/32/) to visualize correlations between intestinal bacteria and host metabolism.
 
 ```{r getdata, fig.width=8, fig.height=8, message=FALSE, warning=FALSE}
 dat1 <- log10(read.csv(system.file("extdata/ProvasI-Lipid.tab", package = "microbiome"), sep = ";"))
