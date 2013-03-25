@@ -37,10 +37,9 @@ For 20 randomly selected bacteria, visualize deviation from the mean: values les
 
 
 ```r
-scaled.data <- t(scale(dat2))
-scaled.data <- scaled.data[sample(rownames(scaled.data), 20), ]
-tmp <- microbiome::PlotMatrix(scaled.data, type = "twoway", mar = c(5, 12, 1, 
-    1))
+dat <- t(scale(dat2))
+dat <- dat[sample(rownames(dat), 20), ]
+tmp <- microbiome::PlotMatrix(dat, type = "twoway", mar = c(5, 12, 1, 1))
 ```
 
 ![plot of chunk heatmapexample](figure/heatmapexample.png) 
@@ -48,7 +47,7 @@ tmp <- microbiome::PlotMatrix(scaled.data, type = "twoway", mar = c(5, 12, 1,
 
 ### Cross-correlating data sets
 
-Cross-correlate the two data sets. The function returns correlations as well as uncorrected p-values and q-value estimates. Note that the q-value estimates are not strictly proper, as the comparisons are not independent. In this examples, let's use robust biweight midcorrelation ('bicor'):
+Cross-correlate the columns of two data sets to obtain correlations, raw p-values, and q-value estimates (the q-values are not strictly proper as the comparisons are not independent). Here we use robust biweight midcorrelation ('bicor'):
 
 
 ```r
@@ -59,6 +58,10 @@ correlations <- microbiome::cross.correlate(dat1, dat2, method = "bicor", mode =
 
 Arrange the results in handy table format: 
 
+
+```r
+correlation.table <- microbiome::cmat2table(correlations)
+```
 
 ```
 ## The following object(s) are masked _by_ '.GlobalEnv':
@@ -85,11 +88,9 @@ Arrange the results in handy table format:
 ## The following object(s) are masked from 'x (position 9)':
 ## 
 ##     correlation, qvalue, X1, X2
-```
-
-
-```r
-correlation.table <- microbiome::cmat2table(correlations)
+## The following object(s) are masked from 'x (position 10)':
+## 
+##     correlation, qvalue, X1, X2
 ```
 
 
