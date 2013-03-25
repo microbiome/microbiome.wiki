@@ -9,48 +9,11 @@ Load (and install if needed) the necessary R libraries:
 ```r
 # Install and load the necessary libraries if (try(library(devtools)) ==
 # 'try-error') {install.packages('devtools')}
-library(devtools, quietly = TRUE)
+library(devtools, quietly = TRUE, verbose = FALSE)
 
 # Microbiome package, see: https://github.com/microbiome/microbiome
 # install_github('microbiome', 'microbiome', ref = 'master')
-library(microbiome, quietly = TRUE)
-```
-
-```
-##      Package    LibPath                                Item      
-## [1,] "affydata" "/home/antagomir/bin/R-2.15.2/library" "Dilution"
-##      Title                        
-## [1,] "AffyBatch instance Dilution"
-```
-
-```
-## ==========================================================================
-## *
-## *  Package WGCNA 1.26 loaded.
-## *
-## *    Important note: It appears that your system supports multi-threading,
-## *    but it is not enabled within WGCNA in R. 
-## *    To allow multi-threading within WGCNA with all available cores, use 
-## *
-## *          allowWGCNAThreads()
-## *
-## *    within R. Use disableWGCNAThreads() to disable threading if necessary.
-## *    Alternatively, set the following environment variable on your system:
-## *
-## *          ALLOW_WGCNA_THREADS=<number_of_processors>
-## *
-## *    for example 
-## *
-## *          ALLOW_WGCNA_THREADS=4
-## *
-## *    To set the environment variable in linux bash shell, type 
-## *
-## *           export ALLOW_WGCNA_THREADS=4
-## *
-## *     before running R. Other operating systems or shells will
-## *     have a similar command to achieve the same aim.
-## *
-## ==========================================================================
+library(microbiome, quietly = TRUE, verbose = FALSE)
 ```
 
 
@@ -90,7 +53,13 @@ Cross-correlate the two data sets. The function returns correlations as well as 
 # association order: order rows and columns to highlight possible
 # similarities
 correlation.matrix <- microbiome::cross.correlate(dat1, dat2, method = "bicor", 
-    mode = "matrix", order = TRUE, qth = 0.05)
+    order = TRUE, qth = 0.05)
+```
+
+```
+## The following object(s) are masked from 'x (position 3)':
+## 
+##     correlation, qvalue, X1, X2
 ```
 
 
@@ -99,6 +68,10 @@ Arrange the results in handy table format:
 
 ```r
 correlation.table <- microbiome::cmat2table(correlation.matrix)
+```
+
+```
+## Error: length of 'dimnames' [2] not equal to array extent
 ```
 
 

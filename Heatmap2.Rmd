@@ -8,18 +8,18 @@ Load (and install if needed) the necessary R libraries:
 ```{r libraries, fig.width=8, fig.height=8, message=FALSE, warning=FALSE}
 # Install and load the necessary libraries
 #if (try(library(devtools)) == "try-error") {install.packages("devtools")}
-library(devtools, quietly = TRUE)
+library(devtools, quietly = TRUE, verbose = FALSE)
 
 # Microbiome package, see: https://github.com/microbiome/microbiome
 #install_github("microbiome", "microbiome", ref = "master")
-library(microbiome, quietly = TRUE)
+library(microbiome, quietly = TRUE, verbose = FALSE)
 ```
 
 ### Get example data
 
 Let us use example data from [Lahti et al. PeerJ 1:e32, 2013](https://peerj.com/articles/32/) to visualize correlations between intestinal bacteria and host metabolism.
 
-```{r getdata, fig.width=8, fig.height=8, message=FALSE, warning=FALSE}
+```{r getdata, message=FALSE, warning=FALSE}
 dat1 <- log10(read.csv(system.file("extdata/ProvasI-Lipid.tab", package = "microbiome"), sep = ";"))
 dat2 <- log10(read.csv(system.file("extdata/ProvasI-L2.tab", package = "microbiome"), sep = ";"))
 ```
@@ -39,7 +39,7 @@ Cross-correlate the two data sets. The function returns correlations as well as 
 ```{r heatmap-crosscorrelate, message=FALSE, warning=FALSE, fig.keep='none'}
 # n.signif: remove rows and columns without at least n.signif significant association
 # order: order rows and columns to highlight possible similarities
-correlation.matrix <- microbiome::cross.correlate(dat1, dat2, method = "bicor", mode = "matrix", order = TRUE, qth = 0.05)
+correlation.matrix <- microbiome::cross.correlate(dat1, dat2, method = "bicor", order = TRUE, qth = 0.05)
 ```
 
 Arrange the results in handy table format: 
