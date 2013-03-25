@@ -37,8 +37,7 @@ For 20 randomly selected bacteria, visualize deviation from the mean: values les
 
 
 ```r
-dat <- t(scale(dat2))
-dat <- dat[sample(rownames(dat), 20), ]
+dat <- t(scale(dat2))[1:10, 1:30]
 tmp <- microbiome::PlotMatrix(dat, type = "twoway", mar = c(5, 12, 1, 1))
 ```
 
@@ -91,6 +90,23 @@ correlation.table <- microbiome::cmat2table(correlations)
 ## The following object(s) are masked from 'x (position 10)':
 ## 
 ##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 11)':
+## 
+##     correlation, qvalue, X1, X2
+```
+
+```r
+head(correlation.table)
+```
+
+```
+##               X1                               X2 Correlation   qvalue
+## 41579 TG.54.5..1      Ruminococcus.gnavus.et.rel.      0.7208 0.001501
+## 41553   TG.52.5.      Ruminococcus.gnavus.et.rel.      0.6996 0.002757
+## 41530   TG.50.4.      Ruminococcus.gnavus.et.rel.      0.6852 0.003282
+## 26968  PC.40.7e.                     Helicobacter     -0.6838 0.003282
+## 22689  PC.40.7e. Eubacterium.cylindroides.et.rel.     -0.6771 0.003282
+## 41577 TG.54.4..1      Ruminococcus.gnavus.et.rel.      0.6768 0.003282
 ```
 
 

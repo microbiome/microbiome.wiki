@@ -30,8 +30,7 @@ dat2 <- log10(read.csv(system.file("extdata/ProvasI-L2.tab", package = "microbio
 For 20 randomly selected bacteria, visualize deviation from the mean: values less than average are drawn in blue; values higher than average are in red. 
 
 ```{r heatmapexample, message=FALSE, warning=FALSE, fig.width=12, fig.height=6, fig.keep='last'}
-dat <- t(scale(dat2))
-dat <- dat[sample(rownames(dat), 20),]
+dat <- t(scale(dat2))[1:10,1:30]
 tmp <- microbiome::PlotMatrix(dat, type = "twoway", mar = c(5, 12, 1, 1))
 ```
 
@@ -47,6 +46,7 @@ Arrange the results in handy table format:
 
 ```{r correlation-table2, message=FALSE, warning=FALSE}
 correlation.table <- microbiome::cmat2table(correlations)
+head(correlation.table)
 ```
 
 ### Correlation heatmaps
