@@ -52,11 +52,12 @@ tmp <- microbiome::PlotMatrix(dat, type = "twoway", mar = c(5, 12, 1, 1))
 
 ### Cross-correlating data sets
 
-Cross-correlate columns of two data sets. This will return correlations, raw p-values, and q-value estimates (not strictly proper as the comparisons are not independent). Here we use robust biweight midcorrelation ('bicor') from the [WGCNA package](http://labs.genetics.ucla.edu/horvath/CoexpressionNetwork/Rpackages/WGCNA/):
+Cross-correlate columns of two data sets. This will return correlations, raw p-values, and q-value estimates (not strictly proper as the comparisons are not independent). Here we use robust biweight midcorrelation ('bicor') from the [WGCNA package](http://labs.genetics.ucla.edu/horvath/CoexpressionNetwork/Rpackages/WGCNA/). Keep only those elements that have at least only one significant correlation (n.signif):
 
 
 ```r
-correlations <- microbiome::cross.correlate(dat1, dat2, method = "bicor", mode = "matrix")
+correlations <- microbiome::cross.correlate(dat1, dat2, method = "bicor", mode = "matrix", 
+    n.signif = 1)
 ```
 
 
@@ -70,12 +71,12 @@ head(correlation.table)
 
 ```
 ##               X1                               X2 Correlation   qvalue
-## 41579 TG.54.5..1      Ruminococcus.gnavus.et.rel.      0.7208 0.001501
-## 41553   TG.52.5.      Ruminococcus.gnavus.et.rel.      0.6996 0.002757
-## 41530   TG.50.4.      Ruminococcus.gnavus.et.rel.      0.6852 0.003282
-## 26968  PC.40.7e.                     Helicobacter     -0.6838 0.003282
-## 22689  PC.40.7e. Eubacterium.cylindroides.et.rel.     -0.6771 0.003282
-## 41577 TG.54.4..1      Ruminococcus.gnavus.et.rel.      0.6768 0.003282
+## 41579 TG.54.5..1      Ruminococcus.gnavus.et.rel.      0.7208 0.001514
+## 41553   TG.52.5.      Ruminococcus.gnavus.et.rel.      0.6996 0.002780
+## 41530   TG.50.4.      Ruminococcus.gnavus.et.rel.      0.6852 0.003310
+## 26968  PC.40.7e.                     Helicobacter     -0.6838 0.003310
+## 22689  PC.40.7e. Eubacterium.cylindroides.et.rel.     -0.6771 0.003310
+## 41577 TG.54.4..1      Ruminococcus.gnavus.et.rel.      0.6768 0.003310
 ```
 
 
@@ -104,22 +105,26 @@ The above examples provide handy shortcuts for heatmap visualization. You can al
 
 
 ```r
-# Order the rows and columns according to levels argument:
+# Order the rows and columns with levels argument if needed:
 correlation.table$X1 <- factor(correlation.table$X1, levels = unique(as.character(correlation.table$X1)))
 correlation.table$X2 <- factor(correlation.table$X2, levels = unique(as.character(correlation.table$X2)))
 
-# Plot the image
+# Set black-and-white theme
 theme_set(theme_bw())
+
+# Pick only the correlations with q<0.05 Note: this will leave other cells
+# empty
 subtable <- subset(correlation.table, qvalue < 0.05)
+
+# Arrange the figure
 p <- ggplot(subtable, aes(x = X1, y = X2, fill = Correlation))
 p <- p + geom_tile()
 p <- p + scale_fill_gradientn("Correlation", breaks = seq(from = -1, to = 1, 
     by = 0.2), colours = c("darkblue", "blue", "white", "red", "darkred"), limits = c(-1, 
     1))
-p <- p + xlab("") + ylab("")
+p <- p + opts(axis.text.x = theme_text(angle = 90)) + xlab("") + ylab("")
 
-# Mark significant cells with stars
-p <- p + opts(axis.text.x = theme_text(angle = 90))
+# Mark the most significant cells with stars
 p <- p + geom_text(data = subset(correlation.table, qvalue < 0.02), aes(x = X1, 
     y = X2, label = "+"), col = "white", size = 5)
 ```
