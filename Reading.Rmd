@@ -22,7 +22,7 @@ oligo.matrix.nolog.simulated <- read.profiling(level = "oligo",
 			     data.dir = data.directory, log10 = FALSE)  
 
 # Oligo-phylogeny mapping table
-phylogeny.info <- read.profiling(level = "phylogeny.info", 
+phylogeny.info <- read.profiling(level = "phylogeny.full", 
 	       	  		       data.dir = data.directory)
 ```
 
@@ -35,7 +35,7 @@ it to tab-separated csv format. The standard (and self-explanatory) field names 
 The example metadata file can be read from the microbiome package with:
 
 ```{r reading-example, warning=FALSE, message=FALSE}
-library(microbiome)
+library(microbiome, quietly = TRUE)
 
 # Path to example data. You can replace this with your own directory.
 data.directory <- system.file("extdata", package = "microbiome")
@@ -46,14 +46,11 @@ metadata.simulated <- read.csv(metadata.example.file, sep = "\t", as.is = TRUE)
 ```
 
 
-
-
-
 ## Read data from old profiling script versions
 
 ```{r reading-example3, eval=FALSE, warning=FALSE, message=FALSE}
 # Load the package
-library(microbiome)
+library(microbiome, quietly = TRUE)
 
 # Read L2 sum in log10
 L2.log10 <- read.profiling(level = "L2", method = "sum", 

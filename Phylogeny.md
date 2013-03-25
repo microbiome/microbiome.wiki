@@ -9,9 +9,9 @@ your own data files:
 # Load the package
 library(microbiome)
 
-# Load phylogeny.info, from the output directory
+# Load phylogeny.info from output directory
 data.directory <- system.file("extdata", package = "microbiome")
-phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.directory)
+phylogeny.info <- read.profiling(level = "phylogeny.full", data.dir = data.directory)
 
 # Alternative way to read phylogeny.info
 phylogeny.info <- GetPhylogeny("HITChip")
@@ -42,7 +42,8 @@ print(enr$pval.adj)
 ```
 
 ```
-## NULL
+##                             pvals estimates
+## Clostridium cluster XIVa 0.008899      6.71
 ```
 
 

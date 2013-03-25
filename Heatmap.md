@@ -1,5 +1,3 @@
-## Visualization routines
-
 Examples below with simulated data. See [read.profiling](reading) to use your 
 own data:
 
@@ -60,6 +58,9 @@ cors <- cross.correlate(dat1, dat2, method = "pearson", mode = "table", qth = TR
 ## The following object(s) are masked from 'x (position 3)':
 ## 
 ##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 16)':
+## 
+##     correlation, qvalue, X1, X2
 ```
 
 ```r
@@ -68,12 +69,16 @@ p <- correlation.heatmap(cors, "X1", "X2", fill = "pearson", star = "qvalue",
     qvalue.threshold = 0.05)
 ```
 
-![plot of chunk heatmap-example-stars2](figure/heatmap-example-stars2.png) 
+```
+## Error: number of items to replace is not a multiple of replacement length
+```
 
 ```r
 
 print(p)
 ```
+
+![plot of chunk heatmap-example-stars2](figure/heatmap-example-stars2.png) 
 
 
 Or by modifying the source code:
@@ -152,7 +157,7 @@ phylogeny.info <- GetPhylogeny("HITChip")
 
 ```
 ## Reading
-## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/phylogeny.tab
+## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/phylogeny.full.tab
 ```
 
 ```r

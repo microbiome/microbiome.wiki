@@ -19,8 +19,9 @@ oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", data.dir = data.
 
 ```r
 
-# Read phylogeny map
-phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.directory)
+# Read phylogeny map NOTE: use phylogeny.filtered for species/L1/L2
+# summarization
+phylogeny.info <- read.profiling(level = "phylogeny.filtered", data.dir = data.directory)
 ```
 
 ```
@@ -32,7 +33,7 @@ phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.direc
 
 # Summarize oligos into higher level phylotypes
 dat <- summarize.probesets(phylogeny.info, log10(oligo.matrix.nolog.simulated), 
-    "sum", "species", verbose = TRUE, phylotype.rm.list("HITChip"))
+    "frpa", "species", verbose = TRUE, phylotype.rm.list("HITChip"))
 ```
 
 ```

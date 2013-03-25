@@ -1,7 +1,7 @@
 library(knitr)
 
-#fs <- sample(list.files(pattern = ".Rmd$"))
-fs <- "Profiling.Rmd"
+fs <- sample(list.files(pattern = ".Rmd$"))
+#fs <- "Profiling.Rmd"
 #fs <- "Metrics.Rmd"
 #fs <- "SQL.Rmd"
 #fs <- "Heatmap.Rmd"
@@ -9,7 +9,7 @@ fs <- "Profiling.Rmd"
 #fs <- c("Barplots.Rmd", "RPA.Rmd")
 #fs <- c("Clustering.Rmd")
 #fs <- c("Heatmap.Rmd")
-fs <- c("Heatmap2.Rmd")
+#fs <- c("Heatmap2.Rmd")
 #fs <- c("Comparisons.Rmd")
 #fs <- c("RPAtest.Rmd")
 #fs <- c("Stability.Rmd")
