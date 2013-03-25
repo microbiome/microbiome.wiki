@@ -10,11 +10,11 @@ Load (and install if needed) the necessary R libraries:
 ```r
 # Install and load the necessary libraries if (try(library(devtools)) ==
 # 'try-error') {install.packages('devtools')}
-suppressPackageStartupMessages(require(devtools, quietly = TRUE))
+require(devtools, quietly = TRUE)
 
 # Microbiome package, see: https://github.com/microbiome/microbiome
 # install_github('microbiome', 'microbiome', ref = 'master')
-suppressPackageStartupMessages(require(microbiome, quietly = TRUE))
+require(microbiome, quietly = TRUE)
 ```
 
 
