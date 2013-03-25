@@ -20,12 +20,14 @@ library(microbiome, quietly = TRUE, verbose = FALSE)
 
 ### Get example data
 
-Let us use example data from [Lahti et al. PeerJ 1:e32, 2013](https://peerj.com/articles/32/) to visualize correlations between intestinal bacteria and host metabolism.
+Let us use example data from [Lahti et al. PeerJ 1:e32, 2013](https://peerj.com/articles/32/) to visualize correlations between intestinal bacteria and host metabolism:
 
 
 ```r
+# Lipidomic data (44 samples x 389 lipids)
 dat1 <- log10(read.csv(system.file("extdata/ProvasI-Lipid.tab", package = "microbiome"), 
     sep = ";"))
+# Microbiota data (44 samples x 130 bacteria)
 dat2 <- log10(read.csv(system.file("extdata/ProvasI-L2.tab", package = "microbiome"), 
     sep = ";"))
 ```
@@ -33,7 +35,7 @@ dat2 <- log10(read.csv(system.file("extdata/ProvasI-L2.tab", package = "microbio
 
 ### Two-way matrix heatmap
 
-For 20 randomly selected bacteria, visualize deviation from the mean: values less than average are drawn in blue; values higher than average are in red. 
+Visualize deviation from the mean (smaller: blue; higher: red) for some random bacteria:
 
 
 ```r
@@ -46,7 +48,7 @@ tmp <- microbiome::PlotMatrix(dat, type = "twoway", mar = c(5, 12, 1, 1))
 
 ### Cross-correlating data sets
 
-Cross-correlate the columns of two data sets to obtain correlations, raw p-values, and q-value estimates (the q-values are not strictly proper as the comparisons are not independent). Here we use robust biweight midcorrelation ('bicor'):
+Cross-correlate columns of two data sets. This will return correlations, raw p-values, and q-value estimates (not strictly proper as the comparisons are not independent). Here we use robust biweight midcorrelation ('bicor') from the [WGCNA package](http://labs.genetics.ucla.edu/horvath/CoexpressionNetwork/Rpackages/WGCNA/):
 
 
 ```r
@@ -93,6 +95,9 @@ correlation.table <- microbiome::cmat2table(correlations)
 ## The following object(s) are masked from 'x (position 11)':
 ## 
 ##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 12)':
+## 
+##     correlation, qvalue, X1, X2
 ```
 
 ```r
@@ -101,18 +106,18 @@ head(correlation.table)
 
 ```
 ##               X1                               X2 Correlation   qvalue
-## 41579 TG.54.5..1      Ruminococcus.gnavus.et.rel.      0.7208 0.001501
-## 41553   TG.52.5.      Ruminococcus.gnavus.et.rel.      0.6996 0.002757
-## 41530   TG.50.4.      Ruminococcus.gnavus.et.rel.      0.6852 0.003282
-## 26968  PC.40.7e.                     Helicobacter     -0.6838 0.003282
-## 22689  PC.40.7e. Eubacterium.cylindroides.et.rel.     -0.6771 0.003282
-## 41577 TG.54.4..1      Ruminococcus.gnavus.et.rel.      0.6768 0.003282
+## 41579 TG.54.5..1      Ruminococcus.gnavus.et.rel.      0.7208 0.001510
+## 41553   TG.52.5.      Ruminococcus.gnavus.et.rel.      0.6996 0.002773
+## 41530   TG.50.4.      Ruminococcus.gnavus.et.rel.      0.6852 0.003301
+## 26968  PC.40.7e.                     Helicobacter     -0.6838 0.003301
+## 22689  PC.40.7e. Eubacterium.cylindroides.et.rel.     -0.6771 0.003301
+## 41577 TG.54.4..1      Ruminococcus.gnavus.et.rel.      0.6768 0.003301
 ```
 
 
 ### Correlation heatmaps
 
-Rearrange the data and plot the heatmap and mark significant correlations with stars to reproduce Figure 3 of [this article](https://peerj.com/articles/32/): 
+Rearrange the data and plot the heatmap and mark significant correlations with stars to reproduce microbiota-lipidome heatmap in [this article](https://peerj.com/articles/32/): 
 
 
 ```r
@@ -131,7 +136,7 @@ print(p)
 
 ### Heatmaps with ggplot2
 
-The above examples provide handy shortcuts for heatmap visualization. If you need to tweak the code, modify directly the function source code, or use the following ggplot2 routines:
+The above examples provide handy shortcuts for heatmap visualization. You can also directly modify the ggplot2 routines. This time, let us set q-value threshold also for cell coloring: 
 
 
 ```r
@@ -141,7 +146,7 @@ correlation.table$X2 <- factor(correlation.table$X2, levels = unique(as.characte
 
 # Plot the image
 theme_set(theme_bw())
-subtable <- subset(correlation.table, qvalue < 0.05)
+subtable <- subset(correlation.table, qvalue < 0.2)
 p <- ggplot(subtable, aes(x = X1, y = X2, fill = Correlation))
 p <- p + geom_tile()
 p <- p + scale_fill_gradientn("Correlation", breaks = seq(from = -1, to = 1, 
