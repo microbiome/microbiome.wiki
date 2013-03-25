@@ -52,8 +52,7 @@ Cross-correlate columns of two data sets. This will return correlations, raw p-v
 
 
 ```r
-correlations <- microbiome::cross.correlate(dat1, dat2, method = "bicor", mode = "matrix", 
-    order = TRUE)
+correlations <- microbiome::cross.correlate(dat1, dat2, method = "bicor", mode = "matrix")
 ```
 
 
@@ -96,6 +95,9 @@ correlation.table <- microbiome::cmat2table(correlations)
 ## 
 ##     correlation, qvalue, X1, X2
 ## The following object(s) are masked from 'x (position 12)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 13)':
 ## 
 ##     correlation, qvalue, X1, X2
 ```
