@@ -43,7 +43,9 @@ tmp <- microbiome::PlotMatrix(dat, type = "twoway", mar = c(5, 12, 1, 1))
 Cross-correlate columns of two data sets. This will return correlations, raw p-values, and q-value estimates (not strictly proper as the comparisons are not independent). Here we use robust biweight midcorrelation ('bicor') from the [WGCNA package](http://labs.genetics.ucla.edu/horvath/CoexpressionNetwork/Rpackages/WGCNA/). Keep only those elements that have at least only one significant correlation (n.signif):
 
 ```{r heatmap-crosscorrelate, message=FALSE, warning=FALSE, fig.keep='none'}
-correlations <- microbiome::cross.correlate(dat1, dat2, method = "bicor", mode = "matrix", n.signif = 1, qth = 0.05)
+correlations <- microbiome::cross.correlate(dat1, dat2, 
+	     				    method = "bicor", mode = "matrix", 
+					    n.signif = 1, qth = 0.05)
 ```
 
 Arrange the results in handy table format: 
