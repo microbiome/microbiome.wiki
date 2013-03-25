@@ -32,12 +32,14 @@ dat2 <- log10(read.csv(system.file("extdata/ProvasI-L2.tab", package = "microbio
 
 ### Two-way matrix heatmap
 
-Visualize the data matrix. For each bacteria, visualize deviation from the mean: values less than average are drawn in blue; values higher than average are in red:
+Visualize the data matrix. For 20 randomly selected bacteria, visualize deviation from the mean: values less than average are drawn in blue; values higher than average are in red:
 
 
 ```r
-tmp <- microbiome::PlotMatrix(t(scale(dat2)), type = "twoway", mar = c(5, 12, 
-    1, 1))
+scaled.data <- t(scale(dat2))
+scaled.data <- scaled.data[sample(rownames(scaled.data), 20), ]
+tmp <- microbiome::PlotMatrix(scaled.data, type = "twoway", mar = c(5, 12, 1, 
+    1))
 ```
 
 ![plot of chunk heatmapexample](figure/heatmapexample.png) 
@@ -45,18 +47,26 @@ tmp <- microbiome::PlotMatrix(t(scale(dat2)), type = "twoway", mar = c(5, 12,
 
 ### Cross-correlating data sets
 
-Cross-correlate the two data sets. The function returns correlations as well as uncorrected p-values and q-value estimates. Note that the q-value estimates are not strictly proper, as the comparisons are not independent. We use here the robust biweight midcorrelation measure (bicor) from the WGCNA package:
+Cross-correlate the two data sets. The function returns correlations as well as uncorrected p-values and q-value estimates. Note that the q-value estimates are not strictly proper, as the comparisons are not independent. We use here the robust biweight midcorrelation measure ('bicor') from the WGCNA package:
 
 
 ```r
-# n.signif: remove rows and columns without at least n.signif significant
-# association order: order rows and columns to highlight possible
-# similarities
-correlation.matrix <- microbiome::cross.correlate(dat1, dat2, method = "bicor", 
-    order = TRUE, qth = 0.05)
+correlation.results <- microbiome::cross.correlate(dat1, dat2, method = "bicor", 
+    mode = "matrix", order = TRUE)
+```
+
+
+Arrange the results in handy table format: 
+
+
+```r
+correlation.table <- microbiome::cmat2table(correlation.results)
 ```
 
 ```
+## The following object(s) are masked _by_ '.GlobalEnv':
+## 
+##     correlation
 ## The following object(s) are masked from 'x (position 3)':
 ## 
 ##     correlation, qvalue, X1, X2
@@ -66,18 +76,15 @@ correlation.matrix <- microbiome::cross.correlate(dat1, dat2, method = "bicor",
 ## The following object(s) are masked from 'x (position 5)':
 ## 
 ##     correlation, qvalue, X1, X2
-```
-
-
-Arrange the results in handy table format: 
-
-
-```r
-correlation.table <- microbiome::cmat2table(correlation.matrix)
-```
-
-```
-## Error: length of 'dimnames' [2] not equal to array extent
+## The following object(s) are masked from 'x (position 6)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 7)':
+## 
+##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 8)':
+## 
+##     correlation, qvalue, X1, X2
 ```
 
 
@@ -97,8 +104,7 @@ p <- microbiome::correlation.heatmap(correlation.table, "X1", "X2", fill = "Corr
 print(p)
 ```
 
-<img src="figure/heatmap-example-stars3.png" title="plot of chunk heatmap-example-stars3" alt="plot of chunk heatmap-example-stars3" width="1\linewidth" />
-
+![plot of chunk heatmap-example-stars3](figure/heatmap-example-stars3.png) 
 
 
 
@@ -108,7 +114,6 @@ The above examples provide handy shortcuts for heatmap visualization. If you nee
 
 
 ```r
-
 # Order the rows and columns according to levels argument:
 correlation.table$X1 <- factor(correlation.table$X1, levels = unique(as.character(correlation.table$X1)))
 correlation.table$X2 <- factor(correlation.table$X2, levels = unique(as.character(correlation.table$X2)))
@@ -135,7 +140,7 @@ p <- p + geom_text(data = subset(correlation.table, qvalue < 0.05), aes(x = X1,
 print(p)
 ```
 
-<img src="figure/heatmap-example-starsB.png" title="plot of chunk heatmap-example-starsB" alt="plot of chunk heatmap-example-starsB" width="1\linewidth" />
+![plot of chunk heatmap-example-starsB](figure/heatmap-example-starsB.png) 
 
 
 
