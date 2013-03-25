@@ -66,6 +66,12 @@ Arrange the results in handy table format:
 correlation.table <- microbiome::cmat2table(correlation.matrix)
 ```
 
+```
+## The following object(s) are masked from 'x (position 4)':
+## 
+##     correlation, qvalue, X1, X2
+```
+
 
 ### Correlation heatmaps
 
@@ -97,7 +103,7 @@ correlation.table$X2 <- factor(correlation.table$X2, levels = as.character(corre
 
 # Plot the image
 theme_set(theme_bw())
-p <- ggplot(correlation.table, aes(x = X1, y = X2, fill = value))
+p <- ggplot(correlation.table, aes(x = X1, y = X2, fill = Correlation))
 p <- p + geom_tile()
 p <- p + scale_fill_gradientn("Correlation", breaks = seq(from = -1, to = 1, 
     by = 0.2), colours = c("darkblue", "blue", "white", "red", "darkred"), limits = c(-1, 
@@ -112,9 +118,7 @@ p <- p + geom_text(data = subset(correlation.table, qvalue < 0.05), aes(x = X1,
 print(p)
 ```
 
-```
-## Error: object 'value' not found
-```
+![plot of chunk heatmap-example-stars](figure/heatmap-example-stars.png) 
 
 
 
