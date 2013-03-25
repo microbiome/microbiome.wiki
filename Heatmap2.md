@@ -74,6 +74,9 @@ correlation.table <- microbiome::cmat2table(correlation.matrix)
 ## The following object(s) are masked from 'x (position 5)':
 ## 
 ##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 6)':
+## 
+##     correlation, qvalue, X1, X2
 ```
 
 
@@ -85,7 +88,6 @@ Rearrange the data and plot the heatmap and mark significant correlations with s
 ```r
 p <- microbiome::correlation.heatmap(correlation.table, "X1", "X2", fill = "Correlation", 
     star = "qvalue", qvalue.threshold = 0.05)
-print(p)
 ```
 
 
@@ -94,7 +96,7 @@ print(p)
 print(p)
 ```
 
-![plot of chunk heatmap-example-stars3](figure/heatmap-example-stars3.png) 
+<img src="figure/heatmap-example-stars3.png" title="plot of chunk heatmap-example-stars3" alt="plot of chunk heatmap-example-stars3" width="1\linewidth" />
 
 
 
@@ -124,11 +126,15 @@ p <- p + xlab("") + ylab("")
 p <- p + opts(axis.text.x = theme_text(angle = 90))
 p <- p + geom_text(data = subset(correlation.table, qvalue < 0.05), aes(x = X1, 
     y = X2, label = "+"), col = "white", size = 5)
+```
 
+
+
+```r
 print(p)
 ```
 
-<img src="figure/heatmap-example-stars.png" title="plot of chunk heatmap-example-stars" alt="plot of chunk heatmap-example-stars" width="1\linewidth" />
+<img src="figure/heatmap-example-starsB.png" title="plot of chunk heatmap-example-starsB" alt="plot of chunk heatmap-example-starsB" width="1\linewidth" />
 
 
 
