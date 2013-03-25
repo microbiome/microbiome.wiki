@@ -54,7 +54,7 @@ Rearrange the data and plot the heatmap and mark significant correlations with s
 
 ```{r heatmap-example-stars2, fig.width=8, fig.height=8, message=FALSE, warning=FALSE, fig.keep='last'}
 p <- correlation.heatmap(correlation.table, "X1", "X2", fill = "Correlation", star = "qvalue", qvalue.threshold = 0.05) 
-print(p)
+p
 ```
 
 ### Heatmaps with ggplot2

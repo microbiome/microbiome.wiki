@@ -68,6 +68,9 @@ correlation.table <- microbiome::cmat2table(correlation.matrix)
 ## The following object(s) are masked from 'x (position 3)':
 ## 
 ##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 4)':
+## 
+##     correlation, qvalue, X1, X2
 ```
 
 
@@ -84,7 +87,7 @@ p <- correlation.heatmap(correlation.table, "X1", "X2", fill = "Correlation",
 ![plot of chunk heatmap-example-stars2](figure/heatmap-example-stars2.png) 
 
 ```r
-print(p)
+p
 ```
 
 
