@@ -16,6 +16,43 @@ library(devtools, quietly = TRUE)
 library(microbiome, quietly = TRUE)
 ```
 
+```
+##      Package    LibPath                                Item      
+## [1,] "affydata" "/home/antagomir/bin/R-2.15.2/library" "Dilution"
+##      Title                        
+## [1,] "AffyBatch instance Dilution"
+```
+
+```
+## ==========================================================================
+## *
+## *  Package WGCNA 1.26 loaded.
+## *
+## *    Important note: It appears that your system supports multi-threading,
+## *    but it is not enabled within WGCNA in R. 
+## *    To allow multi-threading within WGCNA with all available cores, use 
+## *
+## *          allowWGCNAThreads()
+## *
+## *    within R. Use disableWGCNAThreads() to disable threading if necessary.
+## *    Alternatively, set the following environment variable on your system:
+## *
+## *          ALLOW_WGCNA_THREADS=<number_of_processors>
+## *
+## *    for example 
+## *
+## *          ALLOW_WGCNA_THREADS=4
+## *
+## *    To set the environment variable in linux bash shell, type 
+## *
+## *           export ALLOW_WGCNA_THREADS=4
+## *
+## *     before running R. Other operating systems or shells will
+## *     have a similar command to achieve the same aim.
+## *
+## ==========================================================================
+```
+
 
 ### Get example data
 
@@ -62,21 +99,6 @@ Arrange the results in handy table format:
 
 ```r
 correlation.table <- microbiome::cmat2table(correlation.matrix)
-```
-
-```
-## The following object(s) are masked from 'x (position 3)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 4)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 5)':
-## 
-##     correlation, qvalue, X1, X2
-## The following object(s) are masked from 'x (position 6)':
-## 
-##     correlation, qvalue, X1, X2
 ```
 
 
