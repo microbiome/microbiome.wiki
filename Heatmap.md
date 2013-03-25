@@ -10,45 +10,22 @@ Load (and install if needed) the necessary R libraries:
 ```r
 # Install and load the necessary libraries if (try(library(devtools)) ==
 # 'try-error') {install.packages('devtools')}
-suppressPackageStartupMessages(library(devtools, quietly = TRUE, verbose = FALSE))
+suppressPackageStartupMessages(require(devtools, quietly = TRUE, verbose = FALSE))
+```
+
+```
+## Error: unused argument(s) (verbose = FALSE)
+```
+
+```r
 
 # Microbiome package, see: https://github.com/microbiome/microbiome
 # install_github('microbiome', 'microbiome', ref = 'master')
-suppressPackageStartupMessages(library(microbiome, quietly = TRUE, verbose = FALSE))
+suppressPackageStartupMessages(require(microbiome, quietly = TRUE, verbose = FALSE))
 ```
 
 ```
-##      Package    LibPath                                Item      
-## [1,] "affydata" "/home/antagomir/bin/R-2.15.2/library" "Dilution"
-##      Title                        
-## [1,] "AffyBatch instance Dilution"
-## ==========================================================================
-## *
-## *  Package WGCNA 1.26 loaded.
-## *
-## *    Important note: It appears that your system supports multi-threading,
-## *    but it is not enabled within WGCNA in R. 
-## *    To allow multi-threading within WGCNA with all available cores, use 
-## *
-## *          allowWGCNAThreads()
-## *
-## *    within R. Use disableWGCNAThreads() to disable threading if necessary.
-## *    Alternatively, set the following environment variable on your system:
-## *
-## *          ALLOW_WGCNA_THREADS=<number_of_processors>
-## *
-## *    for example 
-## *
-## *          ALLOW_WGCNA_THREADS=4
-## *
-## *    To set the environment variable in linux bash shell, type 
-## *
-## *           export ALLOW_WGCNA_THREADS=4
-## *
-## *     before running R. Other operating systems or shells will
-## *     have a similar command to achieve the same aim.
-## *
-## ==========================================================================
+## Error: unused argument(s) (verbose = FALSE)
 ```
 
 
@@ -87,6 +64,36 @@ Cross-correlate columns of two data sets. This will return correlations, raw p-v
 
 ```r
 correlations <- microbiome::cross.correlate(dat1, dat2, method = "bicor", mode = "matrix")
+```
+
+```
+## ==========================================================================
+## *
+## *  Package WGCNA 1.26 loaded.
+## *
+## *    Important note: It appears that your system supports multi-threading,
+## *    but it is not enabled within WGCNA in R. 
+## *    To allow multi-threading within WGCNA with all available cores, use 
+## *
+## *          allowWGCNAThreads()
+## *
+## *    within R. Use disableWGCNAThreads() to disable threading if necessary.
+## *    Alternatively, set the following environment variable on your system:
+## *
+## *          ALLOW_WGCNA_THREADS=<number_of_processors>
+## *
+## *    for example 
+## *
+## *          ALLOW_WGCNA_THREADS=4
+## *
+## *    To set the environment variable in linux bash shell, type 
+## *
+## *           export ALLOW_WGCNA_THREADS=4
+## *
+## *     before running R. Other operating systems or shells will
+## *     have a similar command to achieve the same aim.
+## *
+## ==========================================================================
 ```
 
 
@@ -161,6 +168,13 @@ correlation.table$X2 <- factor(correlation.table$X2, levels = unique(as.characte
 
 # Plot the image
 theme_set(theme_bw())
+```
+
+```
+## Error: could not find function "theme_set"
+```
+
+```r
 subtable <- subset(correlation.table, qvalue < 0.2)
 ```
 
@@ -173,7 +187,7 @@ p <- ggplot(subtable, aes(x = X1, y = X2, fill = Correlation))
 ```
 
 ```
-## Error: object 'subtable' not found
+## Error: could not find function "ggplot"
 ```
 
 ```r
