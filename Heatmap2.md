@@ -11,56 +11,11 @@ Load (and install if needed) the necessary R libraries:
 if (try(library(devtools)) == "try-error") {
     install.packages("devtools")
 }
-```
-
-```
-## Warning: the condition has length > 1 and only the first element will be
-## used
-```
-
-```r
 library(devtools, quietly = TRUE)
 
 # Microbiome package, see: https://github.com/microbiome/microbiome
 install_github("microbiome", "microbiome", ref = "master")
 library(microbiome, quietly = TRUE)
-```
-
-```
-##      Package    LibPath                                Item      
-## [1,] "affydata" "/home/antagomir/bin/R-2.15.2/library" "Dilution"
-##      Title                        
-## [1,] "AffyBatch instance Dilution"
-```
-
-```
-## ==========================================================================
-## *
-## *  Package WGCNA 1.26 loaded.
-## *
-## *    Important note: It appears that your system supports multi-threading,
-## *    but it is not enabled within WGCNA in R. 
-## *    To allow multi-threading within WGCNA with all available cores, use 
-## *
-## *          allowWGCNAThreads()
-## *
-## *    within R. Use disableWGCNAThreads() to disable threading if necessary.
-## *    Alternatively, set the following environment variable on your system:
-## *
-## *          ALLOW_WGCNA_THREADS=<number_of_processors>
-## *
-## *    for example 
-## *
-## *          ALLOW_WGCNA_THREADS=4
-## *
-## *    To set the environment variable in linux bash shell, type 
-## *
-## *           export ALLOW_WGCNA_THREADS=4
-## *
-## *     before running R. Other operating systems or shells will
-## *     have a similar command to achieve the same aim.
-## *
-## ==========================================================================
 ```
 
 
@@ -145,7 +100,7 @@ print(p)
 
 ### Heatmaps with ggplot2
 
-The above examples provide handy shortcuts for heatmap visualization. If you need to tweak the code, modify directly the source code and ggplot2 routines:
+The above examples provide handy shortcuts for heatmap visualization. If you need to tweak the code, modify directly the function source code, or use the following ggplot2 routines:
 
 
 ```r

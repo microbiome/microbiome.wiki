@@ -5,7 +5,7 @@ Reproducible examples on heatmap visualization in R. Tested in Linux with R-2.15
 
 Load (and install if needed) the necessary R libraries:
 
-```{r libraries, fig.width=8, fig.height=8, message=FALSE}
+```{r libraries, fig.width=8, fig.height=8, message=FALSE, warning=FALSE}
 # Install and load the necessary libraries
 if (try(library(devtools)) == "try-error") {install.packages("devtools")}
 library(devtools, quietly = TRUE)
@@ -19,7 +19,7 @@ library(microbiome, quietly = TRUE)
 
 Download example data from [Lahti et al. PeerJ 1:e32, 2013](https://peerj.com/articles/32/) to visualize correlations between intestinal bacteria and host metabolism.
 
-```{r getdata, fig.width=8, fig.height=8, message=FALSE}
+```{r getdata, fig.width=8, fig.height=8, message=FALSE, warning=FALSE}
 dat1 <- log10(read.csv(system.file("extdata/ProvasI-Lipid.tab", package = "microbiome"), sep = ";"))
 dat2 <- log10(read.csv(system.file("extdata/ProvasI-L2.tab", package = "microbiome"), sep = ";"))
 ```
@@ -28,7 +28,7 @@ dat2 <- log10(read.csv(system.file("extdata/ProvasI-L2.tab", package = "microbio
 
 Visualize the data matrix. For each bacteria, visualize deviation from the mean: values less than average are drawn in blue; values higher than average are in red:
 
-```{r heatmap-example, fig.width=8, fig.height=8, message=FALSE, fig.keep='last'}
+```{r heatmap-example, fig.width=8, fig.height=8, message=FALSE, warning=FALSE, fig.keep='last'}
 tmp <- microbiome::PlotMatrix(t(scale(t(dat2))), type = "twoway", mar = c(5, 12, 1, 1))
 ```
 
@@ -59,7 +59,7 @@ print(p)
 
 ### Heatmaps with ggplot2
 
-The above examples provide handy shortcuts for heatmap visualization. If you need to tweak the code, modify directly the function source code and ggplot2 routines:
+The above examples provide handy shortcuts for heatmap visualization. If you need to tweak the code, modify directly the function source code, or use the following ggplot2 routines:
 
 ```{r heatmap-example-stars, fig.width=8, fig.height=8, message=FALSE, warning=FALSE}
 
