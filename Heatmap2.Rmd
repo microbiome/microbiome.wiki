@@ -28,7 +28,7 @@ dat2 <- log10(read.csv(system.file("extdata/ProvasI-L2.tab", package = "microbio
 
 Visualize the data matrix. For each bacteria, visualize deviation from the mean: values less than average are drawn in blue; values higher than average are in red:
 
-```{r heatmap-example, fig.width=8, fig.height=8, message=FALSE, warning=FALSE, fig.keep='last'}
+```{r heatmap-example, fig.width=12, fig.height=8, out.width='1\\linewidth', message=FALSE, warning=FALSE, fig.keep='last'}
 tmp <- microbiome::PlotMatrix(t(scale(t(dat2))), type = "twoway", mar = c(5, 12, 1, 1))
 ```
 
@@ -39,7 +39,7 @@ Cross-correlate the two data sets. The function returns correlations as well as 
 ```{r heatmap-crosscorrelate, message=FALSE, warning=FALSE, fig.keep='none'}
 # n.signif: remove rows and columns without at least n.signif significant association
 # order: order rows and columns to highlight possible similarities
-correlation.matrix <- microbiome::cross.correlate(t(dat1), t(dat2), method = "bicor", mode = "matrix", order = TRUE, qth = 0.05)
+correlation.matrix <- microbiome::cross.correlate(dat1, dat2, method = "bicor", mode = "matrix", order = TRUE, qth = 0.05)
 ```
 
 Arrange the results in handy table format: 

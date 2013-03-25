@@ -42,7 +42,7 @@ tmp <- microbiome::PlotMatrix(t(scale(t(dat2))), type = "twoway", mar = c(5,
     12, 1, 1))
 ```
 
-![plot of chunk heatmap-example](figure/heatmap-example.png) 
+<img src="figure/heatmap-example.png" title="plot of chunk heatmap-example" alt="plot of chunk heatmap-example" width="1\linewidth" />
 
 
 ### Cross-correlating data sets
@@ -54,12 +54,8 @@ Cross-correlate the two data sets. The function returns correlations as well as 
 # n.signif: remove rows and columns without at least n.signif significant
 # association order: order rows and columns to highlight possible
 # similarities
-correlation.matrix <- microbiome::cross.correlate(t(dat1), t(dat2), method = "bicor", 
+correlation.matrix <- microbiome::cross.correlate(dat1, dat2, method = "bicor", 
     mode = "matrix", order = TRUE, qth = 0.05)
-```
-
-```
-## Error: 'x' and 'y' have incompatible dimensions (unequal numbers of rows).
 ```
 
 
@@ -68,10 +64,6 @@ Arrange the results in handy table format:
 
 ```r
 correlation.table <- microbiome::cmat2table(correlation.matrix)
-```
-
-```
-## Error: object 'correlation.matrix' not found
 ```
 
 
@@ -85,16 +77,10 @@ p <- correlation.heatmap(correlation.table, "X1", "X2", fill = "Correlation",
     star = "qvalue", qvalue.threshold = 0.05)
 ```
 
-```
-## Error: object 'correlation.table' not found
-```
+![plot of chunk heatmap-example-stars2](figure/heatmap-example-stars2.png) 
 
 ```r
 print(p)
-```
-
-```
-## Error: object 'p' not found
 ```
 
 
@@ -107,83 +93,27 @@ The above examples provide handy shortcuts for heatmap visualization. If you nee
 
 # Order the rows and columns according to levels argument:
 correlation.table$X1 <- factor(correlation.table$X1, levels = as.character(correlation.table$X1))
-```
-
-```
-## Error: object 'correlation.table' not found
-```
-
-```r
 correlation.table$X2 <- factor(correlation.table$X2, levels = as.character(correlation.table$X2))
-```
-
-```
-## Error: object 'correlation.table' not found
-```
-
-```r
 
 # Plot the image
 theme_set(theme_bw())
 p <- ggplot(correlation.table, aes(x = X1, y = X2, fill = value))
-```
-
-```
-## Error: object 'correlation.table' not found
-```
-
-```r
 p <- p + geom_tile()
-```
-
-```
-## Error: object 'p' not found
-```
-
-```r
 p <- p + scale_fill_gradientn("Correlation", breaks = seq(from = -1, to = 1, 
     by = 0.2), colours = c("darkblue", "blue", "white", "red", "darkred"), limits = c(-1, 
     1))
-```
-
-```
-## Error: object 'p' not found
-```
-
-```r
 p <- p + xlab("") + ylab("")
-```
-
-```
-## Error: object 'p' not found
-```
-
-```r
 
 # Mark significant cells with stars
 p <- p + opts(axis.text.x = theme_text(angle = 90))
-```
-
-```
-## Error: object 'p' not found
-```
-
-```r
 p <- p + geom_text(data = subset(correlation.table, qvalue < 0.05), aes(x = X1, 
     y = X2, label = "+"), col = "white", size = 5)
-```
-
-```
-## Error: object 'p' not found
-```
-
-```r
 
 print(p)
 ```
 
 ```
-## Error: object 'p' not found
+## Error: object 'value' not found
 ```
 
 
