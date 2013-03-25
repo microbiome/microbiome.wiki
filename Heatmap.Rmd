@@ -9,11 +9,11 @@ Load (and install if needed) the necessary R libraries:
 ```{r libraries, fig.width=8, fig.height=8, message=FALSE, warning=FALSE}
 # Install and load the necessary libraries
 #if (try(library(devtools)) == "try-error") {install.packages("devtools")}
-library(devtools, quietly = TRUE, verbose = FALSE)
+suppressPackageStartupMessages(library(devtools, quietly = TRUE, verbose = FALSE))
 
 # Microbiome package, see: https://github.com/microbiome/microbiome
 #install_github("microbiome", "microbiome", ref = "master")
-library(microbiome, quietly = TRUE, verbose = FALSE)
+suppressPackageStartupMessages(library(microbiome, quietly = TRUE, verbose = FALSE))
 ```
 
 ### Get example data

@@ -10,11 +10,11 @@ Load (and install if needed) the necessary R libraries:
 ```r
 # Install and load the necessary libraries if (try(library(devtools)) ==
 # 'try-error') {install.packages('devtools')}
-library(devtools, quietly = TRUE, verbose = FALSE)
+suppressPackageStartupMessages(library(devtools, quietly = TRUE, verbose = FALSE))
 
 # Microbiome package, see: https://github.com/microbiome/microbiome
 # install_github('microbiome', 'microbiome', ref = 'master')
-library(microbiome, quietly = TRUE, verbose = FALSE)
+suppressPackageStartupMessages(library(microbiome, quietly = TRUE, verbose = FALSE))
 ```
 
 ```
@@ -22,9 +22,6 @@ library(microbiome, quietly = TRUE, verbose = FALSE)
 ## [1,] "affydata" "/home/antagomir/bin/R-2.15.2/library" "Dilution"
 ##      Title                        
 ## [1,] "AffyBatch instance Dilution"
-```
-
-```
 ## ==========================================================================
 ## *
 ## *  Package WGCNA 1.26 loaded.
