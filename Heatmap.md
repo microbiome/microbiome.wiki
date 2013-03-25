@@ -95,18 +95,17 @@ Arrange the results in handy table format:
 
 ```r
 correlation.table <- microbiome::cmat2table(correlations)
-```
-
-```
-## Error: Non-numeric argument to mathematical function
-```
-
-```r
 head(correlation.table)
 ```
 
 ```
-## Error: object 'correlation.table' not found
+##               X1                               X2 Correlation   qvalue
+## 41579 TG.54.5..1      Ruminococcus.gnavus.et.rel.      0.7208 0.001501
+## 41553   TG.52.5.      Ruminococcus.gnavus.et.rel.      0.6996 0.002757
+## 41530   TG.50.4.      Ruminococcus.gnavus.et.rel.      0.6852 0.003282
+## 26968  PC.40.7e.                     Helicobacter     -0.6838 0.003282
+## 22689  PC.40.7e. Eubacterium.cylindroides.et.rel.     -0.6771 0.003282
+## 41577 TG.54.4..1      Ruminococcus.gnavus.et.rel.      0.6768 0.003282
 ```
 
 
@@ -120,18 +119,12 @@ p <- microbiome::correlation.heatmap(correlation.table, "X1", "X2", fill = "Corr
     star = "qvalue", qvalue.threshold = 0.05)
 ```
 
-```
-## Error: object 'correlation.table' not found
-```
-
 
 ```r
 print(p)
 ```
 
-```
-## Error: object 'p' not found
-```
+![plot of chunk heatmap-example-stars3](figure/heatmap-example-stars3.png) 
 
 
 
@@ -143,82 +136,22 @@ The above examples provide handy shortcuts for heatmap visualization. You can al
 ```r
 # Order the rows and columns according to levels argument:
 correlation.table$X1 <- factor(correlation.table$X1, levels = unique(as.character(correlation.table$X1)))
-```
-
-```
-## Error: object 'correlation.table' not found
-```
-
-```r
 correlation.table$X2 <- factor(correlation.table$X2, levels = unique(as.character(correlation.table$X2)))
-```
-
-```
-## Error: object 'correlation.table' not found
-```
-
-```r
 
 # Plot the image
 theme_set(theme_bw())
 subtable <- subset(correlation.table, qvalue < 0.2)
-```
-
-```
-## Error: object 'correlation.table' not found
-```
-
-```r
 p <- ggplot(subtable, aes(x = X1, y = X2, fill = Correlation))
-```
-
-```
-## Error: object 'subtable' not found
-```
-
-```r
 p <- p + geom_tile()
-```
-
-```
-## Error: object 'p' not found
-```
-
-```r
 p <- p + scale_fill_gradientn("Correlation", breaks = seq(from = -1, to = 1, 
     by = 0.2), colours = c("darkblue", "blue", "white", "red", "darkred"), limits = c(-1, 
     1))
-```
-
-```
-## Error: object 'p' not found
-```
-
-```r
 p <- p + xlab("") + ylab("")
-```
-
-```
-## Error: object 'p' not found
-```
-
-```r
 
 # Mark significant cells with stars
 p <- p + opts(axis.text.x = theme_text(angle = 90))
-```
-
-```
-## Error: object 'p' not found
-```
-
-```r
 p <- p + geom_text(data = subset(correlation.table, qvalue < 0.05), aes(x = X1, 
     y = X2, label = "+"), col = "white", size = 5)
-```
-
-```
-## Error: object 'p' not found
 ```
 
 
@@ -227,9 +160,7 @@ p <- p + geom_text(data = subset(correlation.table, qvalue < 0.05), aes(x = X1,
 print(p)
 ```
 
-```
-## Error: object 'p' not found
-```
+![plot of chunk heatmap-example-starsB](figure/heatmap-example-starsB.png) 
 
 
 
