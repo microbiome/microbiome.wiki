@@ -8,12 +8,16 @@ Load (and install if needed) the necessary R libraries:
 
 
 ```r
-# Install and load the necessary libraries if (try(library(devtools)) ==
-# 'try-error') {install.packages('devtools')}
+# Install and load the necessary libraries
+if (try(library(devtools)) == "try-error") {
+    install.packages("devtools")
+}
 require(devtools, quietly = TRUE)
 
 # Microbiome package, see: https://github.com/microbiome/microbiome
-# install_github('microbiome', 'microbiome', ref = 'master')
+if (try(library(microbiome)) == "try-error") {
+    install_github("microbiome", "microbiome", ref = "master")
+}
 require(microbiome, quietly = TRUE)
 ```
 
@@ -66,12 +70,12 @@ head(correlation.table)
 
 ```
 ##               X1                               X2 Correlation   qvalue
-## 41579 TG.54.5..1      Ruminococcus.gnavus.et.rel.      0.7208 0.001514
-## 41553   TG.52.5.      Ruminococcus.gnavus.et.rel.      0.6996 0.002780
-## 41530   TG.50.4.      Ruminococcus.gnavus.et.rel.      0.6852 0.003310
-## 26968  PC.40.7e.                     Helicobacter     -0.6838 0.003310
-## 22689  PC.40.7e. Eubacterium.cylindroides.et.rel.     -0.6771 0.003310
-## 41577 TG.54.4..1      Ruminococcus.gnavus.et.rel.      0.6768 0.003310
+## 41579 TG.54.5..1      Ruminococcus.gnavus.et.rel.      0.7208 0.001501
+## 41553   TG.52.5.      Ruminococcus.gnavus.et.rel.      0.6996 0.002757
+## 41530   TG.50.4.      Ruminococcus.gnavus.et.rel.      0.6852 0.003282
+## 26968  PC.40.7e.                     Helicobacter     -0.6838 0.003282
+## 22689  PC.40.7e. Eubacterium.cylindroides.et.rel.     -0.6771 0.003282
+## 41577 TG.54.4..1      Ruminococcus.gnavus.et.rel.      0.6768 0.003282
 ```
 
 
