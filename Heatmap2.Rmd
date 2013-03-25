@@ -52,16 +52,22 @@ correlation.table <- microbiome::cmat2table(correlation.matrix)
 
 Rearrange the data and plot the heatmap and mark significant correlations with stars using shortcuts in the microbiome package. This reproduces Figure 3 of [this article](https://peerj.com/articles/32/), except that the row and column order might be different: 
 
-```{r heatmap-example-stars2, fig.width=8, fig.height=8, message=FALSE, warning=FALSE, fig.keep='last'}
-p <- correlation.heatmap(correlation.table, "X1", "X2", fill = "Correlation", star = "qvalue", qvalue.threshold = 0.05) 
-p
+```{r heatmap-example-stars2, message=FALSE, warning=FALSE, fig.keep='none'}
+p <- microbiome::correlation.heatmap(correlation.table, "X1", "X2", fill = "Correlation", star = "qvalue", qvalue.threshold = 0.05) 
+print(p)
 ```
+
+```{r heatmap-example-stars3, fig.width=8, fig.height=8, message=FALSE, warning=FALSE}
+print(p)
+```
+
+
 
 ### Heatmaps with ggplot2
 
 The above examples provide handy shortcuts for heatmap visualization. If you need to tweak the code, modify directly the function source code, or use the following ggplot2 routines:
 
-```{r heatmap-example-stars, fig.width=8, fig.height=8, message=FALSE, warning=FALSE}
+```{r heatmap-example-stars, fig.width=12, fig.height=8, message=FALSE, warning=FALSE, out.width='1\\linewidth'}
 
 # Order the rows and columns according to levels argument:
 correlation.table$X1 <- factor(correlation.table$X1, levels = unique(as.character(correlation.table$X1)))
@@ -69,7 +75,8 @@ correlation.table$X2 <- factor(correlation.table$X2, levels = unique(as.characte
 
 # Plot the image
 theme_set(theme_bw())
-p <- ggplot(correlation.table, aes(x = X1, y = X2, fill = Correlation))
+subtable <- subset(correlation.table, qvalue < 0.05)
+p <- ggplot(subtable, aes(x = X1, y = X2, fill = Correlation))
 p <- p + geom_tile() 
 p <- p + scale_fill_gradientn("Correlation", breaks=seq(from=-1, to=1, by=0.2), colours=c("darkblue", "blue", "white", "red", "darkred"), limits=c(-1,1)) 
 p <- p + xlab("") + ylab("")

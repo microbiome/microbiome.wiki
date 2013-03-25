@@ -71,6 +71,9 @@ correlation.table <- microbiome::cmat2table(correlation.matrix)
 ## The following object(s) are masked from 'x (position 4)':
 ## 
 ##     correlation, qvalue, X1, X2
+## The following object(s) are masked from 'x (position 5)':
+## 
+##     correlation, qvalue, X1, X2
 ```
 
 
@@ -80,15 +83,20 @@ Rearrange the data and plot the heatmap and mark significant correlations with s
 
 
 ```r
-p <- correlation.heatmap(correlation.table, "X1", "X2", fill = "Correlation", 
+p <- microbiome::correlation.heatmap(correlation.table, "X1", "X2", fill = "Correlation", 
     star = "qvalue", qvalue.threshold = 0.05)
+print(p)
 ```
 
-![plot of chunk heatmap-example-stars2](figure/heatmap-example-stars2.png) 
+
 
 ```r
-p
+print(p)
 ```
+
+![plot of chunk heatmap-example-stars3](figure/heatmap-example-stars3.png) 
+
+
 
 
 ### Heatmaps with ggplot2
@@ -104,7 +112,8 @@ correlation.table$X2 <- factor(correlation.table$X2, levels = unique(as.characte
 
 # Plot the image
 theme_set(theme_bw())
-p <- ggplot(correlation.table, aes(x = X1, y = X2, fill = Correlation))
+subtable <- subset(correlation.table, qvalue < 0.05)
+p <- ggplot(subtable, aes(x = X1, y = X2, fill = Correlation))
 p <- p + geom_tile()
 p <- p + scale_fill_gradientn("Correlation", breaks = seq(from = -1, to = 1, 
     by = 0.2), colours = c("darkblue", "blue", "white", "red", "darkred"), limits = c(-1, 
@@ -119,7 +128,7 @@ p <- p + geom_text(data = subset(correlation.table, qvalue < 0.05), aes(x = X1,
 print(p)
 ```
 
-![plot of chunk heatmap-example-stars](figure/heatmap-example-stars.png) 
+<img src="figure/heatmap-example-stars.png" title="plot of chunk heatmap-example-stars" alt="plot of chunk heatmap-example-stars" width="1\linewidth" />
 
 
 
