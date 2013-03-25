@@ -6,6 +6,16 @@ Reproducible examples on heatmap visualization in R. Tested in Linux with R-2.15
 Load (and install if needed) the necessary R libraries:
 
 
+```r
+# Install and load the necessary libraries if (try(library(devtools)) ==
+# 'try-error') {install.packages('devtools')}
+library(devtools, quietly = TRUE)
+
+# Microbiome package, see: https://github.com/microbiome/microbiome
+# install_github('microbiome', 'microbiome', ref = 'master')
+library(microbiome, quietly = TRUE)
+```
+
 ```
 ##      Package    LibPath                                Item      
 ## [1,] "affydata" "/home/antagomir/bin/R-2.15.2/library" "Dilution"
