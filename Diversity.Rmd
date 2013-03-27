@@ -24,7 +24,7 @@ ev <- evenness(my.data, det.th = NULL)
 
 ### Diversity boxplot
 
-Produce diversity boxplot for your selected sample groups (NOTE: colors and sample groups are specified before function call):
+Produce diversity boxplot for your selected sample groups. NOTE: colors and sample groups are specified before function call. To tune y-axis limits, use 'ylim' argument. For other options, see help(diversity.boxplot).
 
 ```{r diversity-example2, warning=FALSE}
 # Define sample groups 
