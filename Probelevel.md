@@ -26,7 +26,7 @@ phylogeny.info <- read.profiling(level = "phylogeny.filtered", data.dir = data.d
 
 ```
 ## Reading
-## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/phylogeny.tab
+## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/phylogeny.filtered.tab
 ```
 
 ```r

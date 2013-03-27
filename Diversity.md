@@ -97,8 +97,7 @@ phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.direc
 ```
 
 ```
-## Reading
-## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/phylogeny.tab
+## Reading Diversity.Rmd
 ```
 
 ```r
@@ -106,6 +105,11 @@ phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.direc
 # Produce phylotypes vs. samples diversity table
 divtab <- diversity.table(oligo.matrix.nolog.simulated, phylogeny.info, level.from = "L1", 
     level.to = "oligo", diversity.index = "shannon")
+```
+
+```
+## Error: Provide input data matrix that corresponds to the target level ie.
+## level.to argument!
 ```
 
 

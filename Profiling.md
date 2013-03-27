@@ -42,7 +42,7 @@ directory. You can then read the output files in R with the
 further](analysis).
 
 If needed, you can reproduce and modify the
-L2-oligoprofileClustering.png (see [PlotPhylochipHeatmap](heatmap))
+L2-oligoprofileClustering.png (see [PlotPhylochipHeatmap](oligoheatmap))
 and hierarchical clustering (see [calculate.hclust](clustering))
 images generated during profiling.
 

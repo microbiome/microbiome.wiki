@@ -40,13 +40,13 @@ print(head(cc))
 ```
 
 ```
-##      X1                                X2 Correlation qvalue
-## 76  age   Lactobacillus plantarum et rel.      0.3840 0.8393
-## 114 age Streptococcus intermedius et rel.      0.3692 0.8393
-## 63  age       Eubacterium siraeum et rel.      0.3661 0.8393
-## 62  age       Eubacterium rectale et rel.     -0.3596 0.8393
-## 57  age          Escherichia coli et rel.      0.3503 0.8393
-## 110 age                          Serratia      0.3466 0.8393
+##      X1                                   X2 Correlation qvalue
+## 105 age          Ruminococcus bromii et rel.      0.4956  0.415
+## 106 age        Ruminococcus callidus et rel.      0.4528  0.415
+## 39  age           Clostridium leptum et rel.      0.4379  0.415
+## 11  age      Anaerovorax odorimutans et rel.      0.4191  0.415
+## 89  age Outgrouping clostridium cluster XIVa      0.4142  0.415
+## 101 age                    Propionibacterium      0.3977  0.415
 ```
 
 
