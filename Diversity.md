@@ -46,7 +46,8 @@ sample.groups$Group1 <- colnames(my.data)[1:3]
 sample.groups$Group2 <- colnames(my.data)[4:6]
 
 # Plot diversity boxplots
-res <- diversity.boxplot(my.data, sample.groups, diversity.index = "shannon")
+res <- diversity.boxplot(my.data, sample.groups, diversity.index = "shannon", 
+    ylim = c(5, 6.2))
 ```
 
 ![plot of chunk diversity-example2](figure/diversity-example2.png) 
