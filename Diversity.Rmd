@@ -3,7 +3,7 @@
 Alternative ways to estimate diversity, richness, and evenness for the samples (NOTE: oligo.matrix must be in absolute scale, not log10!). Examples with simulated data. See [read.profiling](reading) to use your own data files:
 
 ```{r diversity-example, warning=FALSE}
-library(microbiome)
+library(microbiome, quietly = TRUE)
 data.directory <- system.file("extdata", package = "microbiome")
 oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", 
 			     data.dir = data.directory, log10 = FALSE)
