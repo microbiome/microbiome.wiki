@@ -1,9 +1,21 @@
 ### Coloured Barplots
 
-The following example picks 20 random species and visualizes the HITChip signal as ordered barplot. In this example the bars are colored according to the L2 group. 
-
+The following example picks 20 random species from a species data vector and visualizes them as ordered barplot colored according to the L2 group. 
 
 ```{r barplot-example, warning=FALSE, message=FALSE, fig.width=8, fig.height=8}
+library(microbiome)
+x <- read.profiling(level = "species", data.dir = system.file("extdata", package = "microbiome"), log10 = TRUE)[,1]
+x <- sample(x, 20)
+p <- phylo.barplot(x, color.level = "L2", title = "My title")
+```
+
+
+
+### A longer version with source code
+
+The following example picks 20 random species and visualizes the HITChip signal as ordered barplot. In this example the bars are colored according to the L2 group. 
+
+```{r barplot-example2, warning=FALSE, message=FALSE, fig.width=8, fig.height=8}
 # Load the package
 library(microbiome)
 

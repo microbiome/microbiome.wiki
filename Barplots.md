@@ -1,7 +1,64 @@
 ### Coloured Barplots
 
-The following example picks 20 random species and visualizes the HITChip signal as ordered barplot. In this example the bars are colored according to the L2 group. 
+The following example picks 20 random species from a species data vector and visualizes them as ordered barplot colored according to the L2 group. 
 
+
+```r
+library(microbiome)
+```
+
+```
+##      Package    LibPath                                        Item      
+## [1,] "affydata" "/home/lei/R/x86_64-pc-linux-gnu-library/2.15" "Dilution"
+##      Title                        
+## [1,] "AffyBatch instance Dilution"
+```
+
+```
+## ==========================================================================
+## *
+## *  Package WGCNA 1.26 loaded.
+## *
+## *    Important note: It appears that your system supports multi-threading,
+## *    but it is not enabled within WGCNA in R. 
+## *    To allow multi-threading within WGCNA with all available cores, use 
+## *
+## *          allowWGCNAThreads()
+## *
+## *    within R. Use disableWGCNAThreads() to disable threading if necessary.
+## *    Alternatively, set the following environment variable on your system:
+## *
+## *          ALLOW_WGCNA_THREADS=<number_of_processors>
+## *
+## *    for example 
+## *
+## *          ALLOW_WGCNA_THREADS=12
+## *
+## *    To set the environment variable in linux bash shell, type 
+## *
+## *           export ALLOW_WGCNA_THREADS=12
+## *
+## *     before running R. Other operating systems or shells will
+## *     have a similar command to achieve the same aim.
+## *
+## ==========================================================================
+```
+
+```r
+x <- read.profiling(level = "species", data.dir = system.file("extdata", package = "microbiome"), 
+    log10 = TRUE)[, 1]
+x <- sample(x, 20)
+p <- phylo.barplot(x, color.level = "L2", title = "My title")
+```
+
+![plot of chunk barplot-example](figure/barplot-example.png) 
+
+
+
+
+### A longer version with source code
+
+The following example picks 20 random species and visualizes the HITChip signal as ordered barplot. In this example the bars are colored according to the L2 group. 
 
 
 ```r
@@ -59,5 +116,5 @@ p <- p + theme(panel.border = element_rect())
 print(p)
 ```
 
-![plot of chunk barplot-example](figure/barplot-example.png) 
+![plot of chunk barplot-example2](figure/barplot-example2.png) 
 
