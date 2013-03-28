@@ -3,7 +3,7 @@
 The following example picks 20 random species from a species data vector and visualizes them as ordered barplot colored according to the L2 group. 
 
 ```{r barplot-example, warning=FALSE, message=FALSE, fig.width=8, fig.height=8}
-library(microbiome)
+library(microbiome, quietly = TRUE)
 x <- read.profiling(level = "species", data.dir = system.file("extdata", package = "microbiome"), log10 = TRUE)[,1]
 x <- sample(x, 20)
 p <- phylo.barplot(x, color.level = "L2", title = "My title")
