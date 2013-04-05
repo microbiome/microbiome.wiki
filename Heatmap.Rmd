@@ -8,14 +8,11 @@ Load (and install if needed) the necessary R libraries:
 
 ```{r libraries, fig.width=8, fig.height=8, message=FALSE, warning=FALSE}
 # Install and load the necessary libraries
-if (try(library(devtools)) == "try-error") {install.packages("devtools")}
-require(devtools, quietly = TRUE)
+library(devtools, quietly = TRUE)
 
 # Microbiome package, see: https://github.com/microbiome/microbiome
-if (try(library(microbiome)) == "try-error") {
-  install_github("microbiome", "microbiome", ref = "master") 
-}
-require(microbiome, quietly = TRUE)
+#install_github("microbiome", "microbiome", ref = "master") 
+library(microbiome, quietly = TRUE)
 ```
 
 ### Get example data
@@ -28,6 +25,9 @@ metabolism based on data from [Lahti et al. PeerJ 1:e32,
 data(peerj32)
 dat1 <- peerj32$lipids # Lipids (44 samples x 389 lipids)
 dat2 <- peerj32$microbes # Microbiota (44 samples x 130 bacteria)
+```
+
+```{r getdata2, message=FALSE, warning=FALSE, eval=FALSE, echo=FALSE}
 #dat1 <- log10(read.csv(system.file("extdata/ProvasI-Lipid.tab", package = "microbiome"), sep = ";"))
 #dat2 <- log10(read.csv(system.file("extdata/ProvasI-L2.tab", package = "microbiome"), sep = ";"))
 ```

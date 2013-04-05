@@ -9,16 +9,11 @@ Load (and install if needed) the necessary R libraries:
 
 ```r
 # Install and load the necessary libraries
-if (try(library(devtools)) == "try-error") {
-    install.packages("devtools")
-}
-require(devtools, quietly = TRUE)
+library(devtools, quietly = TRUE)
 
 # Microbiome package, see: https://github.com/microbiome/microbiome
-if (try(library(microbiome)) == "try-error") {
-    install_github("microbiome", "microbiome", ref = "master")
-}
-require(microbiome, quietly = TRUE)
+# install_github('microbiome', 'microbiome', ref = 'master')
+library(microbiome, quietly = TRUE)
 ```
 
 
@@ -33,11 +28,10 @@ metabolism based on data from [Lahti et al. PeerJ 1:e32,
 data(peerj32)
 dat1 <- peerj32$lipids  # Lipids (44 samples x 389 lipids)
 dat2 <- peerj32$microbes  # Microbiota (44 samples x 130 bacteria)
-# dat1 <- log10(read.csv(system.file('extdata/ProvasI-Lipid.tab', package
-# = 'microbiome'), sep = ';')) dat2 <-
-# log10(read.csv(system.file('extdata/ProvasI-L2.tab', package =
-# 'microbiome'), sep = ';'))
 ```
+
+
+
 
 
 ### Two-way matrix heatmap
@@ -74,12 +68,12 @@ head(correlation.table)
 
 ```
 ##              X1                               X2 Correlation   qvalue
-## 1219 TG.54.5..1      Ruminococcus.gnavus.et.rel.      0.7208 0.001510
-## 1205   TG.52.5.      Ruminococcus.gnavus.et.rel.      0.6996 0.002773
-## 1198   TG.50.4.      Ruminococcus.gnavus.et.rel.      0.6852 0.003301
-## 751   PC.40.7e.                     Helicobacter     -0.6838 0.003301
-## 565   PC.40.7e. Eubacterium.cylindroides.et.rel.     -0.6771 0.003301
-## 1218 TG.54.4..1      Ruminococcus.gnavus.et.rel.      0.6768 0.003301
+## 1219 TG.54.5..1      Ruminococcus.gnavus.et.rel.      0.7208 0.001514
+## 1205   TG.52.5.      Ruminococcus.gnavus.et.rel.      0.6996 0.002780
+## 1198   TG.50.4.      Ruminococcus.gnavus.et.rel.      0.6852 0.003310
+## 751   PC.40.7e.                     Helicobacter     -0.6838 0.003310
+## 565   PC.40.7e. Eubacterium.cylindroides.et.rel.     -0.6771 0.003310
+## 1218 TG.54.4..1      Ruminococcus.gnavus.et.rel.      0.6768 0.003310
 ```
 
 
