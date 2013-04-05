@@ -19,14 +19,6 @@ hc <- calculate.hclust(mydata, method = "complete", metric = metric)
 plot(hc, hang=-1, main = paste("Hierarchical clustering (", metric, ")", sep = ""), las = 1, xlab = "")
 ```
 
-## Picking all groups that are higher than threshold (including nested groups)
-
-To retrieve all clusters that exceed a given threshold, including nested groups, use:
-
-```{r clustering-example2, message=FALSE, warning=FALSE, fig.width=8, fig.heigth=8}
-all.clusters <- get.hclust.groups(mydata, corth = 0.5, recursive = TRUE, min.size = 2, metric = "pearson") 
-```
-
 ## Cluster significance testing
 
 Cluster significance can be assessed with bootstrap resampling of the
@@ -36,8 +28,17 @@ than specified. Only significant clusters with the given p-value
 threshold are returned; p-values are corrected for multiple testing
 with Benjamini-Hochberg method.
 
-```{r clustering-example3, message=FALSE, warning=FALSE, fig.width=8, fig.heigth=8}
+```{r clustering-example3, message=FALSE, warning=FALSE}
 significant.clusters <- hclust.significance(t(mydata), R = 1e3, min.size = 2, corr.th = 0.5, metric = "pearson", pvalue.threshold = 0.05) 
+```
+
+
+## Picking all groups that are higher than threshold (including nested groups)
+
+To retrieve all clusters that exceed a given threshold, including nested groups, use:
+
+```{r clustering-example2, message=FALSE, warning=FALSE, eval=FALSE}
+all.clusters <- get.hclust.groups(mydata, corr.th = 0.8, recursive = TRUE, min.size = 2, metric = "pearson") 
 ```
 
 

@@ -24,21 +24,6 @@ plot(hc, hang = -1, main = paste("Hierarchical clustering (", metric, ")", sep =
 ![plot of chunk clustering-example](figure/clustering-example.png) 
 
 
-## Picking all groups that are higher than threshold (including nested groups)
-
-To retrieve all clusters that exceed a given threshold, including nested groups, use:
-
-
-```r
-all.clusters <- get.hclust.groups(mydata, corth = 0.5, recursive = TRUE, min.size = 2, 
-    metric = "pearson")
-```
-
-```
-## Error: unused argument(s) (corth = 0.5)
-```
-
-
 ## Cluster significance testing
 
 Cluster significance can be assessed with bootstrap resampling of the
@@ -52,6 +37,18 @@ with Benjamini-Hochberg method.
 ```r
 significant.clusters <- hclust.significance(t(mydata), R = 1000, min.size = 2, 
     corr.th = 0.5, metric = "pearson", pvalue.threshold = 0.05)
+```
+
+
+
+## Picking all groups that are higher than threshold (including nested groups)
+
+To retrieve all clusters that exceed a given threshold, including nested groups, use:
+
+
+```r
+all.clusters <- get.hclust.groups(mydata, corr.th = 0.8, recursive = TRUE, min.size = 2, 
+    metric = "pearson")
 ```
 
 
