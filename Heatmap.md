@@ -8,11 +8,47 @@ Load (and install if needed) the necessary R libraries:
 
 
 ```r
-# Install and load the necessary libraries Microbiome package, see:
-# https://github.com/microbiome/microbiome To install the package, use:
-# library(devtools, quietly = TRUE); install_github('microbiome',
-# 'microbiome', ref = 'master')
+# Microbiome package, see: https://github.com/microbiome/microbiome To
+# install the package, use: library(devtools, quietly = TRUE);
+# install_github('microbiome', 'microbiome', ref = 'master')
 library(microbiome, quietly = TRUE)
+```
+
+```
+##      Package    LibPath                                        Item      
+## [1,] "affydata" "/home/lei/R/x86_64-pc-linux-gnu-library/2.15" "Dilution"
+##      Title                        
+## [1,] "AffyBatch instance Dilution"
+```
+
+```
+## ==========================================================================
+## *
+## *  Package WGCNA 1.26 loaded.
+## *
+## *    Important note: It appears that your system supports multi-threading,
+## *    but it is not enabled within WGCNA in R. 
+## *    To allow multi-threading within WGCNA with all available cores, use 
+## *
+## *          allowWGCNAThreads()
+## *
+## *    within R. Use disableWGCNAThreads() to disable threading if necessary.
+## *    Alternatively, set the following environment variable on your system:
+## *
+## *          ALLOW_WGCNA_THREADS=<number_of_processors>
+## *
+## *    for example 
+## *
+## *          ALLOW_WGCNA_THREADS=12
+## *
+## *    To set the environment variable in linux bash shell, type 
+## *
+## *           export ALLOW_WGCNA_THREADS=12
+## *
+## *     before running R. Other operating systems or shells will
+## *     have a similar command to achieve the same aim.
+## *
+## ==========================================================================
 ```
 
 
@@ -24,7 +60,7 @@ metabolism based on data from [Lahti et al. PeerJ 1:e32,
 
 
 ```r
-data(peerj32)
+data(peerj32)  # From https://peerj.com/articles/32/
 dat1 <- peerj32$lipids  # Lipids (44 samples x 389 lipids)
 dat2 <- peerj32$microbes  # Microbiota (44 samples x 130 bacteria)
 ```
@@ -39,8 +75,8 @@ Visualize deviation of all bacteria from their population mean (smaller: blue; h
 
 
 ```r
-dat <- t(scale(dat2))
-hm <- heatmap(dat)
+dat <- t(scale(dat2))  # Shift mean to zero for each bacteria
+hm <- heatmap(dat)  # Find visually appealing order for rows and columns
 tmp <- microbiome::PlotMatrix(dat[hm$rowInd, hm$colInd], type = "twoway", mar = c(5, 
     12, 1, 1), cex.axis = 0.5)
 ```
@@ -69,12 +105,12 @@ head(correlation.table)
 
 ```
 ##              X1                               X2 Correlation   qvalue
-## 1219 TG.54.5..1      Ruminococcus.gnavus.et.rel.      0.7208 0.001514
-## 1205   TG.52.5.      Ruminococcus.gnavus.et.rel.      0.6996 0.002780
-## 1198   TG.50.4.      Ruminococcus.gnavus.et.rel.      0.6852 0.003310
-## 751   PC.40.7e.                     Helicobacter     -0.6838 0.003310
-## 565   PC.40.7e. Eubacterium.cylindroides.et.rel.     -0.6771 0.003310
-## 1218 TG.54.4..1      Ruminococcus.gnavus.et.rel.      0.6768 0.003310
+## 1219 TG.54.5..1      Ruminococcus.gnavus.et.rel.      0.7208 0.001510
+## 1205   TG.52.5.      Ruminococcus.gnavus.et.rel.      0.6996 0.002773
+## 1198   TG.50.4.      Ruminococcus.gnavus.et.rel.      0.6852 0.003301
+## 751   PC.40.7e.                     Helicobacter     -0.6838 0.003301
+## 565   PC.40.7e. Eubacterium.cylindroides.et.rel.     -0.6771 0.003301
+## 1218 TG.54.4..1      Ruminococcus.gnavus.et.rel.      0.6768 0.003301
 ```
 
 

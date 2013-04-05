@@ -7,7 +7,6 @@ The [microbiome package](https://github.com/microbiome/microbiome) contains hand
 Load (and install if needed) the necessary R libraries:
 
 ```{r libraries, fig.width=8, fig.height=8, message=FALSE, warning=FALSE}
-# Install and load the necessary libraries
 # Microbiome package, see: https://github.com/microbiome/microbiome To install the package, use:
 #library(devtools, quietly = TRUE); install_github("microbiome", "microbiome", ref = "master") 
 library(microbiome, quietly = TRUE)
@@ -20,7 +19,7 @@ metabolism based on data from [Lahti et al. PeerJ 1:e32,
 2013](https://peerj.com/articles/32/):
 
 ```{r getdata, message=FALSE, warning=FALSE}
-data(peerj32)
+data(peerj32) # From https://peerj.com/articles/32/
 dat1 <- peerj32$lipids # Lipids (44 samples x 389 lipids)
 dat2 <- peerj32$microbes # Microbiota (44 samples x 130 bacteria)
 ```
@@ -35,8 +34,8 @@ dat2 <- peerj32$microbes # Microbiota (44 samples x 130 bacteria)
 Visualize deviation of all bacteria from their population mean (smaller: blue; higher: red):
 
 ```{r heatmapexample, message=FALSE, warning=FALSE, fig.width=15, fig.height=8, fig.keep='last'}
-dat <- t(scale(dat2))
-hm <- heatmap(dat)
+dat <- t(scale(dat2)) # Shift mean to zero for each bacteria
+hm <- heatmap(dat) # Find visually appealing order for rows and columns
 tmp <- microbiome::PlotMatrix(dat[hm$rowInd, hm$colInd], type = "twoway", mar = c(5, 12, 1, 1), cex.axis = 0.5)
 ```
 
