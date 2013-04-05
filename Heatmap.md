@@ -1,5 +1,5 @@
 
-The [microbiome package](https://github.com/microbiome/microbiome) contains handy tools for heatmap visualization and cross-correlating data sets. Tested in Ubuntu with R-2.15.2. For source code, see [microbiome Github repo](https://github.com/microbiome/microbiome/tree/master/R). If you use the tools in publications, kindly cite [this article](https://peerj.com/articles/32/). 
+The [microbiome package](https://github.com/microbiome/microbiome) contains handy tools for heatmap visualization and cross-correlating data sets. Tested in Ubuntu with R-2.15.2. Source code for the functions can be found at [microbiome Github repo](https://github.com/microbiome/microbiome/tree/master/R). If you use the tools in publications, kindly cite [this article](https://peerj.com/articles/32/). 
 
 
 ### Load R libraries
@@ -67,12 +67,12 @@ head(correlation.table)
 
 ```
 ##              X1                               X2 Correlation   qvalue
-## 1219 TG.54.5..1      Ruminococcus.gnavus.et.rel.      0.7208 0.001514
-## 1205   TG.52.5.      Ruminococcus.gnavus.et.rel.      0.6996 0.002780
-## 1198   TG.50.4.      Ruminococcus.gnavus.et.rel.      0.6852 0.003310
-## 751   PC.40.7e.                     Helicobacter     -0.6838 0.003310
-## 565   PC.40.7e. Eubacterium.cylindroides.et.rel.     -0.6771 0.003310
-## 1218 TG.54.4..1      Ruminococcus.gnavus.et.rel.      0.6768 0.003310
+## 1219 TG.54.5..1      Ruminococcus.gnavus.et.rel.      0.7208 0.001501
+## 1205   TG.52.5.      Ruminococcus.gnavus.et.rel.      0.6996 0.002757
+## 1198   TG.50.4.      Ruminococcus.gnavus.et.rel.      0.6852 0.003282
+## 751   PC.40.7e.                     Helicobacter     -0.6838 0.003282
+## 565   PC.40.7e. Eubacterium.cylindroides.et.rel.     -0.6771 0.003282
+## 1218 TG.54.4..1      Ruminococcus.gnavus.et.rel.      0.6768 0.003282
 ```
 
 
