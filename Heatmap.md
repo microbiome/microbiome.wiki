@@ -1,5 +1,5 @@
 
-The [microbiome package](https://github.com/microbiome/microbiome) contains handy tools for heatmap visualization and cross-correlating data sets. Tested in Ubuntu with R-2.15.2.
+The [microbiome package](https://github.com/microbiome/microbiome) contains handy tools for heatmap visualization and cross-correlating data sets. Tested in Ubuntu with R-2.15.2. If you use the tools in publications, kindly cite [this article](https://peerj.com/articles/32/).
 
 
 ### Load R libraries
@@ -18,22 +18,65 @@ require(devtools, quietly = TRUE)
 if (try(library(microbiome)) == "try-error") {
     install_github("microbiome", "microbiome", ref = "master")
 }
+```
+
+```
+##      Package    LibPath                                        Item      
+## [1,] "affydata" "/home/lei/R/x86_64-pc-linux-gnu-library/2.15" "Dilution"
+##      Title                        
+## [1,] "AffyBatch instance Dilution"
+```
+
+```
+## ==========================================================================
+## *
+## *  Package WGCNA 1.26 loaded.
+## *
+## *    Important note: It appears that your system supports multi-threading,
+## *    but it is not enabled within WGCNA in R. 
+## *    To allow multi-threading within WGCNA with all available cores, use 
+## *
+## *          allowWGCNAThreads()
+## *
+## *    within R. Use disableWGCNAThreads() to disable threading if necessary.
+## *    Alternatively, set the following environment variable on your system:
+## *
+## *          ALLOW_WGCNA_THREADS=<number_of_processors>
+## *
+## *    for example 
+## *
+## *          ALLOW_WGCNA_THREADS=12
+## *
+## *    To set the environment variable in linux bash shell, type 
+## *
+## *           export ALLOW_WGCNA_THREADS=12
+## *
+## *     before running R. Other operating systems or shells will
+## *     have a similar command to achieve the same aim.
+## *
+## ==========================================================================
+```
+
+```r
 require(microbiome, quietly = TRUE)
 ```
 
 
 ### Get example data
 
-Let us use example data from [Lahti et al. PeerJ 1:e32, 2013](https://peerj.com/articles/32/) to visualize correlations between intestinal bacteria and host metabolism:
+Let us visualize correlations between intestinal bacteria and host
+metabolism based on data from [Lahti et al. PeerJ 1:e32,
+2013](https://peerj.com/articles/32/):
 
 
 ```r
-# Lipidomic data (44 samples x 389 lipids)
-dat1 <- log10(read.csv(system.file("extdata/ProvasI-Lipid.tab", package = "microbiome"), 
-    sep = ";"))
-# Microbiota data (44 samples x 130 bacteria)
-dat2 <- log10(read.csv(system.file("extdata/ProvasI-L2.tab", package = "microbiome"), 
-    sep = ";"))
+data(peerj32)
+dat1 <- peerj32$lipids  # Lipids (44 samples x 389 lipids)
+dat2 <- peerj32$microbes  # Microbiota (44 samples x 130 bacteria)
+# dat1 <- log10(read.csv(system.file('extdata/ProvasI-Lipid.tab', package
+# = 'microbiome'), sep = ';')) dat2 <-
+# log10(read.csv(system.file('extdata/ProvasI-L2.tab', package =
+# 'microbiome'), sep = ';'))
 ```
 
 
@@ -82,7 +125,7 @@ head(correlation.table)
 
 ### Correlation heatmaps
 
-Rearrange the data and plot the heatmap and mark significant correlations with stars to reproduce microbiota-lipidome heatmap in [this article](https://peerj.com/articles/32/): 
+Rearrange the data and plot the heatmap and mark significant correlations with stars to reproduce microbiota-lipidome heatmap from [this article](https://peerj.com/articles/32/): 
 
 
 ```r
@@ -95,7 +138,10 @@ p <- microbiome::correlation.heatmap(correlation.table, "X1", "X2", fill = "Corr
 print(p)
 ```
 
-![plot of chunk heatmap-example-stars3](figure/heatmap-example-stars3.png) 
+```
+## Error: Aesthetics must either be length one, or the same length as the
+## dataProblems:XXXX, YYYY, ffff
+```
 
 
 

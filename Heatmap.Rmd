@@ -1,5 +1,5 @@
 
-The [microbiome package](https://github.com/microbiome/microbiome) contains handy tools for heatmap visualization and cross-correlating data sets. Tested in Ubuntu with R-2.15.2.
+The [microbiome package](https://github.com/microbiome/microbiome) contains handy tools for heatmap visualization and cross-correlating data sets. Tested in Ubuntu with R-2.15.2. If you use the tools in publications, kindly cite [this article](https://peerj.com/articles/32/).
 
 
 ### Load R libraries
@@ -20,13 +20,16 @@ require(microbiome, quietly = TRUE)
 
 ### Get example data
 
-Let us use example data from [Lahti et al. PeerJ 1:e32, 2013](https://peerj.com/articles/32/) to visualize correlations between intestinal bacteria and host metabolism:
+Let us visualize correlations between intestinal bacteria and host
+metabolism based on data from [Lahti et al. PeerJ 1:e32,
+2013](https://peerj.com/articles/32/):
 
 ```{r getdata, message=FALSE, warning=FALSE}
-# Lipidomic data (44 samples x 389 lipids)
-dat1 <- log10(read.csv(system.file("extdata/ProvasI-Lipid.tab", package = "microbiome"), sep = ";"))
-# Microbiota data (44 samples x 130 bacteria)
-dat2 <- log10(read.csv(system.file("extdata/ProvasI-L2.tab", package = "microbiome"), sep = ";"))
+data(peerj32)
+dat1 <- peerj32$lipids # Lipids (44 samples x 389 lipids)
+dat2 <- peerj32$microbes # Microbiota (44 samples x 130 bacteria)
+#dat1 <- log10(read.csv(system.file("extdata/ProvasI-Lipid.tab", package = "microbiome"), sep = ";"))
+#dat2 <- log10(read.csv(system.file("extdata/ProvasI-L2.tab", package = "microbiome"), sep = ";"))
 ```
 
 ### Two-way matrix heatmap
@@ -57,7 +60,7 @@ head(correlation.table)
 
 ### Correlation heatmaps
 
-Rearrange the data and plot the heatmap and mark significant correlations with stars to reproduce microbiota-lipidome heatmap in [this article](https://peerj.com/articles/32/): 
+Rearrange the data and plot the heatmap and mark significant correlations with stars to reproduce microbiota-lipidome heatmap from [this article](https://peerj.com/articles/32/): 
 
 ```{r heatmap-example-stars2, message=FALSE, warning=FALSE, fig.keep='none'}
 p <- microbiome::correlation.heatmap(correlation.table, "X1", "X2", fill = "Correlation", star = "qvalue", qvalue.threshold = 0.05) 
