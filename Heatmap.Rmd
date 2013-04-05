@@ -8,10 +8,8 @@ Load (and install if needed) the necessary R libraries:
 
 ```{r libraries, fig.width=8, fig.height=8, message=FALSE, warning=FALSE}
 # Install and load the necessary libraries
-library(devtools, quietly = TRUE)
-
 # Microbiome package, see: https://github.com/microbiome/microbiome
-#install_github("microbiome", "microbiome", ref = "master") 
+#library(devtools, quietly = TRUE); install_github("microbiome", "microbiome", ref = "master") 
 library(microbiome, quietly = TRUE)
 ```
 
@@ -34,7 +32,7 @@ dat2 <- peerj32$microbes # Microbiota (44 samples x 130 bacteria)
 
 ### Two-way matrix heatmap
 
-Visualize deviation from the mean (smaller: blue; higher: red) for some random bacteria:
+Visualize deviation from population mean (smaller: blue; higher: red) for some random bacteria:
 
 ```{r heatmapexample, message=FALSE, warning=FALSE, fig.width=12, fig.height=6, fig.keep='last'}
 dat <- t(scale(dat2))[1:10,1:30]

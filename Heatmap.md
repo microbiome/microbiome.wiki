@@ -8,11 +8,9 @@ Load (and install if needed) the necessary R libraries:
 
 
 ```r
-# Install and load the necessary libraries
-library(devtools, quietly = TRUE)
-
-# Microbiome package, see: https://github.com/microbiome/microbiome
-# install_github('microbiome', 'microbiome', ref = 'master')
+# Install and load the necessary libraries Microbiome package, see:
+# https://github.com/microbiome/microbiome library(devtools, quietly =
+# TRUE); install_github('microbiome', 'microbiome', ref = 'master')
 library(microbiome, quietly = TRUE)
 ```
 
@@ -36,7 +34,7 @@ dat2 <- peerj32$microbes  # Microbiota (44 samples x 130 bacteria)
 
 ### Two-way matrix heatmap
 
-Visualize deviation from the mean (smaller: blue; higher: red) for some random bacteria:
+Visualize deviation from population mean (smaller: blue; higher: red) for some random bacteria:
 
 
 ```r
@@ -68,12 +66,12 @@ head(correlation.table)
 
 ```
 ##              X1                               X2 Correlation   qvalue
-## 1219 TG.54.5..1      Ruminococcus.gnavus.et.rel.      0.7208 0.001514
-## 1205   TG.52.5.      Ruminococcus.gnavus.et.rel.      0.6996 0.002780
-## 1198   TG.50.4.      Ruminococcus.gnavus.et.rel.      0.6852 0.003310
-## 751   PC.40.7e.                     Helicobacter     -0.6838 0.003310
-## 565   PC.40.7e. Eubacterium.cylindroides.et.rel.     -0.6771 0.003310
-## 1218 TG.54.4..1      Ruminococcus.gnavus.et.rel.      0.6768 0.003310
+## 1219 TG.54.5..1      Ruminococcus.gnavus.et.rel.      0.7208 0.001501
+## 1205   TG.52.5.      Ruminococcus.gnavus.et.rel.      0.6996 0.002757
+## 1198   TG.50.4.      Ruminococcus.gnavus.et.rel.      0.6852 0.003282
+## 751   PC.40.7e.                     Helicobacter     -0.6838 0.003282
+## 565   PC.40.7e. Eubacterium.cylindroides.et.rel.     -0.6771 0.003282
+## 1218 TG.54.4..1      Ruminococcus.gnavus.et.rel.      0.6768 0.003282
 ```
 
 
