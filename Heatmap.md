@@ -18,6 +18,46 @@ require(devtools, quietly = TRUE)
 if (try(library(microbiome)) == "try-error") {
     install_github("microbiome", "microbiome", ref = "master")
 }
+```
+
+```
+##      Package    LibPath                                        Item      
+## [1,] "affydata" "/home/lei/R/x86_64-pc-linux-gnu-library/2.15" "Dilution"
+##      Title                        
+## [1,] "AffyBatch instance Dilution"
+```
+
+```
+## ==========================================================================
+## *
+## *  Package WGCNA 1.26 loaded.
+## *
+## *    Important note: It appears that your system supports multi-threading,
+## *    but it is not enabled within WGCNA in R. 
+## *    To allow multi-threading within WGCNA with all available cores, use 
+## *
+## *          allowWGCNAThreads()
+## *
+## *    within R. Use disableWGCNAThreads() to disable threading if necessary.
+## *    Alternatively, set the following environment variable on your system:
+## *
+## *          ALLOW_WGCNA_THREADS=<number_of_processors>
+## *
+## *    for example 
+## *
+## *          ALLOW_WGCNA_THREADS=12
+## *
+## *    To set the environment variable in linux bash shell, type 
+## *
+## *           export ALLOW_WGCNA_THREADS=12
+## *
+## *     before running R. Other operating systems or shells will
+## *     have a similar command to achieve the same aim.
+## *
+## ==========================================================================
+```
+
+```r
 require(microbiome, quietly = TRUE)
 ```
 
@@ -74,12 +114,12 @@ head(correlation.table)
 
 ```
 ##              X1                               X2 Correlation   qvalue
-## 1219 TG.54.5..1      Ruminococcus.gnavus.et.rel.      0.7208 0.001510
-## 1205   TG.52.5.      Ruminococcus.gnavus.et.rel.      0.6996 0.002773
-## 1198   TG.50.4.      Ruminococcus.gnavus.et.rel.      0.6852 0.003301
-## 751   PC.40.7e.                     Helicobacter     -0.6838 0.003301
-## 565   PC.40.7e. Eubacterium.cylindroides.et.rel.     -0.6771 0.003301
-## 1218 TG.54.4..1      Ruminococcus.gnavus.et.rel.      0.6768 0.003301
+## 1219 TG.54.5..1      Ruminococcus.gnavus.et.rel.      0.7208 0.001501
+## 1205   TG.52.5.      Ruminococcus.gnavus.et.rel.      0.6996 0.002757
+## 1198   TG.50.4.      Ruminococcus.gnavus.et.rel.      0.6852 0.003282
+## 751   PC.40.7e.                     Helicobacter     -0.6838 0.003282
+## 565   PC.40.7e. Eubacterium.cylindroides.et.rel.     -0.6771 0.003282
+## 1218 TG.54.4..1      Ruminococcus.gnavus.et.rel.      0.6768 0.003282
 ```
 
 
@@ -98,10 +138,7 @@ p <- microbiome::correlation.heatmap(correlation.table, "X1", "X2", fill = "Corr
 print(p)
 ```
 
-```
-## Error: Aesthetics must either be length one, or the same length as the
-## dataProblems:XXXX, YYYY, ffff
-```
+![plot of chunk heatmap-example-stars3](figure/heatmap-example-stars3.png) 
 
 
 
