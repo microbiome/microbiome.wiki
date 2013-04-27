@@ -29,7 +29,7 @@ any problems to [the admins](contact).
 
 ### Visualization
 [Barplots](barplots)  
-[Heatmaps](visualization)  
+[Heatmaps](heatmap)  
 [Visualization](visualization)  
 
 ### Data preprocessing and I/O
