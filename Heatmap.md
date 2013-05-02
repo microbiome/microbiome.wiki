@@ -54,7 +54,7 @@ Cross-correlate columns of two data sets. This will return correlations, raw p-v
 
 ```r
 correlations <- microbiome::cross.correlate(dat1, dat2, method = "bicor", mode = "matrix", 
-    n.signif = 1, p.adj.threshold = 0.05)
+    n.signif = 1, p.adj.threshold = 0.05, p.adj.method = "qvalue")
 ```
 
 
@@ -68,12 +68,12 @@ head(correlation.table)
 
 ```
 ##              X1                               X2 Correlation    p.adj
-## 1219 TG.54.5..1      Ruminococcus.gnavus.et.rel.      0.7208 0.001514
-## 1205   TG.52.5.      Ruminococcus.gnavus.et.rel.      0.6996 0.002780
-## 1198   TG.50.4.      Ruminococcus.gnavus.et.rel.      0.6852 0.003310
-## 751   PC.40.7e.                     Helicobacter     -0.6838 0.003310
-## 565   PC.40.7e. Eubacterium.cylindroides.et.rel.     -0.6771 0.003310
-## 1218 TG.54.4..1      Ruminococcus.gnavus.et.rel.      0.6768 0.003310
+## 1219 TG.54.5..1      Ruminococcus.gnavus.et.rel.      0.7208 0.001510
+## 1205   TG.52.5.      Ruminococcus.gnavus.et.rel.      0.6996 0.002773
+## 1198   TG.50.4.      Ruminococcus.gnavus.et.rel.      0.6852 0.003301
+## 751   PC.40.7e.                     Helicobacter     -0.6838 0.003301
+## 565   PC.40.7e. Eubacterium.cylindroides.et.rel.     -0.6771 0.003301
+## 1218 TG.54.4..1      Ruminococcus.gnavus.et.rel.      0.6768 0.003301
 ```
 
 

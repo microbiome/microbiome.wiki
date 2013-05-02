@@ -6,46 +6,6 @@ Examples with simulated data. See [read.profiling](reading) to use your own data
 
 ```r
 library(microbiome, quietly = TRUE)
-```
-
-```
-##      Package    LibPath                                Item      
-## [1,] "affydata" "/home/antagomir/bin/R-2.15.2/library" "Dilution"
-##      Title                        
-## [1,] "AffyBatch instance Dilution"
-```
-
-```
-## ==========================================================================
-## *
-## *  Package WGCNA 1.26 loaded.
-## *
-## *    Important note: It appears that your system supports multi-threading,
-## *    but it is not enabled within WGCNA in R. 
-## *    To allow multi-threading within WGCNA with all available cores, use 
-## *
-## *          allowWGCNAThreads()
-## *
-## *    within R. Use disableWGCNAThreads() to disable threading if necessary.
-## *    Alternatively, set the following environment variable on your system:
-## *
-## *          ALLOW_WGCNA_THREADS=<number_of_processors>
-## *
-## *    for example 
-## *
-## *          ALLOW_WGCNA_THREADS=4
-## *
-## *    To set the environment variable in linux bash shell, type 
-## *
-## *           export ALLOW_WGCNA_THREADS=4
-## *
-## *     before running R. Other operating systems or shells will
-## *     have a similar command to achieve the same aim.
-## *
-## ==========================================================================
-```
-
-```r
 
 data.directory <- system.file("extdata", package = "microbiome")
 
@@ -81,13 +41,13 @@ print(head(cc))
 ```
 
 ```
-##      X1                                  X2 Correlation  p.adj
-## 91  age Papillibacter cinnamivorans et rel.      0.4426 0.9672
-## 35  age       Clostridium cellulosi et rel.      0.4402 0.9672
-## 10  age   Anaerotruncus colihominis et rel.      0.4022 0.9672
-## 105 age         Ruminococcus bromii et rel.      0.4020 0.9672
-## 42  age         Clostridium ramosum et rel.     -0.3906 0.9672
-## 1   age                    Actinomycetaceae     -0.3814 0.9672
+##      X1                             X2 Correlation  p.adj
+## 30  age                   Burkholderia     -0.5499 0.7622
+## 117 age Sutterella wadsworthia et rel.     -0.4552 0.7622
+## 112 age                 Staphylococcus      0.4450 0.7622
+## 110 age                       Serratia      0.4093 0.7622
+## 101 age              Propionibacterium      0.4067 0.7622
+## 1   age               Actinomycetaceae      0.4009 0.7622
 ```
 
 
