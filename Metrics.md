@@ -41,13 +41,13 @@ print(head(cc))
 ```
 
 ```
-##     X1                             X2 Correlation  p.adj
-## 67 age                        Gemella     -0.5174 0.7978
-## 69 age                    Haemophilus     -0.4716 0.7978
-## 55 age Enterobacter aerogenes et rel.     -0.4636 0.7978
-## 56 age                   Enterococcus     -0.4573 0.7978
-## 2  age                     Aerococcus     -0.4371 0.7978
-## 34 age                     Clostridia     -0.4246 0.7978
+##     X1                               X2 Correlation  p.adj
+## 75 age    Lactobacillus gasseri et rel.     -0.4651 0.9847
+## 77 age Lactobacillus salivarius et rel.     -0.4395 0.9847
+## 76 age  Lactobacillus plantarum et rel.     -0.4321 0.9847
+## 35 age    Clostridium cellulosi et rel.     -0.4303 0.9847
+## 63 age      Eubacterium siraeum et rel.     -0.3785 0.9847
+## 1  age                 Actinomycetaceae     -0.3621 0.9847
 ```
 
 
