@@ -41,13 +41,13 @@ print(head(cc))
 ```
 
 ```
-##     X1                               X2 Correlation  p.adj
-## 25 age                  Bifidobacterium     -0.5749 0.9863
-## 59 age Eubacterium cylindroides et rel.      0.4892 0.9863
-## 19 age       Bacteroides ovatus et rel.      0.4126 0.9863
-## 20 age     Bacteroides plebeius et rel.      0.3857 0.9863
-## 6  age               Allistipes et rel.      0.3839 0.9863
-## 78 age                      Lactococcus      0.3745 0.9863
+##      X1                                X2 Correlation  p.adj
+## 124 age       Uncultured Selenomonadaceae     -0.4809 0.9734
+## 113 age       Streptococcus bovis et rel.     -0.4733 0.9734
+## 114 age Streptococcus intermedius et rel.     -0.4686 0.9734
+## 115 age       Streptococcus mitis et rel.     -0.4379 0.9734
+## 51  age             Desulfovibrio et rel.      0.3978 0.9734
+## 121 age        Uncultured Clostridiales I      0.3827 0.9734
 ```
 
 
