@@ -6,46 +6,6 @@ Examples with simulated data. See [read.profiling](reading) to use your own data
 
 ```r
 library(microbiome, quietly = TRUE)
-```
-
-```
-##      Package    LibPath                                        Item      
-## [1,] "affydata" "/home/lei/R/x86_64-pc-linux-gnu-library/2.15" "Dilution"
-##      Title                        
-## [1,] "AffyBatch instance Dilution"
-```
-
-```
-## ==========================================================================
-## *
-## *  Package WGCNA 1.26 loaded.
-## *
-## *    Important note: It appears that your system supports multi-threading,
-## *    but it is not enabled within WGCNA in R. 
-## *    To allow multi-threading within WGCNA with all available cores, use 
-## *
-## *          allowWGCNAThreads()
-## *
-## *    within R. Use disableWGCNAThreads() to disable threading if necessary.
-## *    Alternatively, set the following environment variable on your system:
-## *
-## *          ALLOW_WGCNA_THREADS=<number_of_processors>
-## *
-## *    for example 
-## *
-## *          ALLOW_WGCNA_THREADS=12
-## *
-## *    To set the environment variable in linux bash shell, type 
-## *
-## *           export ALLOW_WGCNA_THREADS=12
-## *
-## *     before running R. Other operating systems or shells will
-## *     have a similar command to achieve the same aim.
-## *
-## ==========================================================================
-```
-
-```r
 
 data.directory <- system.file("extdata", package = "microbiome")
 
@@ -75,19 +35,19 @@ metadata.simulated <- data.frame(list(sampleID = colnames(genus.matrix.log10.sim
 
 # Calculate correlations between metadata and profiling data
 cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode = "table", 
-    p.adj.method = "BH")
+    p.adj.method = "BY")
 
 print(head(cc))
 ```
 
 ```
-##      X1                                    X2 Correlation  p.adj
-## 115 age           Streptococcus mitis et rel.     -0.4333 0.7272
-## 96  age Phascolarctobacterium faecium et rel.      0.4220 0.7272
-## 75  age         Lactobacillus gasseri et rel.     -0.4192 0.7272
-## 67  age                               Gemella     -0.4118 0.7272
-## 114 age     Streptococcus intermedius et rel.     -0.4094 0.7272
-## 127 age                     Weissella et rel.     -0.4000 0.7272
+##      X1                               X2 Correlation p.adj
+## 8   age                     Anaerofustis      0.5765     1
+## 41  age Clostridium orbiscindens et rel.      0.5138     1
+## 129 age                 Xanthomonadaceae      0.4771     1
+## 39  age       Clostridium leptum et rel.      0.4563     1
+## 30  age                     Burkholderia      0.4343     1
+## 72  age     Lachnobacillus bovis et rel.      0.4201     1
 ```
 
 

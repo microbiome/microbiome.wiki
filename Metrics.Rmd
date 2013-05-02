@@ -36,7 +36,7 @@ metadata.simulated <- data.frame(list(
 
 # Calculate correlations between metadata and profiling data
 cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), 
-      			mode = "table", p.adj.method = "BH")
+      			mode = "table", p.adj.method = "BY")
 
 print(head(cc))
 ```
