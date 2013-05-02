@@ -34,22 +34,23 @@ metadata.simulated <- data.frame(list(sampleID = colnames(genus.matrix.log10.sim
         "Beverages", "Carrots"), N, replace = TRUE)))
 
 # Calculate correlations between metadata and profiling data
-cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode = "table")
+cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode = "table", 
+    p.adj.method = "BH")
 
 print(head(cc))
 ```
 
 ```
-##      X1                              X2 Correlation  p.adj
-## 63  age     Eubacterium siraeum et rel.     -0.3915 0.9963
-## 76  age Lactobacillus plantarum et rel.     -0.3704 0.9963
-## 120 age        Uncultured Chroococcales     -0.3606 0.9963
-## 129 age                Xanthomonadaceae     -0.3466 0.9963
-## 124 age     Uncultured Selenomonadaceae     -0.3241 0.9963
-## 75  age   Lactobacillus gasseri et rel.     -0.3241 0.9963
+##     X1                               X2 Correlation  p.adj
+## 25 age                  Bifidobacterium     -0.5749 0.9863
+## 59 age Eubacterium cylindroides et rel.      0.4892 0.9863
+## 19 age       Bacteroides ovatus et rel.      0.4126 0.9863
+## 20 age     Bacteroides plebeius et rel.      0.3857 0.9863
+## 6  age               Allistipes et rel.      0.3839 0.9863
+## 78 age                      Lactococcus      0.3745 0.9863
 ```
 
-cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode = "table", verbose = T)
+
 
 
 Matrix mode plus visualization for the similarity matrix:  
