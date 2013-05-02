@@ -87,18 +87,12 @@ p <- microbiome::correlation.heatmap(correlation.table, "X1", "X2", fill = "Corr
     star = "p.adj", p.adj.threshold = 0.05)
 ```
 
-```
-## Error: unused argument(s) (p.adj.threshold = 0.05)
-```
-
 
 ```r
 print(p)
 ```
 
-```
-## Error: object 'p' not found
-```
+![plot of chunk heatmap-example-stars3](figure/heatmap-example-stars3.png) 
 
 
 
