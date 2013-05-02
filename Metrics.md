@@ -40,13 +40,13 @@ print(head(cc))
 ```
 
 ```
-##      X1                                X2 Correlation   p.adj
-## 101 age                 Propionibacterium     -0.7058 0.03981
-## 16  age                          Bacillus     -0.6854 0.03981
-## 83  age                    Micrococcaceae     -0.6536 0.04764
-## 70  age                      Helicobacter     -0.6423 0.04764
-## 76  age   Lactobacillus plantarum et rel.     -0.6360 0.04764
-## 95  age Peptostreptococcus micros et rel.     -0.6173 0.04764
+##      X1                              X2 Correlation  p.adj
+## 63  age     Eubacterium siraeum et rel.     -0.3915 0.9963
+## 76  age Lactobacillus plantarum et rel.     -0.3704 0.9963
+## 120 age        Uncultured Chroococcales     -0.3606 0.9963
+## 129 age                Xanthomonadaceae     -0.3466 0.9963
+## 124 age     Uncultured Selenomonadaceae     -0.3241 0.9963
+## 75  age   Lactobacillus gasseri et rel.     -0.3241 0.9963
 ```
 
 cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode = "table", verbose = T)
