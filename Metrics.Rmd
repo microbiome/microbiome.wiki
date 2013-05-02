@@ -40,6 +40,7 @@ cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated),
 
 print(head(cc))
 ```
+cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode = "table", verbose = T)
 
 
 Matrix mode plus visualization for the similarity matrix:  

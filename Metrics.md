@@ -40,15 +40,16 @@ print(head(cc))
 ```
 
 ```
-##      X1                                   X2 Correlation qvalue
-## 105 age          Ruminococcus bromii et rel.      0.4956  0.415
-## 106 age        Ruminococcus callidus et rel.      0.4528  0.415
-## 39  age           Clostridium leptum et rel.      0.4379  0.415
-## 11  age      Anaerovorax odorimutans et rel.      0.4191  0.415
-## 89  age Outgrouping clostridium cluster XIVa      0.4142  0.415
-## 101 age                    Propionibacterium      0.3977  0.415
+##      X1                                X2 Correlation   p.adj
+## 101 age                 Propionibacterium     -0.7058 0.03981
+## 16  age                          Bacillus     -0.6854 0.03981
+## 83  age                    Micrococcaceae     -0.6536 0.04764
+## 70  age                      Helicobacter     -0.6423 0.04764
+## 76  age   Lactobacillus plantarum et rel.     -0.6360 0.04764
+## 95  age Peptostreptococcus micros et rel.     -0.6173 0.04764
 ```
 
+cc <- cross.correlate(metadata.simulated, t(genus.matrix.log10.simulated), mode = "table", verbose = T)
 
 
 Matrix mode plus visualization for the similarity matrix:  
