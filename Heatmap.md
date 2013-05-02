@@ -54,11 +54,11 @@ Cross-correlate columns of two data sets. This will return correlations, raw p-v
 
 ```r
 correlations <- microbiome::cross.correlate(dat1, dat2, method = "bicor", mode = "matrix", 
-    n.signif = 1, qth = 0.05)
+    n.signif = 1, p.adjust.threshold = 0.05)
 ```
 
 ```
-## Error: unused argument(s) (qth = 0.05)
+## Error: unused argument(s) (p.adjust.threshold = 0.05)
 ```
 
 
