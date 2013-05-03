@@ -13,7 +13,7 @@ my.data <- oligo.matrix.nolog.simulated
 
 # This will return a samples x indices table with 
 # richness, evenness and diversity collected in one table
-diversity.table <- estimate.diversity(my.data, diversity.index = "shannon")  
+div.table <- estimate.diversity(my.data, diversity.index = "shannon")  
 
 # Estimate richness, evenness, and diversity separately
 di <- diversity(my.data, diversity.index = "shannon")
@@ -41,14 +41,14 @@ res <- diversity.boxplot(my.data, sample.groups, diversity.index = "shannon", yl
 # The function also returns the sample groups and diversity values 
 # used for the plot
 sample.groups <- res$sample.groups
-diversity.table <- res$diversity.table 
+div.table <- res$diversity.table 
 ```
 
 Writing diversity table into file:
 
 ```{r diversity-example4, warning=FALSE}
 output.dir <- "./"
-write.table(diversity.table,
+write.table(div.table,
 	file = paste(output.dir, "/DiversityTable.tab", sep=""), sep = "\t")
 ```
 
