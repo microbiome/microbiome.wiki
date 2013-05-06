@@ -68,12 +68,12 @@ head(correlation.table)
 
 ```
 ##              X1                               X2 Correlation    p.adj
-## 1219 TG.54.5..1      Ruminococcus.gnavus.et.rel.      0.7208 0.001514
-## 1205   TG.52.5.      Ruminococcus.gnavus.et.rel.      0.6996 0.002780
-## 1198   TG.50.4.      Ruminococcus.gnavus.et.rel.      0.6852 0.003310
-## 751   PC.40.7e.                     Helicobacter     -0.6838 0.003310
-## 565   PC.40.7e. Eubacterium.cylindroides.et.rel.     -0.6771 0.003310
-## 1218 TG.54.4..1      Ruminococcus.gnavus.et.rel.      0.6768 0.003310
+## 1219 TG.54.5..1      Ruminococcus.gnavus.et.rel.      0.7208 0.001510
+## 1205   TG.52.5.      Ruminococcus.gnavus.et.rel.      0.6996 0.002773
+## 1198   TG.50.4.      Ruminococcus.gnavus.et.rel.      0.6852 0.003301
+## 751   PC.40.7e.                     Helicobacter     -0.6838 0.003301
+## 565   PC.40.7e. Eubacterium.cylindroides.et.rel.     -0.6771 0.003301
+## 1218 TG.54.4..1      Ruminococcus.gnavus.et.rel.      0.6768 0.003301
 ```
 
 
@@ -135,4 +135,28 @@ print(p)
 ![plot of chunk heatmap-example-starsB](figure/heatmap-example-starsB.png) 
 
 
+### Heatmap with text
+
+For detailed information, might be handy to print the actual values on
+top of the heatmap:
+
+
+```r
+correlations <- microbiome::cross.correlate(dat1, dat2, method = "bicor", mode = "table", 
+    n.signif = 1, p.adj.threshold = 0.01, p.adj.method = "qvalue")
+
+df <- correlations
+df$X1 <- factor(df$X1)
+df$X2 <- factor(df$X2)
+p <- ggplot(df, aes(X1, X2, group = X2))
+p <- p + geom_tile(aes(fill = Correlation))
+p <- p + geom_text(aes(fill = df$Correlation, label = round(df$Correlation, 
+    1)))
+# p <- p + scale_fill_gradient(low = 'white', high = 'red')
+p <- p + scale_fill_gradientn("Correlation", breaks = seq(from = -1, to = 1, 
+    by = 0.1), colours = c("blue", "white", "red"), limits = c(-1, 1))
+p <- p + theme(axis.text.x = element_text(angle = 60, vjust = 0.5)) + xlab("") + 
+    ylab("")
+print(p)
+```
 
