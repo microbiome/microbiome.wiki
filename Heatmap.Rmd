@@ -116,6 +116,7 @@ correlations <- microbiome::cross.correlate(dat1, dat2,
 					    p.adj.threshold = 0.01, 
 					    p.adj.method = "qvalue")
 
+theme_set(theme_bw(20))
 df <- correlations
 df$X1 <- factor(df$X1)
 df$X2 <- factor(df$X2)
