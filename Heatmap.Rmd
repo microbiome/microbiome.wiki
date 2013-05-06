@@ -108,7 +108,7 @@ print(p)
 For detailed information, might be handy to print the actual values on
 top of the heatmap:
 
-```{r heatmap-example-text, message=FALSE, warning=FALSE, fig.width=10, fig.height=5}
+```{r heatmap-example-text, message=FALSE, warning=FALSE, fig.width=15, fig.height=10}
 correlations <- microbiome::cross.correlate(dat1, dat2, 
 	     				    method = "bicor", 
 					    mode = "table", 
