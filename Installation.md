@@ -18,7 +18,7 @@ Open R. Then Install dependencies from the Tools panel, or run the following com
 source("http://www.bioconductor.org/biocLite.R")
 biocLite(c("affy", "devtools", "DBI", "ggplot2", "MASS", "methods", "minet", 
     "mixOmics", "multicore", "plyr", "qvalue", "reshape2", "RPA", "svDialogs", 
-    "vegan", "WGCNA", "preprocessCore", "RMySQL", "tcltk", "ggplot2", "qvalue"))
+    "vegan", "WGCNA", "preprocessCore", "RMySQL", "tcltk"))
 ```
 
 ```
