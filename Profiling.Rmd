@@ -15,7 +15,8 @@ through preprocessing by asking to specify the projects, samples, and
 preprocessing parameters.
 
 ```{r prof, message=FALSE, warning=FALSE, eval=FALSE}
-# Update HITChipDB package library(devtools)
+# Update HITChipDB package 
+library(devtools)
 install_github(repo = "HITChipDB", username = "microbiome")
 
 # Load the package

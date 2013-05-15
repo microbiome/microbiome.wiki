@@ -16,7 +16,8 @@ preprocessing parameters.
 
 
 ```r
-# Update HITChipDB package library(devtools)
+# Update HITChipDB package
+library(devtools)
 install_github(repo = "HITChipDB", username = "microbiome")
 
 # Load the package
