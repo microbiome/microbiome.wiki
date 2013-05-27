@@ -41,13 +41,13 @@ print(head(cc))
 ```
 
 ```
-##      X1                               X2 Correlation p.adj
-## 8   age                     Anaerofustis      0.5765     1
-## 41  age Clostridium orbiscindens et rel.      0.5138     1
-## 129 age                 Xanthomonadaceae      0.4771     1
-## 39  age       Clostridium leptum et rel.      0.4563     1
-## 30  age                     Burkholderia      0.4343     1
-## 72  age     Lachnobacillus bovis et rel.      0.4201     1
+##      X1                             X2 Correlation p.adj
+## 110 age                       Serratia     -0.4120     1
+## 29  age       Bulleidia moorei et rel.      0.3878     1
+## 49  age   Coprococcus eutactus et rel.     -0.3622     1
+## 45  age  Clostridium symbiosum et rel.      0.3530     1
+## 117 age Sutterella wadsworthia et rel.      0.3158     1
+## 63  age    Eubacterium siraeum et rel.     -0.3070     1
 ```
 
 

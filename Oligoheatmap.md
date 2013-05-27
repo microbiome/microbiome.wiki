@@ -13,12 +13,7 @@ oligo.matrix.log10.simulated <- read.profiling(level = "oligo", data.dir = data.
 ```
 
 ```
-## Reading
-## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/oligoprofile.tab
-```
-
-```
-## Logarithmizing the data
+## Error: could not find function "read.profiling"
 ```
 
 ```r
@@ -28,8 +23,7 @@ phylogeny.info <- GetPhylogeny("HITChip")
 ```
 
 ```
-## Reading
-## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/phylogeny.full.tab
+## Error: could not find function "GetPhylogeny"
 ```
 
 ```r
@@ -37,7 +31,7 @@ phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.direc
 ```
 
 ```
-## Reading Oligoheatmap.Rmd
+## Error: could not find function "read.profiling"
 ```
 
 

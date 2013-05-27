@@ -15,3 +15,4 @@ Run the following commands in R to get the latest version:
 install_github(repo = "HITChipDB", username = "microbiome")
 library(HITChipDB)
 </pre></code>
+

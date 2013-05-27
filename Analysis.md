@@ -1,7 +1,13 @@
 # Overview of H/M/PITChip analysis
 
+The [preprocessed data files](profiling) are stored into the output
+directory which you specified during preprocessing. Copy the output
+files on USB stick and analyse them further on any computer using R
+with the [read.profiling](reading) function using the tools listed
+below. 
+
 Analysis of the H/M/PITChip data includes the following steps. 
-Dedicated routines and example code are provided for each task:
+
  1. [Install the package](installation)
  1. [Extract and preprocess data from the MySQL database into a specified output directory](profiling)
  1. [Read preprocessed data from the specified output directory](reading)
@@ -10,10 +16,8 @@ Dedicated routines and example code are provided for each task:
 
 # Analysis tools in R
 
-Ensure that you always [update to the latest version](update)! For
-full function documentation, see
-[manpages](http://microbiome.github.com/staticdocs/).  Kindly report
-any problems to [the admins](contact).
+Ensure that you always [update to the latest version](update)! Kindly
+report any problems to [the admins](contact).
 
 ### Analysis 
 [Clustering](clustering)  

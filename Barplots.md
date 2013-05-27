@@ -40,14 +40,42 @@ signal <- species.matrix.log.simulated[species, 1]
 # Higher-level taxonomic groups for the species
 l2 <- droplevels(levelmap(species, level.from = "species", level.to = "L2", 
     phylogeny.info = phylogeny.info)$L2)
+```
+
+```
+## Error: $ operator is invalid for atomic vectors
+```
+
+```r
 l1 <- droplevels(levelmap(species, level.from = "species", level.to = "L1", 
     phylogeny.info = phylogeny.info)$L1)
+```
+
+```
+## Error: $ operator is invalid for atomic vectors
+```
+
+```r
 
 # Collect all into a data.frame
 df <- list()
 df$species <- species
 df$L2 <- l2
+```
+
+```
+## Error: object 'l2' not found
+```
+
+```r
 df$L1 <- l1
+```
+
+```
+## Error: object 'l1' not found
+```
+
+```r
 df$signal <- signal
 df <- data.frame(df)
 
@@ -76,5 +104,7 @@ p <- p + theme(panel.border = element_rect())
 print(p)
 ```
 
-![plot of chunk barplot-example2](figure/barplot-example2.png) 
+```
+## Error: object 'L2' not found
+```
 
