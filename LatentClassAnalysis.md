@@ -78,9 +78,9 @@ sessionInfo()
 ##  [8] datasets  methods   base     
 ## 
 ## other attached packages:
-##  [1] netresponse_1.13.07 Rgraphviz_2.2.1     RColorBrewer_1.0-5 
-##  [4] mclust_4.1          graph_1.36.2        dmt_0.8.10         
-##  [7] Matrix_1.0-12       mvtnorm_0.9-9994    microbiome_0.4.17  
+##  [1] netresponse_1.13.07 Rgraphviz_2.2.1     mclust_4.1         
+##  [4] graph_1.36.2        dmt_0.8.10          Matrix_1.0-12      
+##  [7] mvtnorm_0.9-9994    RColorBrewer_1.0-5  microbiome_0.4.17  
 ## [10] WGCNA_1.27-1        doParallel_1.0.1    iterators_1.0.6    
 ## [13] foreach_1.4.0       reshape_0.8.4       cluster_1.14.4     
 ## [16] Hmisc_3.10-1.1      survival_2.37-4     flashClust_1.01-2  

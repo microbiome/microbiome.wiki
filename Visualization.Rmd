@@ -1,5 +1,6 @@
 ### Clustering
 
+[Density](density)  
 [Hierarchical clustering](clustering)  
 [Heatmaps](heatmap)  
 [Interactive motionchart](motionchart)  

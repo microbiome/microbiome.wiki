@@ -41,13 +41,13 @@ print(head(cc))
 ```
 
 ```
-##      X1                             X2 Correlation p.adj
-## 110 age                       Serratia     -0.4120     1
-## 29  age       Bulleidia moorei et rel.      0.3878     1
-## 49  age   Coprococcus eutactus et rel.     -0.3622     1
-## 45  age  Clostridium symbiosum et rel.      0.3530     1
-## 117 age Sutterella wadsworthia et rel.      0.3158     1
-## 63  age    Eubacterium siraeum et rel.     -0.3070     1
+##      X1                                 X2 Correlation p.adj
+## 81  age       Megasphaera elsdenii et rel.      0.6073     1
+## 48  age Coprobacillus catenaformis et rel.      0.5917     1
+## 124 age        Uncultured Selenomonadaceae      0.4919     1
+## 17  age       Bacteroides fragilis et rel.     -0.4405     1
+## 101 age                  Propionibacterium      0.3777     1
+## 105 age        Ruminococcus bromii et rel.     -0.3654     1
 ```
 
 

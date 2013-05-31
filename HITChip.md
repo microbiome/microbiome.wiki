@@ -31,23 +31,3 @@ params <- run.profiling.script(dbuser = "root", dbpwd = "array", dbname = "Phylo
 
 This prompts you through profiling options described in [full instructions](protocol).
 
-
-## Downstream data analysis
-
-The preprocessed data files are stored into the output directory which
-you specified during preprocessing.
-
-You can then copy the output files on USB stick and analyse them
-further on any computer using R with the [read.profiling](reading)
-function and [analyse them further](analysis). You need to have the
-microbiome package [installed](installation) in R.
-
-If needed, you can reproduce and modify the
-L2-oligoprofileClustering.png (see [PlotPhylochipHeatmap](oligoheatmap))
-and hierarchical clustering (see [calculate.hclust](clustering))
-images generated during profiling.
-
-
-
-
-
