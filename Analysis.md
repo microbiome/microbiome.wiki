@@ -35,6 +35,10 @@ report any problems to [the admins](contact).
 [Barplots](barplots)  
 [Heatmaps](heatmap)  
 [Visualization](visualization)  
+[Density](density)  
+[Hierarchical clustering](clustering)  
+[Histograms, Clusters](LatentClassAnalysis)  
+[Interactive motionchart](motionchart)  
 
 ### Data preprocessing and I/O
 [Extract data from SQL database (profiling)](profiling)  
