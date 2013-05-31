@@ -41,13 +41,13 @@ print(head(cc))
 ```
 
 ```
-##      X1                                 X2 Correlation p.adj
-## 81  age       Megasphaera elsdenii et rel.      0.6073     1
-## 48  age Coprobacillus catenaformis et rel.      0.5917     1
-## 124 age        Uncultured Selenomonadaceae      0.4919     1
-## 17  age       Bacteroides fragilis et rel.     -0.4405     1
-## 101 age                  Propionibacterium      0.3777     1
-## 105 age        Ruminococcus bromii et rel.     -0.3654     1
+##      X1                               X2 Correlation p.adj
+## 75  age    Lactobacillus gasseri et rel.      0.5214     1
+## 127 age                Weissella et rel.      0.4771     1
+## 52  age                        Dialister      0.4627     1
+## 42  age      Clostridium ramosum et rel.      0.4610     1
+## 77  age Lactobacillus salivarius et rel.      0.4283     1
+## 109 age       Ruminococcus obeum et rel.      0.4123     1
 ```
 
 

@@ -75,9 +75,7 @@ p <- p + scale_colour_discrete(name = "Subject")
 print(p)
 ```
 
-```
-## Error: object 'subject' not found
-```
+![plot of chunk density](figure/density.png) 
 
 
 

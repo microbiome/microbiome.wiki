@@ -97,31 +97,34 @@ sessionInfo()
 ## [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 ## 
 ## attached base packages:
-## [1] splines   parallel  stats     graphics  grDevices utils     datasets 
-## [8] methods   base     
+##  [1] grid      splines   parallel  stats     graphics  grDevices utils    
+##  [8] datasets  methods   base     
 ## 
 ## other attached packages:
-##  [1] RColorBrewer_1.0-5  microbiome_0.4.17   WGCNA_1.27-1       
-##  [4] doParallel_1.0.1    iterators_1.0.6     foreach_1.4.0      
-##  [7] reshape_0.8.4       cluster_1.14.4      Hmisc_3.10-1.1     
-## [10] survival_2.37-4     flashClust_1.01-2   dynamicTreeCut_1.21
-## [13] impute_1.32.0       vegan_2.0-7         permute_0.7-0      
-## [16] svDialogs_0.9-54    svGUI_0.9-54        RPA_1.15.38        
-## [19] affydata_1.11.17    affy_1.36.1         Biobase_2.18.0     
-## [22] BiocGenerics_0.4.0  reshape2_1.2.2      qvalue_1.32.0      
-## [25] plyr_1.8            mixOmics_4.1-4      pheatmap_0.7.4     
-## [28] lattice_0.20-15     rgl_0.93.935        igraph0_0.5.7      
-## [31] minet_3.12.0        infotheo_1.1.1      MASS_7.3-23        
-## [34] ggplot2_0.9.3.1     fastcluster_1.1.9   knitr_1.2          
+##  [1] googleVis_0.4.2     netresponse_1.13.07 Rgraphviz_2.2.1    
+##  [4] RColorBrewer_1.0-5  mclust_4.1          graph_1.36.2       
+##  [7] dmt_0.8.10          Matrix_1.0-12       mvtnorm_0.9-9994   
+## [10] microbiome_0.4.18   WGCNA_1.27-1        doParallel_1.0.1   
+## [13] iterators_1.0.6     foreach_1.4.0       reshape_0.8.4      
+## [16] cluster_1.14.4      Hmisc_3.10-1.1      survival_2.37-4    
+## [19] flashClust_1.01-2   dynamicTreeCut_1.21 impute_1.32.0      
+## [22] vegan_2.0-7         permute_0.7-0       svDialogs_0.9-54   
+## [25] svGUI_0.9-54        RPA_1.15.38         affydata_1.11.17   
+## [28] affy_1.36.1         Biobase_2.18.0      BiocGenerics_0.4.0 
+## [31] reshape2_1.2.2      qvalue_1.32.0       plyr_1.8           
+## [34] mixOmics_4.1-4      pheatmap_0.7.4      lattice_0.20-15    
+## [37] rgl_0.93.935        igraph0_0.5.7       minet_3.12.0       
+## [40] infotheo_1.1.1      MASS_7.3-23         ggplot2_0.9.3.1    
+## [43] fastcluster_1.1.9   knitr_1.2          
 ## 
 ## loaded via a namespace (and not attached):
 ##  [1] affyio_1.26.0         BiocInstaller_1.8.3   codetools_0.2-8      
 ##  [4] colorspace_1.2-2      dichromat_2.0-0       digest_0.6.3         
-##  [7] evaluate_0.4.3        formatR_0.7           grid_2.15.3          
-## [10] gtable_0.1.2          labeling_0.1          munsell_0.4          
-## [13] preprocessCore_1.20.0 proto_0.3-10          scales_0.2.3         
-## [16] stringr_0.6.2         tcltk_2.15.3          tools_2.15.3         
-## [19] zlibbioc_1.4.0
+##  [7] evaluate_0.4.3        formatR_0.7           gtable_0.1.2         
+## [10] labeling_0.1          munsell_0.4           preprocessCore_1.20.0
+## [13] proto_0.3-10          RJSONIO_1.0-3         scales_0.2.3         
+## [16] stats4_2.15.3         stringr_0.6.2         tcltk_2.15.3         
+## [19] tools_2.15.3          zlibbioc_1.4.0
 ```
 
 
