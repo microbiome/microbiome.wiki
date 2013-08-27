@@ -14,6 +14,7 @@ fs <- sample(list.files(pattern = ".Rmd$"))
 #fs <- c("RPAtest.Rmd")
 #fs <- c("Stability.Rmd")
 #fs <- "Diversity.Rmd"
+fs <- "RDA.Rmd"
 
 for (f in setdiff(fs, "Installation.Rmd")) { 
     print(f)
