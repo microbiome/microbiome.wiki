@@ -1,4 +1,4 @@
-## RDA analysis and visualization. 
+### RDA analysis and visualization. 
 
 
 Load the package and example data:
@@ -16,7 +16,9 @@ annot <- peerj32$meta
 ```
 
 
-Run standard RDA for microbiota profiles versus timepoint:
+### Standard RDA 
+
+Run standard RDA for microbiota profiles versus timepoint
 
 
 ```r
@@ -32,12 +34,12 @@ permutest(rdatest)  # RDA Significance test
 ## Call: rda(formula = l2 ~ annot$time)
 ## Permutation test for all constrained eigenvalues
 ## Pseudo-F:	 0.2651 (with 1, 42 Degrees of Freedom)
-## Significance:	 1 
+## Significance:	 0.99 
 ## Based on 99 permutations under reduced model.
 ```
 
 
-Additionally control for subject effect (subject is a confounding variable):
+### Controlling for confounding variables
 
 
 ```r
@@ -52,7 +54,7 @@ permutest(rdatest)  # RDA significance test
 ## Call: rda(formula = l2 ~ annot$time + Condition(annot$subject))
 ## Permutation test for all constrained eigenvalues
 ## Pseudo-F:	 0.9226 (with 1, 21 Degrees of Freedom)
-## Significance:	 0.43 
+## Significance:	 0.42 
 ## Based on 99 permutations under reduced model.
 ```
 
@@ -64,20 +66,13 @@ permutest(rdatest)  # RDA significance test
 
 
 
-RDA visualization:
+### RDA visualization
 
 
 ```r
 plot(rdatest, choices = c(1, 2), type = "points", pch = 15, scaling = 3, cex = 0.7, 
     col = annot$time)
-points(rdatest, choices = c(1, 2), , pch = 15, scaling = 3, cex = 0.7, col = diet)
-```
-
-```
-## Error: object 'diet' not found
-```
-
-```r
+points(rdatest, choices = c(1, 2), , pch = 15, scaling = 3, cex = 0.7, col = annot$time)
 pl <- ordihull(rdatest, diet, scaling = 3, label = TRUE)
 ```
 

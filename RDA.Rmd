@@ -1,4 +1,4 @@
-## RDA analysis and visualization. 
+### RDA analysis and visualization. 
 
 
 Load the package and example data:
@@ -14,7 +14,9 @@ l2 <- peerj32$microbes
 annot <- peerj32$meta
 ```
 
-Run standard RDA for microbiota profiles versus timepoint:
+### Standard RDA 
+
+Run standard RDA for microbiota profiles versus timepoint
 
 ```{r rda2, warning=FALSE, message=FALSE, fig.width=8, fig.height=8}
 library(vegan)
@@ -22,7 +24,7 @@ rdatest<-rda(l2~annot$time) # Run RDA
 permutest(rdatest) # RDA Significance test
 ```
 
-Additionally control for subject effect (subject is a confounding variable):
+### Controlling for confounding variables
 
 ```{r rda3, warning=FALSE, message=FALSE, fig.width=8, fig.height=8}
 rdatest<-rda(l2~annot$time + Condition(annot$subject)) 
@@ -33,11 +35,11 @@ permutest(rdatest) # RDA significance test
 ```
 
 
-RDA visualization:
+### RDA visualization
 
 ```{r rda4, warning=FALSE, message=FALSE, fig.width=8, fig.height=8}
 plot(rdatest, choices=c(1,2), type="points", pch=15, scaling=3, cex=0.7, col=annot$time)
-points(rdatest, choices=c(1,2), ,pch=15, scaling=3, cex=0.7, col=diet)
+points(rdatest, choices=c(1,2), ,pch=15, scaling=3, cex=0.7, col=annot$time)
 pl <- ordihull(rdatest, diet, scaling = 3, label = TRUE)
 title("RDA with control for subject effect")
 ```
