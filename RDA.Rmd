@@ -39,8 +39,8 @@ permutest(rdatest) # RDA significance test
 
 ```{r rda4, warning=FALSE, message=FALSE, fig.width=8, fig.height=8}
 plot(rdatest, choices=c(1,2), type="points", pch=15, scaling=3, cex=0.7, col=annot$time)
-points(rdatest, choices=c(1,2), ,pch=15, scaling=3, cex=0.7, col=annot$time)
-pl <- ordihull(rdatest, diet, scaling = 3, label = TRUE)
+points(rdatest, choices=c(1,2), pch=15, scaling=3, cex=0.7, col=annot$time)
+pl <- ordihull(rdatest, annot$time, scaling = 3, label = TRUE)
 title("RDA with control for subject effect")
 ```
 

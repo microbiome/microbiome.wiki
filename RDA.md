@@ -34,7 +34,7 @@ permutest(rdatest)  # RDA Significance test
 ## Call: rda(formula = l2 ~ annot$time)
 ## Permutation test for all constrained eigenvalues
 ## Pseudo-F:	 0.2651 (with 1, 42 Degrees of Freedom)
-## Significance:	 0.99 
+## Significance:	 1 
 ## Based on 99 permutations under reduced model.
 ```
 
@@ -54,7 +54,7 @@ permutest(rdatest)  # RDA significance test
 ## Call: rda(formula = l2 ~ annot$time + Condition(annot$subject))
 ## Permutation test for all constrained eigenvalues
 ## Pseudo-F:	 0.9226 (with 1, 21 Degrees of Freedom)
-## Significance:	 0.42 
+## Significance:	 0.5 
 ## Based on 99 permutations under reduced model.
 ```
 
@@ -72,15 +72,8 @@ permutest(rdatest)  # RDA significance test
 ```r
 plot(rdatest, choices = c(1, 2), type = "points", pch = 15, scaling = 3, cex = 0.7, 
     col = annot$time)
-points(rdatest, choices = c(1, 2), , pch = 15, scaling = 3, cex = 0.7, col = annot$time)
-pl <- ordihull(rdatest, diet, scaling = 3, label = TRUE)
-```
-
-```
-## Error: object 'diet' not found
-```
-
-```r
+points(rdatest, choices = c(1, 2), pch = 15, scaling = 3, cex = 0.7, col = annot$time)
+pl <- ordihull(rdatest, annot$time, scaling = 3, label = TRUE)
 title("RDA with control for subject effect")
 ```
 
