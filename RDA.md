@@ -6,46 +6,6 @@ Load the package and example data:
 
 ```r
 library(microbiome, quietly = TRUE)
-```
-
-```
-##      Package    LibPath                                        Item      
-## [1,] "affydata" "/home/lei/R/x86_64-pc-linux-gnu-library/2.15" "Dilution"
-##      Title                        
-## [1,] "AffyBatch instance Dilution"
-```
-
-```
-## ==========================================================================
-## *
-## *  Package WGCNA 1.27.1 loaded.
-## *
-## *    Important note: It appears that your system supports multi-threading,
-## *    but it is not enabled within WGCNA in R. 
-## *    To allow multi-threading within WGCNA with all available cores, use 
-## *
-## *          allowWGCNAThreads()
-## *
-## *    within R. Use disableWGCNAThreads() to disable threading if necessary.
-## *    Alternatively, set the following environment variable on your system:
-## *
-## *          ALLOW_WGCNA_THREADS=<number_of_processors>
-## *
-## *    for example 
-## *
-## *          ALLOW_WGCNA_THREADS=12
-## *
-## *    To set the environment variable in linux bash shell, type 
-## *
-## *           export ALLOW_WGCNA_THREADS=12
-## *
-## *     before running R. Other operating systems or shells will
-## *     have a similar command to achieve the same aim.
-## *
-## ==========================================================================
-```
-
-```r
 data(peerj32)  # From https://peerj.com/articles/32/
 
 # Microbiota profiling data (44 samples x 130 bacteria)
@@ -94,7 +54,7 @@ permutest(rdatest)  # RDA significance test
 ## Call: rda(formula = l2 ~ annot$time + Condition(annot$subject))
 ## Permutation test for all constrained eigenvalues
 ## Pseudo-F:	 0.9226 (with 1, 21 Degrees of Freedom)
-## Significance:	 0.53 
+## Significance:	 0.48 
 ## Based on 99 permutations under reduced model.
 ```
 
