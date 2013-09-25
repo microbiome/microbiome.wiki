@@ -50,14 +50,11 @@ title("RDA with control for subject effect")
 Calculate Bagged RDA and visualize the results:
 
 ```{r rda5, warning=FALSE, message=FALSE, fig.width=8, fig.height=8}
-# Example data
-library(microbiome)
-data(peerj32)
-x <- t(peerj32$microbes)
-y <- factor(peerj32$meta$time); names(y) <- rownames(peerj32$meta)
+# Modify the group vector into a facor as required by Bagged RDA
+y <- factor(annot$time); names(y) <- rownames(annot)
 
 # Bagged RDA
-Bag.res <- Bagged.RDA.Feature.Selection(x, y, sig.thresh=0.05, nboot=100)
+Bag.res <- Bagged.RDA.Feature.Selection(t(l2), y, sig.thresh=0.05, nboot=100)
 
 # Visualize
 plot.bagged.RDA(Bag.res, y)
