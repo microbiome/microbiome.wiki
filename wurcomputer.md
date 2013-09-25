@@ -64,12 +64,12 @@ instructions](protocol).
 
 ### ChickChip (older chip)
 
-To extract PITChip data (older chip), give the command in R:
+To extract ChickChip data (older chip), give the command in R:
 
 
 ```r
 library(HITChipDB)
-params <- run.profiling.script(dbuser = "pit", dbpwd = "passu", dbname = "chickchipdb")
+params <- run.profiling.script(dbuser = "mit", dbpwd = "passu", dbname = "chickchipdb")
 ```
 
 
