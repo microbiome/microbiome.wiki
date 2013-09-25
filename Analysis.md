@@ -27,7 +27,7 @@ report any problems to [the admins](contact).
 [Functional Network Analysis](NetResponse)  
 [Latent Class Analysis](LatentClassAnalysis)  
 [Group-wise comparisons](comparisons)  
-[Phylogeny analysis](phylogeny) 
+[Phylogeny analysis](phylogeny)  
 [RDA](rda)  
 [Similarity/Dissimilarity matrices](metrics)  
 [Stability analysis](stability)  
