@@ -37,6 +37,19 @@ Visualize deviation of all bacteria from their population mean (smaller: blue; h
 set.seed(423542)
 proj <- microbiome::project.data(dat1[, sample(ncol(dat1), 10)], type = "PCA")
 
+# Produce the plot
+p <- density.plot(proj)
+
+# Visualize
+print(p)
+```
+
+### Same with ggplot2
+
+The above example gives a shortcut for the following:
+
+```{r density2, message=FALSE, warning=FALSE, fig.width=15, fig.height=8, fig.keep='last'}
+
 # Arrange projected data onto a data frame
 coms <- intersect(rownames(proj), rownames(meta))
 df <- as.data.frame(cbind(proj[coms,], meta[coms,]))
