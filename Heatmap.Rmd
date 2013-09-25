@@ -30,6 +30,10 @@ meta <- peerj32$meta
 #dat2 <- log10(read.csv(system.file("extdata/ProvasI-L2.tab", package = "microbiome"), sep = ";"))
 ```
 
+### Interactive correlation heatmap
+
+For interactive correlation heatmap, see <a href="http://roihu.info/temp/D3/">this example</a>.
+
 ### Two-way matrix heatmap
 
 Visualize deviation of all bacteria from their population mean (smaller: blue; higher: red):
