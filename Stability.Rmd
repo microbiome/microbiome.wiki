@@ -1,6 +1,6 @@
-### Stability analysis
+### Stability analysis within group of samples
 
-Calculate stability (average Pearson correlation) across samples in the given phylotypes vs. samples matrix:
+Calculate stability as the average correlation between samples and their mean for a given phylotypes vs. samples matrix:
 
 ```{r stability-example, message=FALSE}
 library(microbiome)
@@ -12,10 +12,21 @@ genus.matrix.log10.simulated <- read.profiling(level = "oligo",
 			                    data.dir = data.directory, 
 			     	      	       log10 = TRUE)  
 
-# Stability: average correlation between samples within the group
-# (excluding self-correlations)
+# Stability: 
 stability <- calculate.stability(genus.matrix.log10.simulated)$stability
 ```
+
+### Stability analysis in time
+
+Calculate correlations between time points 1 and 2 for each subject,
+then calculate stability as the average correlation of these
+subject-specific correlations. Done as above, but instead of one
+matrix, give two matrices as input. These are phylotypes vs. samples
+matrices and correspond to time points 1 and 2, respectively. The rows
+(phylotypes) and columns (subjects) should be in the same order in
+both matrices.
+
+
 
 ### Version information
 
