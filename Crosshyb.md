@@ -53,7 +53,9 @@ phylogeny.info <- GetPhylogeny("HITChip", "filtered")
 
 mytaxa <- levelmap("Dialister", level.from = "L2", level.to = "species", phylogeny.info = phylogeny.info)[[1]]
 res <- PlotCrosshyb(tax.level = "species", selected.taxa = mytaxa, rounding = 0, 
-    show.plot = FALSE, phylogeny.info = phylogeny.info)
+    phylogeny.info = phylogeny.info)
 ```
+
+![plot of chunk chyb2](figure/chyb2.png) 
 
 
