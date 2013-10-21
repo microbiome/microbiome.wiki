@@ -40,17 +40,8 @@ Investigate species-species cross-hybridization within the Dialister L2 group
 ```r
 library(microbiome, quietly = TRUE)
 
-mytaxa <- levelmap("Dialister", level.from = "L2", level.to = "species")[[1]]
-```
-
-```
-## Error: argument "phylogeny.info" is missing, with no default
-```
-
-```r
-
-res <- PlotCrosshyb(tax.level = "species", selected.taxa = mytaxa, rounding = 0, 
-    show.plot = FALSE)
+# Pick the phylogeny which was used to summarize probes to species level
+phylogeny.info <- GetPhylogeny("HITChip", "filtered")
 ```
 
 ```
@@ -58,8 +49,11 @@ res <- PlotCrosshyb(tax.level = "species", selected.taxa = mytaxa, rounding = 0,
 ## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/phylogeny.filtered.tab
 ```
 
-```
-## Error: object 'mytaxa' not found
+```r
+
+mytaxa <- levelmap("Dialister", level.from = "L2", level.to = "species", phylogeny.info = phylogeny.info)[[1]]
+res <- PlotCrosshyb(tax.level = "species", selected.taxa = mytaxa, rounding = 0, 
+    show.plot = FALSE, phylogeny.info = phylogeny.info)
 ```
 
 
