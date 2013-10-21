@@ -23,6 +23,7 @@ report any problems to [the admins](contact).
 [Clustering](clustering)  
 [Core microbiota](core)  
 [Correlation analysis](metrics)  
+[Cross-hybridization](crosshyb)  
 [Diversity analysis](diversity)  
 [Functional Network Analysis](NetResponse)  
 [Latent Class Analysis](LatentClassAnalysis)  
