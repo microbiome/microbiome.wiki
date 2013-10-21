@@ -38,8 +38,6 @@ Investigate species-species cross-hybridization within the Dialister L2 group
 
 
 ```r
-library(microbiome, quietly = TRUE)
-
 # Pick the phylogeny which was used to summarize probes to species level
 phylogeny.info <- GetPhylogeny("HITChip", "filtered")
 ```
@@ -51,11 +49,37 @@ phylogeny.info <- GetPhylogeny("HITChip", "filtered")
 
 ```r
 
+# Select species belonging to Dialister L2 group
 mytaxa <- levelmap("Dialister", level.from = "L2", level.to = "species", phylogeny.info = phylogeny.info)[[1]]
+
+# Check cross-hyb between Dialister species
 res <- PlotCrosshyb(tax.level = "species", selected.taxa = mytaxa, rounding = 0, 
     phylogeny.info = phylogeny.info)
 ```
 
 ![plot of chunk chyb2](figure/chyb2.png) 
+
+```r
+
+# Check the cross-hyb data as well
+head(res$data)
+```
+
+```
+##                                   Taxon1                 Taxon2 crosshyb
+## 1                      Dialister invisus      Dialister invisus     0.00
+## 2                 Dialister pneumosintes      Dialister invisus    20.00
+## 3 Uncultured bacterium clone Eldhufec089      Dialister invisus   100.00
+## 4 Uncultured bacterium clone Eldhufec093      Dialister invisus   100.00
+## 5              uncultured bacterium MG10      Dialister invisus     0.00
+## 6                      Dialister invisus Dialister pneumosintes    33.33
+##   labels
+## 1      0
+## 2     20
+## 3    100
+## 4    100
+## 5      0
+## 6     33
+```
 
 

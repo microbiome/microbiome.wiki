@@ -26,13 +26,17 @@ print(p)
 Investigate species-species cross-hybridization within the Dialister L2 group
 
 ```{r chyb2, warning=FALSE}
-library(microbiome, quietly = TRUE)
-
 # Pick the phylogeny which was used to summarize probes to species level
 phylogeny.info <- GetPhylogeny("HITChip", "filtered") 
 
+# Select species belonging to Dialister L2 group
 mytaxa <- levelmap("Dialister", level.from = "L2", level.to = "species", phylogeny.info = phylogeny.info)[[1]]
+
+# Check cross-hyb between Dialister species
 res <- PlotCrosshyb(tax.level = "species", selected.taxa = mytaxa, rounding = 0, phylogeny.info = phylogeny.info)
+
+# Check the cross-hyb data as well
+head(res$data)
     
 ```
 
