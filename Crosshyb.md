@@ -50,11 +50,16 @@ mytaxa <- levelmap("Dialister", level.from = "L2", level.to = "species")[[1]]
 ```r
 
 res <- PlotCrosshyb(tax.level = "species", selected.taxa = mytaxa, rounding = 0, 
-    show.plot = FALSE, phylogeny.info = phylogeny.info)
+    show.plot = FALSE)
 ```
 
 ```
-## Error: object 'phylogeny.info' not found
+## Reading
+## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/phylogeny.filtered.tab
+```
+
+```
+## Error: object 'mytaxa' not found
 ```
 
 
