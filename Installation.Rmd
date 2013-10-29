@@ -15,7 +15,7 @@ Open R. Then Install dependencies from the Tools panel, or run the following com
 
 ```{r installation, message=FALSE, warning=FALSE}
 source("http://www.bioconductor.org/biocLite.R")
-biocLite(c("ade4", "fastcluster", "devtools", "ggplot2","MASS","methods","minet","mixOmics", "plyr","qvalue","reshape2","RPA","svDialogs","vegan","WGCNA"))
+biocLite(c("ade4", "fastcluster", "gplots", "devtools", "ggplot2","MASS","methods","minet","mixOmics", "plyr","qvalue","reshape2","RPA","svDialogs","vegan","WGCNA"))
 ```		   
 
 If some of these installations fail, ensure from the tools panel that
