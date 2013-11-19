@@ -1,6 +1,6 @@
 ### Limma analysis
 
-A basic example of limma analysis with simulated random data. For more details, see [limma homepage](http://bioinf.wehi.edu.au/limma/)
+A basic example of limma analysis with simulated random data. For more details, see [limma homepage](http://bioinf.wehi.edu.au/limma/) and [limma User's guide](http://www.lcg.unam.mx/~lcollado/R/resources/limma-usersguide.pdf)
 
 
 ```r
@@ -50,28 +50,28 @@ topTable(fit, coef = coef.index)
 ```
 
 ```
-##                                    ID  logFC AveExpr     t P.Value
-## 55     Enterobacter aerogenes et rel. 0.1953   2.788 2.598 0.01733
-## 28   Bryantella formatexigens et rel. 0.3120   3.518 1.985 0.06124
-## 113       Streptococcus bovis et rel. 0.4631   3.775 1.841 0.08075
-## 108     Ruminococcus lactaris et rel. 0.4234   2.942 1.722 0.10081
-## 128                  Wissella et rel. 0.1162   1.758 1.718 0.10148
-## 36        Clostridium colinum et rel. 0.2633   2.887 1.653 0.11420
-## 115       Streptococcus mitis et rel. 0.3450   3.358 1.649 0.11493
-## 114 Streptococcus intermedius et rel. 0.1652   2.649 1.593 0.12715
-## 68                     Granulicatella 0.1358   1.796 1.516 0.14535
-## 33  Catenibacterium mitsuokai et rel. 0.1705   2.088 1.514 0.14604
+##                                     ID    logFC AveExpr      t P.Value
+## 41    Clostridium orbiscindens et rel.  0.31568   4.161  2.131 0.04588
+## 105        Ruminococcus bromii et rel.  0.52652   3.439  1.860 0.07796
+## 31      Butyrivibrio crossotus et rel.  0.29777   3.793  1.733 0.09872
+## 128                   Wissella et rel. -0.11619   1.758 -1.718 0.10155
+## 81        Megasphaera elsdenii et rel.  0.32029   2.620  1.657 0.11338
+## 112                     Staphylococcus -0.16803   2.034 -1.605 0.12439
+## 4                          Akkermansia  0.23527   3.339  1.549 0.13728
+## 88  Oscillospira guillermondii et rel.  0.43621   4.006  1.490 0.15198
+## 3                            Aeromonas -0.06240   1.694 -1.431 0.16802
+## 16                            Bacillus -0.06424   2.176 -1.369 0.18655
 ##     adj.P.Val      B
-## 55     0.9618 -3.316
-## 28     0.9618 -3.957
-## 113    0.9618 -4.095
-## 108    0.9618 -4.206
-## 128    0.9618 -4.209
-## 36     0.9618 -4.267
-## 115    0.9618 -4.270
-## 114    0.9618 -4.319
-## 68     0.9618 -4.384
-## 33     0.9618 -4.386
+## 41     0.9943 -3.810
+## 105    0.9943 -4.077
+## 31     0.9943 -4.195
+## 128    0.9943 -4.209
+## 81     0.9943 -4.263
+## 112    0.9943 -4.309
+## 4      0.9943 -4.357
+## 88     0.9943 -4.406
+## 3      0.9943 -4.453
+## 16     0.9943 -4.503
 ```
 
 ```r
