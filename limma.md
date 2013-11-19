@@ -28,22 +28,8 @@ hitchip.matrix <- l2.log.simulated
 g1 <- sample(colnames(hitchip.matrix), 10)
 g2 <- setdiff(colnames(hitchip.matrix), g1)
 # Modify hitchip matrix so that there are a few significant differences
-altered.taxa <- samples(rownames(hitchip.matrix), 10)
-```
-
-```
-## Error: unused argument(s) (10)
-```
-
-```r
+altered.taxa <- sample(rownames(hitchip.matrix), 10)
 hitchip.matrix[altered.taxa, g1] <- hitchip.matrix[altered.taxa, g1] + 2
-```
-
-```
-## Error: object 'altered.taxa' not found
-```
-
-```r
 
 # Compare the two groups with limma
 library(limma)
@@ -67,28 +53,28 @@ topTable(fit, coef = coef.index)
 ```
 
 ```
-##                                   ID   logFC AveExpr      t  P.Value
-## 29          Bulleidia moorei et rel.  0.1203   2.350  3.380 0.003034
-## 78                       Lactococcus  0.1375   2.178  2.214 0.038854
-## 81      Megasphaera elsdenii et rel.  0.4018   2.620  2.167 0.042708
-## 59  Eubacterium cylindroides et rel.  0.1954   2.499  1.857 0.078368
-## 33 Catenibacterium mitsuokai et rel.  0.1767   2.088  1.575 0.131231
-## 76   Lactobacillus plantarum et rel.  0.1210   2.964  1.557 0.135402
-## 41  Clostridium orbiscindens et rel.  0.2411   4.161  1.555 0.135999
-## 77  Lactobacillus salivarius et rel.  0.1105   2.160  1.405 0.175768
-## 11   Anaerovorax odorimutans et rel.  0.2182   3.046  1.400 0.177017
-## 34                        Clostridia -0.1102   3.192 -1.381 0.182924
-##    adj.P.Val      B
-## 29    0.3944 -2.090
-## 78    0.9403 -3.636
-## 81    0.9403 -3.693
-## 59    0.9403 -4.057
-## 33    0.9403 -4.358
-## 76    0.9403 -4.376
-## 41    0.9403 -4.378
-## 77    0.9403 -4.523
-## 11    0.9403 -4.527
-## 34    0.9403 -4.545
+##                                    ID  logFC AveExpr       t   P.Value
+## 103                       Pseudomonas -1.976   2.944 -44.706 2.666e-21
+## 51              Desulfovibrio et rel. -1.977   3.370 -43.009 5.676e-21
+## 76    Lactobacillus plantarum et rel. -2.047   3.964 -25.081 1.958e-16
+## 10  Anaerotruncus colihominis et rel. -1.955   4.041 -14.741 4.133e-12
+## 18   Bacteroides intestinalis et rel. -1.741   3.047 -12.045 1.515e-10
+## 125                       Veillonella -2.026   3.512 -10.818 9.663e-10
+## 28   Bryantella formatexigens et rel. -1.734   4.518 -10.756 1.066e-09
+## 81       Megasphaera elsdenii et rel. -2.031   3.620  -9.863 4.565e-09
+## 49       Coprococcus eutactus et rel. -2.070   4.869  -8.199 8.813e-08
+## 60         Eubacterium hallii et rel. -1.835   4.590  -6.339 3.700e-06
+##     adj.P.Val      B
+## 103 3.466e-19 39.043
+## 51  3.690e-19 38.279
+## 76  8.484e-15 27.558
+## 10  1.343e-10 17.207
+## 18  3.939e-09 13.457
+## 125 1.979e-08 11.530
+## 28  1.979e-08 11.428
+## 81  7.418e-08  9.916
+## 49  1.273e-06  6.846
+## 60  4.810e-05  2.990
 ```
 
 ```r
@@ -117,7 +103,16 @@ print(sort(pvalues.limma[pvalues.limma < 0.05]))
 ```
 
 ```
-## named numeric(0)
+##                       Pseudomonas             Desulfovibrio et rel. 
+##                         3.466e-19                         3.690e-19 
+##   Lactobacillus plantarum et rel. Anaerotruncus colihominis et rel. 
+##                         8.484e-15                         1.343e-10 
+##  Bacteroides intestinalis et rel.  Bryantella formatexigens et rel. 
+##                         3.939e-09                         1.979e-08 
+##                       Veillonella      Megasphaera elsdenii et rel. 
+##                         1.979e-08                         7.418e-08 
+##      Coprococcus eutactus et rel.        Eubacterium hallii et rel. 
+##                         1.273e-06                         4.810e-05
 ```
 
 

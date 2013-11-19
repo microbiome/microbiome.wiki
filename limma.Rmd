@@ -15,7 +15,7 @@ hitchip.matrix <- l2.log.simulated
 g1 <- sample(colnames(hitchip.matrix), 10)
 g2 <- setdiff(colnames(hitchip.matrix), g1)
 # Modify hitchip matrix so that there are a few significant differences
-altered.taxa <- samples(rownames(hitchip.matrix), 10)
+altered.taxa <- sample(rownames(hitchip.matrix), 10)
 hitchip.matrix[altered.taxa, g1] <- hitchip.matrix[altered.taxa, g1] + 2
 
 # Compare the two groups with limma
