@@ -1,6 +1,6 @@
 ### Limma analysis
 
-A basic example of limma analysis with simulated random data. For more details, see [limma homepage](http://bioinf.wehi.edu.au/limma/) and [limma User's guide](http://www.lcg.unam.mx/~lcollado/R/resources/limma-usersguide.pdf)
+A basic example of limma analysis with simulated random data. For more details, see [limma homepage](http://bioinf.wehi.edu.au/limma/) and [limma User's guide](http://www.lcg.unam.mx/~lcollado/R/resources/limma-usersguide.pdf). For discussion on why limma is preferred over t-test, see [this article](http://www.plosone.org/article/info:doi/10.1371/journal.pone.0012336).
 
 
 ```r
@@ -27,6 +27,23 @@ hitchip.matrix <- l2.log.simulated
 # Define two random groups for demonstration purpose
 g1 <- sample(colnames(hitchip.matrix), 10)
 g2 <- setdiff(colnames(hitchip.matrix), g1)
+# Modify hitchip matrix so that there are a few significant differences
+altered.taxa <- samples(rownames(hitchip.matrix), 10)
+```
+
+```
+## Error: unused argument(s) (10)
+```
+
+```r
+hitchip.matrix[altered.taxa, g1] <- hitchip.matrix[altered.taxa, g1] + 2
+```
+
+```
+## Error: object 'altered.taxa' not found
+```
+
+```r
 
 # Compare the two groups with limma
 library(limma)
@@ -50,28 +67,28 @@ topTable(fit, coef = coef.index)
 ```
 
 ```
-##                                     ID    logFC AveExpr      t P.Value
-## 41    Clostridium orbiscindens et rel.  0.31568   4.161  2.131 0.04588
-## 105        Ruminococcus bromii et rel.  0.52652   3.439  1.860 0.07796
-## 31      Butyrivibrio crossotus et rel.  0.29777   3.793  1.733 0.09872
-## 128                   Wissella et rel. -0.11619   1.758 -1.718 0.10155
-## 81        Megasphaera elsdenii et rel.  0.32029   2.620  1.657 0.11338
-## 112                     Staphylococcus -0.16803   2.034 -1.605 0.12439
-## 4                          Akkermansia  0.23527   3.339  1.549 0.13728
-## 88  Oscillospira guillermondii et rel.  0.43621   4.006  1.490 0.15198
-## 3                            Aeromonas -0.06240   1.694 -1.431 0.16802
-## 16                            Bacillus -0.06424   2.176 -1.369 0.18655
-##     adj.P.Val      B
-## 41     0.9943 -3.810
-## 105    0.9943 -4.077
-## 31     0.9943 -4.195
-## 128    0.9943 -4.209
-## 81     0.9943 -4.263
-## 112    0.9943 -4.309
-## 4      0.9943 -4.357
-## 88     0.9943 -4.406
-## 3      0.9943 -4.453
-## 16     0.9943 -4.503
+##                                   ID   logFC AveExpr      t  P.Value
+## 29          Bulleidia moorei et rel.  0.1203   2.350  3.380 0.003034
+## 78                       Lactococcus  0.1375   2.178  2.214 0.038854
+## 81      Megasphaera elsdenii et rel.  0.4018   2.620  2.167 0.042708
+## 59  Eubacterium cylindroides et rel.  0.1954   2.499  1.857 0.078368
+## 33 Catenibacterium mitsuokai et rel.  0.1767   2.088  1.575 0.131231
+## 76   Lactobacillus plantarum et rel.  0.1210   2.964  1.557 0.135402
+## 41  Clostridium orbiscindens et rel.  0.2411   4.161  1.555 0.135999
+## 77  Lactobacillus salivarius et rel.  0.1105   2.160  1.405 0.175768
+## 11   Anaerovorax odorimutans et rel.  0.2182   3.046  1.400 0.177017
+## 34                        Clostridia -0.1102   3.192 -1.381 0.182924
+##    adj.P.Val      B
+## 29    0.3944 -2.090
+## 78    0.9403 -3.636
+## 81    0.9403 -3.693
+## 59    0.9403 -4.057
+## 33    0.9403 -4.358
+## 76    0.9403 -4.376
+## 41    0.9403 -4.378
+## 77    0.9403 -4.523
+## 11    0.9403 -4.527
+## 34    0.9403 -4.545
 ```
 
 ```r
@@ -94,13 +111,40 @@ volcanoplot(fit, coef = coef.index, highlight = coef.index)
 ```r
 
 # Adjusted p-values; show all significant ones
-pvalues <- p.adjust(fit$p.value[, coef.index], method = "fdr")
-names(pvalues) <- unname(unlist(fit$genes))
-print(sort(pvalues[pvalues < 0.05]))
+pvalues.limma <- p.adjust(fit$p.value[, coef.index], method = "fdr")
+names(pvalues.limma) <- unname(unlist(fit$genes))
+print(sort(pvalues.limma[pvalues.limma < 0.05]))
 ```
 
 ```
 ## named numeric(0)
 ```
 
+
+## Comparison between results from limma and t-test
+
+Order the taxa with t-test for comparison and validation purposes. The
+differences are small in this simulated example, but [can be
+considerable in real
+data](http://www.plosone.org/article/info:doi/10.1371/journal.pone.0012336).
+
+
+```r
+# Compare the two groups with t-test
+pvalues.ttest <- c()
+for (tax in rownames(hitchip.matrix)) {
+    pvalues.ttest[[tax]] <- t.test(hitchip.matrix[tax, g1], hitchip.matrix[tax, 
+        g2])$p.value
+}
+# Multiple testing correction
+pvalues.ttest <- p.adjust(pvalues.ttest, method = "fdr")
+
+
+# Order the taxa based on the p-values
+taxa <- rownames(hitchip.matrix)
+plot(pvalues.ttest[taxa], pvalues.limma[taxa])
+abline(0, 1, lty = 2)
+```
+
+![plot of chunk limma-compairson](figure/limma-compairson.png) 
 
