@@ -1,3 +1,8 @@
+
+# Limma
+
+Limma is the recommended method for pairwise comparisons. See the separate [limma page](limma).
+
 # Wilcoxon test
 
 Examples on comparing two sample groups based on simulated data. 

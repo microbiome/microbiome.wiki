@@ -1,0 +1,51 @@
+### Limma analysis
+
+A basic example of limma analysis with simulated random data. For more details, see [limma homepage](http://bioinf.wehi.edu.au/limma/)
+
+```{r limma-example, warning=FALSE}
+
+# Get example data
+library(microbiome, quietly = TRUE)
+data.directory <- system.file("extdata", package = "microbiome")
+l2.log.simulated <- read.profiling(level = "L2", 
+                             data.dir = data.directory, log10 = TRUE)
+hitchip.matrix <- l2.log.simulated  
+
+# Define two random groups for demonstration purpose
+g1 <- sample(colnames(hitchip.matrix), 10)
+g2 <- setdiff(colnames(hitchip.matrix), g1)
+
+# Compare the two groups with limma
+library(limma)
+
+# Prepare the design matrix which states the groups for each sample
+# in the hitchip.matrix
+design <- cbind(intercept=1, Grp2vs1=c(rep(0, length(g1)), rep(1, length(g2))))
+rownames(design) <- c(g1, g2)
+design <- design[colnames(hitchip.matrix), ]
+
+# NOTE: results and p-values are given for all groupings in the design matrix
+# Now focus on the second grouping ie. pairwise comparison
+coef.index <- 2
+     
+# Fit the limma model
+fit <- lmFit(hitchip.matrix, design)
+fit <- eBayes(fit)
+
+# Summarise or plot the results
+topTable(fit, coef = coef.index)
+
+# Q-Q plot
+qqt(fit$t[, coef.index], df = fit$df.residual + fit$df.prior)
+abline(0,1)
+
+# Volcano plot
+volcanoplot(fit, coef = coef.index, highlight = coef.index)
+
+# Adjusted p-values; show all significant ones
+pvalues <- p.adjust(fit$p.value[, coef.index], method = "fdr")
+names(pvalues) <- unname(unlist(fit$genes))
+print(sort(pvalues[pvalues < 0.05]))
+
+```
+

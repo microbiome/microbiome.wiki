@@ -27,9 +27,11 @@ report any problems to [the admins](contact).
 [Diversity analysis](diversity)  
 [Functional Network Analysis](NetResponse)  
 [Latent Class Analysis](LatentClassAnalysis)  
+[Limma analysis](limma)  
 [Group-wise comparisons](comparisons)  
 [Phylogeny analysis](phylogeny)  
 [RDA](rda)  
+[ROC/AUC](roc)  
 [Similarity/Dissimilarity matrices](metrics)  
 [Stability analysis](stability)  
 
