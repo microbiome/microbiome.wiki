@@ -50,28 +50,28 @@ topTable(fit, coef = coef.index)
 ```
 
 ```
-##                                ID    logFC AveExpr      t  P.Value
-## 42    Clostridium ramosum et rel. -0.49332   2.737 -3.170 0.004884
-## 4                     Akkermansia -0.34107   3.339 -2.414 0.025645
-## 9     Anaerostipes caccae et rel. -0.50018   3.853 -2.277 0.034109
-## 53  Dorea formicigenerans et rel. -0.34086   4.003 -2.093 0.049520
-## 113   Streptococcus bovis et rel. -0.48821   3.775 -1.959 0.064411
-## 7              Anaerobiospirillum  0.08046   1.657  1.772 0.091933
-## 39     Clostridium leptum et rel. -0.31244   3.784 -1.620 0.121164
-## 115   Streptococcus mitis et rel. -0.32690   3.358 -1.552 0.136709
-## 79                    Leminorella  0.09452   1.710  1.533 0.141105
-## 72   Lachnobacillus bovis et rel.  0.30500   3.321  1.524 0.143495
+##                                    ID  logFC AveExpr     t P.Value
+## 55     Enterobacter aerogenes et rel. 0.1953   2.788 2.598 0.01733
+## 28   Bryantella formatexigens et rel. 0.3120   3.518 1.985 0.06124
+## 113       Streptococcus bovis et rel. 0.4631   3.775 1.841 0.08075
+## 108     Ruminococcus lactaris et rel. 0.4234   2.942 1.722 0.10081
+## 128                  Wissella et rel. 0.1162   1.758 1.718 0.10148
+## 36        Clostridium colinum et rel. 0.2633   2.887 1.653 0.11420
+## 115       Streptococcus mitis et rel. 0.3450   3.358 1.649 0.11493
+## 114 Streptococcus intermedius et rel. 0.1652   2.649 1.593 0.12715
+## 68                     Granulicatella 0.1358   1.796 1.516 0.14535
+## 33  Catenibacterium mitsuokai et rel. 0.1705   2.088 1.514 0.14604
 ##     adj.P.Val      B
-## 42     0.6349 -2.665
-## 4      0.8575 -3.508
-## 9      0.8575 -3.654
-## 53     0.8575 -3.845
-## 113    0.8575 -3.979
-## 7      0.8575 -4.159
-## 39     0.8575 -4.296
-## 115    0.8575 -4.355
-## 79     0.8575 -4.370
-## 72     0.8575 -4.378
+## 55     0.9618 -3.316
+## 28     0.9618 -3.957
+## 113    0.9618 -4.095
+## 108    0.9618 -4.206
+## 128    0.9618 -4.209
+## 36     0.9618 -4.267
+## 115    0.9618 -4.270
+## 114    0.9618 -4.319
+## 68     0.9618 -4.384
+## 33     0.9618 -4.386
 ```
 
 ```r
