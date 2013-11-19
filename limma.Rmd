@@ -52,7 +52,7 @@ print(sort(pvalues.limma[pvalues.limma < 0.05]))
 
 ```
 
-## Comparison between results from limma and t-test
+### Comparison between limma and t-test
 
 Order the taxa with t-test for comparison and validation purposes. The
 differences are small in this simulated example, but [can be
