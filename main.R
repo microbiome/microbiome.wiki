@@ -9,7 +9,8 @@ fs <- sample(list.files(pattern = ".Rmd$"))
 #fs <- c("Barplots.Rmd")
 #fs <- c("Barplots.Rmd", "RPA.Rmd")
 #fs <- c("Clustering.Rmd")
-#fs <- c("Heatmap.Rmd", "wurcomputer.Rmd")
+#fs <- c("wurcomputer.Rmd")
+fs <- c("Heatmap.Rmd")
 #fs <- c("RDA.Rmd")
 #fs <- c("Comparisons.Rmd")
 #fs <- c("RPAtest.Rmd")
@@ -19,7 +20,7 @@ fs <- sample(list.files(pattern = ".Rmd$"))
 #fs <- "Density.Rmd"
 #fs <- c("Installation.Rmd", "Crosshyb.Rmd")
 #fs <- c("ROC.Rmd")
-fs <- c("limma.Rmd")
+#fs <- c("limma.Rmd")
 
 for (f in setdiff(fs, "Installation.Rmd")) { 
     print(f)
