@@ -53,7 +53,8 @@ The HITChipDB package contains additional routines to fetch and preprocess HITCh
 ```r
 library(devtools)  # Load the devtools package
 install_github(repo = "HITChipDB", username = "microbiome")  # Install the package
-# Test installation by loading the microbiome package in R
+# Also install RMySQL, multicore and tcltk !  Test installation by loading
+# the microbiome package in R
 library("HITChipDB")
 ```
 
