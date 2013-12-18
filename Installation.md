@@ -5,9 +5,9 @@ combinations. Kindly report any problems to [developers](Contact).
 
 ### Install R
 
-  1. Install [R](http://www.r-project.org/) (NOTE: >=R-2.15.1 is required!)
+  1. Install [R](http://www.r-project.org/) (NOTE: only the newest version is supported!)
   1. Consider installing [RStudio](http://rstudio.org); a high-quality graphical user interface to R
-  1. If you use Windows, install also [RTools](http://cran.r-project.org/bin/windows/Rtools/) (version 216 for R-2.15.2, or version 215 for R-2.15.1; if not already in your system; WUR currently has 215)
+  1. If you use Windows, install also [RTools](http://cran.r-project.org/bin/windows/Rtools/) (version corresponding to your R version)
 
 ### Install dependent packages
 
@@ -16,23 +16,17 @@ Open R. Then Install dependencies from the Tools panel, or run the following com
 
 ```r
 source("http://www.bioconductor.org/biocLite.R")
-biocLite(c("affy", "devtools", "DBI", "ggplot2", "MASS", "methods", "minet", 
-    "mixOmics", "multicore", "plyr", "qvalue", "reshape2", "RPA", "svDialogs", 
-    "vegan", "WGCNA", "preprocessCore", "RMySQL", "tcltk"))
-```
-
-```
-## 
-## The downloaded source packages are in
-## 	'/tmp/RtmpaVzXlZ/downloaded_packages'
+biocLite(c("ade4", "fastcluster", "df2json", "rjson", "gplots", "devtools", 
+    "ggplot2", "MASS", "methods", "minet", "mixOmics", "plyr", "qvalue", "reshape2", 
+    "RPA", "svDialogs", "vegan", "WGCNA"))
 ```
 
 
 If some of these installations fail, ensure from the tools panel that
-you have access to CRAN, Bioconductor and RForge repositories, then
-return to previous step.  If you cannot install some of these
-packages, you can still try installing the microbiome/HITChipDB
-packages but some functionality therein may not work.
+you have access to CRAN and Bioconductor repositories, then return to
+previous step. If you cannot install some of these packages, you can
+still try installing the microbiome/HITChipDB packages but some
+functionality therein may not work.
 
 
 ### Install microbiome package
@@ -51,9 +45,9 @@ library("microbiome")
 Try out [examples](analysis)!
 
 
-## Install HITChipDB package
+## Install HITChipDB package (for developers only)
 
-The HITChipDB package contains routines to fetch and preprocess HITChip (or MIT/PITChip) data from the MySQL database. Install the package with the following installation commands in R:
+The HITChipDB package contains additional routines to fetch and preprocess HITChip (or MIT/PITChip) data from the MySQL database. Install the package with the following installation commands in R:
 
 
 ```r

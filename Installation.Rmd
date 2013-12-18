@@ -13,7 +13,7 @@ combinations. Kindly report any problems to [developers](Contact).
 
 Open R. Then Install dependencies from the Tools panel, or run the following commands:
 
-```{r installation, message=FALSE, warning=FALSE}
+```{r installation, message=FALSE, warning=FALSE, eval=FALSE}
 source("http://www.bioconductor.org/biocLite.R")
 biocLite(c("ade4", "fastcluster", "df2json", "rjson", "gplots", "devtools", "ggplot2","MASS","methods","minet","mixOmics", "plyr","qvalue","reshape2","RPA","svDialogs","vegan","WGCNA"))
 ```		   
@@ -29,7 +29,7 @@ functionality therein may not work.
 
 The microbiome package contains general data analysis routines. Install the package with the following installation commands in R:
 
-```{r microbiomeinstall, message=FALSE, warning=FALSE}
+```{r microbiomeinstall, message=FALSE, warning=FALSE, eval=FALSE}
 library(devtools) # Load the devtools package
 install_github(repo = "microbiome", username = "microbiome") # Install the package
 # Test installation by loading the microbiome package in R
@@ -43,7 +43,7 @@ Try out [examples](analysis)!
 
 The HITChipDB package contains additional routines to fetch and preprocess HITChip (or MIT/PITChip) data from the MySQL database. Install the package with the following installation commands in R:
 
-```{r HITChipDBinstall, message=FALSE, warning=FALSE}
+```{r HITChipDBinstall, message=FALSE, warning=FALSE, eval=FALSE}
 library(devtools) # Load the devtools package
 install_github(repo = "HITChipDB", username = "microbiome") # Install the package
 # Test installation by loading the microbiome package in R
