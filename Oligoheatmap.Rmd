@@ -11,9 +11,7 @@ oligo.matrix.log10.simulated <- read.profiling(level = "oligo",
 			              data.dir = data.directory, log10 = TRUE)
 
 # Read Oligo-phylogeny mapping table (two methods):
-phylogeny.info <- GetPhylogeny("HITChip")
-phylogeny.info <- read.profiling(level = "phylogeny.info", 
-	       	  		       data.dir = data.directory)
+phylogeny.info <- GetPhylogeny("HITChip", "full")
 ```
 
 Save the image in a file (too large to be opened directly in
@@ -27,6 +25,9 @@ png(filename = "oligoprofileClustering.png",
      width = max(trunc(ppcm*21), 
                  trunc(ppcm*21*ncol(oligo.matrix.log10.simulated)/70)), 
      height = trunc(ppcm*29.7))
+
+
+library(HITChipDB)
 tmp <- PlotPhylochipHeatmap(oligo.matrix.log10.simulated, 
 				phylogeny.info, level = "L1", metric = "pearson")
 dev.off()

@@ -66,8 +66,7 @@ oligo.matrix.nolog.simulated <- read.profiling(level = "oligo",
 			     data.dir = data.directory, log10 = FALSE)  			    	
 
 # Read mappings between taxonomic levels
-phylogeny.info <- read.profiling(level = "phylogeny.info", 
-	       	  		       data.dir = data.directory)
+phylogeny.info <- GetPhylogeny("HITChip", "filtered")
 
 # Produce phylotypes vs. samples diversity table
 divtab <- diversity.table(oligo.matrix.nolog.simulated, phylogeny.info, level.from = "L1", level.to = "oligo", diversity.index = "shannon") 

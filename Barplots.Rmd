@@ -1,14 +1,18 @@
 ### Coloured Barplots
 
-The following example picks 20 random species from a species data vector and visualizes them as ordered barplot colored according to the L2 group. 
+The following example picks 20 random species from a species data vector and visualizes them as ordered barplot colored according to the L2 group. Here with simulated example data. See [read.profiling](reading) to use your own data files.
 
 ```{r barplot-example, warning=FALSE, message=FALSE, fig.width=8, fig.height=8}
 library(microbiome, quietly = TRUE)
-x <- read.profiling(level = "species", data.dir = system.file("extdata", package = "microbiome"), log10 = TRUE)[,1]
-x <- sample(x, 20)
-p <- phylo.barplot(x, color.level = "L2", title = "My title")
-```
 
+# Microbiota profiling data. Read as: bacteria x samples matrix
+data(peerj32)  # From https://peerj.com/articles/32/
+l2.log10.simulated <- t(peerj32$microbes)
+
+# Pick example data and visualize
+x <- l2.log10.simulated[,1]
+p <- phylo.barplot(x, color.level = "L1", title = "My title")
+```
 
 
 ### A longer version with source code
@@ -16,27 +20,26 @@ p <- phylo.barplot(x, color.level = "L2", title = "My title")
 The following example picks 20 random species and visualizes the HITChip signal as ordered barplot. In this example the bars are colored according to the L2 group. 
 
 ```{r barplot-example2, warning=FALSE, message=FALSE, fig.width=8, fig.height=8}
-# Load the package
-library(microbiome)
+# Load Phylogeny
+phylogeny.info <- GetPhylogeny("HITChip")
 
-# Load simulated oligo-level data:
+# Get example data 
 data.directory <- system.file("extdata", package = "microbiome")
-species.matrix.log.simulated <- read.profiling(level = "species", data.dir = data.directory, log10 = TRUE)
-phylogeny.info <- read.profiling(level = "phylogeny.full", data.dir = data.directory)
+species.log10.simulated <- read.profiling(level = "species", method = "frpa", data.dir = data.directory, log10 = TRUE)  
 
 # Pick 20 species from first sample at random
-species <- rownames(species.matrix.log.simulated)[sample(1033, 20)]
+taxa <- rownames(species.log10.simulated)[sample(nrow(species.log10.simulated), 20)]
 
-# Signal of the selected species at first sample
-signal <- species.matrix.log.simulated[species,1]
+# Signal of the selected taxa at first sample
+signal <- species.log10.simulated[taxa,1]
 
-# Higher-level taxonomic groups for the species
-l2 <- droplevels(levelmap(species, level.from = "species", level.to = "L2", phylogeny.info = phylogeny.info)$L2)
-l1 <- droplevels(levelmap(species, level.from = "species", level.to = "L1", phylogeny.info = phylogeny.info)$L1)
+# Higher-level taxonomic groups for the taxa
+l2 <- droplevels(levelmap(taxa, level.from = "taxa", level.to = "L2", phylogeny.info = phylogeny.info)$L2)
+l1 <- droplevels(levelmap(taxa, level.from = "taxa", level.to = "L1", phylogeny.info = phylogeny.info)$L1)
 
 # Collect all into a data.frame
 df <- list()
-df$species <- species
+df$taxa <- taxa
 df$L2 <- l2
 df$L1 <- l1
 df$signal <- signal
@@ -53,10 +56,10 @@ names(l1.colors) <- as.character(unique(df$L1))
 m <- melt(df)
 
 # Sort by signal (ie. change order of factors for plot)
-df <- within(df, species <- factor(species, levels = species[order(abs(signal))]))
+df <- within(df, taxa <- factor(taxa, levels = taxa[order(abs(signal))]))
 
 # Plot the image
-p <- ggplot(aes(x = species, y = signal, fill = L2), data = df) 
+p <- ggplot(aes(x = taxa, y = signal, fill = L2), data = df) 
 p <- p + scale_fill_manual(values = l2.colors[as.character(levels(df$L2))])
 
 p <- p + geom_bar(position="identity", stat = "identity") + theme_bw() + coord_flip()

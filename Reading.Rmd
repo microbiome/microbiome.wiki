@@ -7,13 +7,13 @@ for oligo summarization (kindly cite [this
 article](http://www.computer.org/csdl/trans/tb/2011/01/ttb2011010217-abs.html)). This
 has systematically outperformed sum and ave in benchmarking tests.
 
-```{r reading-example2, warning=FALSE, message=FALSE}
+```{r reading-example2, warning=FALSE, message=FALSE, eval=FALSE}
 # Load the package
 library(microbiome, quietly = TRUE)  
 
 # Same but specify the data on command line. 
 # Replace the data.directory with the directory where your own data is stored.
-data.directory <- system.file("extdata", package = "microbiome")
+data.directory <- "specify.your.data.directory.here"
 genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "frpa", 
 			     data.dir = data.directory, log10 = TRUE)  
 
@@ -24,6 +24,10 @@ oligo.matrix.nolog.simulated <- read.profiling(level = "oligo",
 # Oligo-phylogeny mapping table
 phylogeny.info <- read.profiling(level = "phylogeny.full", 
 	       	  		       data.dir = data.directory)
+
+# Oligo-phylogeny mapping table also accessible with
+phylogeny.info.full <- GetPhylogeny("HITChip", "full")
+phylogeny.info.filtered <- GetPhylogeny("HITChip", "filtered")
 ```
 
 ## Read metadata from file
