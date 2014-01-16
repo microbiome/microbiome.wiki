@@ -5,20 +5,44 @@ Alternative ways to estimate diversity, richness, and evenness for the samples (
 
 ```r
 library(microbiome, quietly = TRUE)
+```
+
+```
+## Loading required package: permute
+## Loading required package: lattice
+## This is vegan 2.0-10
+## 
+## microbiome R package (microbiome.github.com)
+## Copyright (C) 2011-2014 Leo Lahti and Jarkko Salojarvi <microbiome-admin@googlegroups.com>
+## This program comes with ABSOLUTELY NO WARRANTY.
+## This is free software, and you are welcome to redistribute it under the FreeBSD open source license.
+## 
+## 
+## Attaching package: 'microbiome'
+## 
+## The following object is masked from 'package:vegan':
+## 
+##     diversity
+## 
+## The following object is masked from 'package:lattice':
+## 
+##     densityplot
+```
+
+```r
 data.directory <- system.file("extdata", package = "microbiome")
-oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", data.dir = data.directory, 
+oligo.matrix.nolog <- read.profiling(level = "oligo", data.dir = data.directory, 
     log10 = FALSE)
 ```
 
 ```
-## Reading
-## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/oligoprofile.tab
+## Reading /home/antagomir/R/x86_64-pc-linux-gnu-library/3.0/microbiome/extdata/oligoprofile.tab
 ```
 
 ```r
 
 # NOTE: use absolute-scale data for diversity calculations (no logarithm!)
-my.data <- oligo.matrix.nolog.simulated
+my.data <- oligo.matrix.nolog
 
 # This will return a samples x indices table with richness, evenness and
 # diversity collected in one table
@@ -40,22 +64,21 @@ Produce diversity boxplot for your selected sample groups. NOTE: colors and samp
 ```r
 # Define sample groups Alternatively, read metadata from file. See
 # https://github.com/microbiome/microbiome/wiki/reading for details
-# sample.groups <- metadata.simulated$group
+# sample.groups <- metadata$group
 sample.groups <- list()
 sample.groups$Group1 <- colnames(my.data)[1:3]
 sample.groups$Group2 <- colnames(my.data)[4:6]
 
 # Plot diversity boxplots
-res <- diversity.boxplot(my.data, sample.groups, diversity.index = "shannon", 
-    ylim = c(5, 6.2))
+res <- diversity.boxplot(my.data, sample.groups, diversity.index = "shannon")
 ```
 
 ![plot of chunk diversity-example2](figure/diversity-example2.png) 
 
 ```r
 
-# The function also returns the sample groups and diversity values used
-# for the plot
+# The function also returns the sample groups and diversity values used for
+# the plot
 sample.groups <- res$sample.groups
 div.table <- res$diversity.table
 ```
@@ -82,35 +105,34 @@ library(microbiome)
 
 # Read oligo-level data
 data.directory <- system.file("extdata", package = "microbiome")
-oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", data.dir = data.directory, 
+oligo.matrix.nolog <- read.profiling(level = "oligo", data.dir = data.directory, 
     log10 = FALSE)
 ```
 
 ```
-## Reading
-## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/oligoprofile.tab
+## Reading /home/antagomir/R/x86_64-pc-linux-gnu-library/3.0/microbiome/extdata/oligoprofile.tab
 ```
 
 ```r
 
 # Read mappings between taxonomic levels
-phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.directory)
+phylogeny.info <- GetPhylogeny("HITChip", "filtered")
 ```
 
 ```
-## Reading
-## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/phylogeny.full.tab
+## Reading /home/antagomir/R/x86_64-pc-linux-gnu-library/3.0/microbiome/extdata/phylogeny.filtered.tab
 ```
 
 ```r
 
 # Produce phylotypes vs. samples diversity table
-divtab <- diversity.table(oligo.matrix.nolog.simulated, phylogeny.info, level.from = "L1", 
+divtab <- diversity.table(oligo.matrix.nolog, phylogeny.info, level.from = "L1", 
     level.to = "oligo", diversity.index = "shannon")
 ```
 
 ```
-## Error: subscript out of bounds
+## Error: Provide input data matrix that corresponds to the target level ie.
+## level.to argument!
 ```
 
 
@@ -118,8 +140,8 @@ divtab <- diversity.table(oligo.matrix.nolog.simulated, phylogeny.info, level.fr
 
 
 ```r
-# NOTE: estimate relative abundancies for phylotypes based on
-# absolute-scale data for diversity calculations (no logarithm!)
+# NOTE: estimate relative abundancies for phylotypes based on absolute-scale
+# data for diversity calculations (no logarithm!)
 rel <- relative.abundance(my.data, det.th = NULL)
 ```
 
@@ -135,7 +157,6 @@ Calculate abundancies: discretize matrix to form abundancy table of form j, nj w
 
 
 ```r
-abu <- make.abundancy.table(log10(oligo.matrix.nolog.simulated), det.th = 0, 
-    discretization.resolution = 1)
+abu <- make.abundancy.table(log10(oligo.matrix.nolog), det.th = 0, discretization.resolution = 1)
 ```
 
