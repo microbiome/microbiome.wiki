@@ -62,36 +62,6 @@ correlations <- microbiome::cross.correlate(dat1, dat2, method = "bicor", mode =
     n.signif = 1, p.adj.threshold = 0.05, p.adj.method = "qvalue")
 ```
 
-```
-## ==========================================================================
-## *
-## *  Package WGCNA 1.34 loaded.
-## *
-## *    Important note: It appears that your system supports multi-threading,
-## *    but it is not enabled within WGCNA in R. 
-## *    To allow multi-threading within WGCNA with all available cores, use 
-## *
-## *          allowWGCNAThreads()
-## *
-## *    within R. Use disableWGCNAThreads() to disable threading if necessary.
-## *    Alternatively, set the following environment variable on your system:
-## *
-## *          ALLOW_WGCNA_THREADS=<number_of_processors>
-## *
-## *    for example 
-## *
-## *          ALLOW_WGCNA_THREADS=12
-## *
-## *    To set the environment variable in linux bash shell, type 
-## *
-## *           export ALLOW_WGCNA_THREADS=12
-## *
-## *     before running R. Other operating systems or shells will
-## *     have a similar command to achieve the same aim.
-## *
-## ==========================================================================
-```
-
 
 Arrange the results in handy table format: 
 
@@ -142,14 +112,8 @@ correlation.table$X1 <- factor(correlation.table$X1, levels = unique(as.characte
 correlation.table$X2 <- factor(correlation.table$X2, levels = unique(as.character(correlation.table$X2)))
 
 # Set black-and-white theme
+library(ggplot2)
 theme_set(theme_bw())
-```
-
-```
-## Error: could not find function "theme_set"
-```
-
-```r
 
 # Pick only the correlations with q<0.05 Note: this will leave other cells
 # empty
@@ -157,47 +121,15 @@ subtable <- subset(correlation.table, p.adj < 0.05)
 
 # Arrange the figure
 p <- ggplot(subtable, aes(x = X1, y = X2, fill = Correlation))
-```
-
-```
-## Error: could not find function "ggplot"
-```
-
-```r
 p <- p + geom_tile()
-```
-
-```
-## Error: could not find function "geom_tile"
-```
-
-```r
 p <- p + scale_fill_gradientn("Correlation", breaks = seq(from = -1, to = 1, 
     by = 0.2), colours = c("darkblue", "blue", "white", "red", "darkred"), limits = c(-1, 
     1))
-```
-
-```
-## Error: could not find function "scale_fill_gradientn"
-```
-
-```r
 p <- p + opts(axis.text.x = theme_text(angle = 90)) + xlab("") + ylab("")
-```
-
-```
-## Error: could not find function "opts"
-```
-
-```r
 
 # Mark the most significant cells with stars
 p <- p + geom_text(data = subset(correlation.table, p.adj < 0.02), aes(x = X1, 
     y = X2, label = "+"), col = "white", size = 5)
-```
-
-```
-## Error: could not find function "geom_text"
 ```
 
 
@@ -220,60 +152,18 @@ correlations <- microbiome::cross.correlate(dat1, dat2, method = "bicor", mode =
     n.signif = 1, p.adj.threshold = 0.01, p.adj.method = "qvalue")
 
 theme_set(theme_bw(20))
-```
-
-```
-## Error: could not find function "theme_set"
-```
-
-```r
 df <- correlations
 df$X1 <- factor(df$X1)
 df$X2 <- factor(df$X2)
 p <- ggplot(df, aes(X1, X2, group = X2))
-```
-
-```
-## Error: could not find function "ggplot"
-```
-
-```r
 p <- p + geom_tile(aes(fill = Correlation))
-```
-
-```
-## Error: could not find function "geom_tile"
-```
-
-```r
 p <- p + geom_text(aes(fill = df$Correlation, label = round(df$Correlation, 
     1)))
-```
-
-```
-## Error: could not find function "geom_text"
-```
-
-```r
 # p <- p + scale_fill_gradient(low = 'white', high = 'red')
 p <- p + scale_fill_gradientn("Correlation", breaks = seq(from = -1, to = 1, 
     by = 0.1), colours = c("blue", "white", "red"), limits = c(-1, 1))
-```
-
-```
-## Error: could not find function "scale_fill_gradientn"
-```
-
-```r
 p <- p + theme(axis.text.x = element_text(angle = 60, vjust = 0.5)) + xlab("") + 
     ylab("")
-```
-
-```
-## Error: could not find function "theme"
-```
-
-```r
 print(p)
 ```
 
@@ -288,16 +178,6 @@ This reproduces the oligo-level heatmap from profiling script. If there are prob
 
 ```r
 library(HITChipDB)
-```
-
-```
-##      Package    LibPath                                            
-## [1,] "affydata" "/home/antagomir/R/x86_64-pc-linux-gnu-library/3.0"
-##      Item       Title                        
-## [1,] "Dilution" "AffyBatch instance Dilution"
-```
-
-```r
 
 # Load Phylogeny
 phylogeny.info <- GetPhylogeny("HITChip")

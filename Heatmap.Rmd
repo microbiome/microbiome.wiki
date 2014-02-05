@@ -84,6 +84,7 @@ correlation.table$X1 <- factor(correlation.table$X1, levels = unique(as.characte
 correlation.table$X2 <- factor(correlation.table$X2, levels = unique(as.character(correlation.table$X2)))
 
 # Set black-and-white theme
+library(ggplot2)
 theme_set(theme_bw())
 
 # Pick only the correlations with q<0.05
