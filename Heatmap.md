@@ -62,6 +62,36 @@ correlations <- microbiome::cross.correlate(dat1, dat2, method = "bicor", mode =
     n.signif = 1, p.adj.threshold = 0.05, p.adj.method = "qvalue")
 ```
 
+```
+## ==========================================================================
+## *
+## *  Package WGCNA 1.34 loaded.
+## *
+## *    Important note: It appears that your system supports multi-threading,
+## *    but it is not enabled within WGCNA in R. 
+## *    To allow multi-threading within WGCNA with all available cores, use 
+## *
+## *          allowWGCNAThreads()
+## *
+## *    within R. Use disableWGCNAThreads() to disable threading if necessary.
+## *    Alternatively, set the following environment variable on your system:
+## *
+## *          ALLOW_WGCNA_THREADS=<number_of_processors>
+## *
+## *    for example 
+## *
+## *          ALLOW_WGCNA_THREADS=12
+## *
+## *    To set the environment variable in linux bash shell, type 
+## *
+## *           export ALLOW_WGCNA_THREADS=12
+## *
+## *     before running R. Other operating systems or shells will
+## *     have a similar command to achieve the same aim.
+## *
+## ==========================================================================
+```
+
 
 Arrange the results in handy table format: 
 
@@ -73,12 +103,12 @@ head(correlation.table)
 
 ```
 ##              X1                               X2 Correlation    p.adj
-## 1219 TG.54.5..1      Ruminococcus gnavus et rel.      0.7208 0.001501
-## 1205   TG.52.5.      Ruminococcus gnavus et rel.      0.6996 0.002757
-## 1198   TG.50.4.      Ruminococcus gnavus et rel.      0.6852 0.003282
-## 751   PC.40.7e.                     Helicobacter     -0.6838 0.003282
-## 565   PC.40.7e. Eubacterium cylindroides et rel.     -0.6771 0.003282
-## 1218 TG.54.4..1      Ruminococcus gnavus et rel.      0.6768 0.003282
+## 1219 TG.54.5..1      Ruminococcus gnavus et rel.      0.7208 0.001510
+## 1205   TG.52.5.      Ruminococcus gnavus et rel.      0.6996 0.002773
+## 1198   TG.50.4.      Ruminococcus gnavus et rel.      0.6852 0.003301
+## 751   PC.40.7e.                     Helicobacter     -0.6838 0.003301
+## 565   PC.40.7e. Eubacterium cylindroides et rel.     -0.6771 0.003301
+## 1218 TG.54.4..1      Ruminococcus gnavus et rel.      0.6768 0.003301
 ```
 
 
@@ -177,7 +207,7 @@ This reproduces the oligo-level heatmap from profiling script. If there are prob
 
 
 ```r
-library(HITChipDB)
+library(microbiome)
 
 # Load Phylogeny
 phylogeny.info <- GetPhylogeny("HITChip")

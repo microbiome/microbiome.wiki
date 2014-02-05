@@ -141,7 +141,7 @@ print(p)
 This reproduces the oligo-level heatmap from profiling script. If there are problems, try to tune ppcm, figureratio and fontsize (see help(add.heatmap) for details)
 
 ```{r oligoheatmap, message=FALSE, warning=FALSE}
-library(HITChipDB)
+library(microbiome)
 
 # Load Phylogeny
 phylogeny.info <- GetPhylogeny("HITChip")
