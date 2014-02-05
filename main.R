@@ -10,12 +10,12 @@ fs <- sample(list.files(pattern = ".Rmd$"))
 #fs <- c("Barplots.Rmd", "RPA.Rmd")
 #fs <- c("Clustering.Rmd")
 #fs <- c("wurcomputer.Rmd")
-#fs <- c("Heatmap.Rmd")
+fs <- c("Heatmap.Rmd")
 #fs <- c("RDA.Rmd")
 #fs <- c("Comparisons.Rmd")
 #fs <- c("RPAtest.Rmd")
 #fs <- c("Stability.Rmd")
-fs <- "Diversity.Rmd"
+#fs <- "Diversity.Rmd"
 #fs <- "RDA.Rmd"
 #fs <- "Density.Rmd"
 #fs <- c("Crosshyb.Rmd")

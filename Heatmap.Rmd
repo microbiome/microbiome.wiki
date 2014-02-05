@@ -133,3 +133,26 @@ p <- p + scale_fill_gradientn("Correlation", breaks = seq(from = -1, to = 1,  by
 p <- p + theme(axis.text.x = element_text(angle = 60, vjust = 0.5)) + xlab("") + ylab("")
 print(p)
 ```
+
+
+### Oligo heatmap
+
+This reproduces the oligo-level heatmap from profiling script. If there are problems, try to tune ppcm, figureratio and fontsize (see help(add.heatmap) for details)
+
+```{r oligoheatmap, message=FALSE, warning=FALSE}
+library(HITChipDB)
+
+# Load Phylogeny
+phylogeny.info <- GetPhylogeny("HITChip")
+
+# Load oligo-level data
+
+# Replace data.directory here with your own profiling script output data directory
+data.directory <- system.file("extdata", package = "microbiome")
+
+oligodata <- read.profiling(level = "oligo", log10 = FALSE, data.dir = data.directory)
+
+# Produce the plot and save it to the working directory
+hc.params <- add.heatmap(log10(oligodata), output.dir = ".", phylogeny.info = phylogeny.info)
+
+```
