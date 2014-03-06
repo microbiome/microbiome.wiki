@@ -17,7 +17,8 @@ dat <- read.profiling(level = "L2", method = "frpa", data.dir = data.directory,
 
 # Read simulated example metadata
 library(gdata)
-metadata <- read.xls("metadata.xls", as.is = TRUE)
+metadata.file <- paste(data.directory, "/metadata.xls", sep = "")
+metadata <- read.xls(metadata.file, as.is = TRUE)
 
 # Ensure that the samples are in the same order in HITChip data and metadata
 metadata <- metadata[colnames(dat), ]
