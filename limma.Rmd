@@ -1,15 +1,21 @@
 ### Limma analysis
 
-A basic example of limma analysis with simulated random data. For more details, see [limma homepage](http://bioinf.wehi.edu.au/limma/) and [limma User's guide](http://www.lcg.unam.mx/~lcollado/R/resources/limma-usersguide.pdf). For discussion on why limma is preferred over t-test, see [this article](http://www.plosone.org/article/info:doi/10.1371/journal.pone.0012336).
+Example of limma analysis with simulated random data. For further details, see [limma homepage](http://bioinf.wehi.edu.au/limma/) and [limma User's guide](http://www.lcg.unam.mx/~lcollado/R/resources/limma-usersguide.pdf). For discussion on why limma is preferred over t-test, see [this article](http://www.plosone.org/article/info:doi/10.1371/journal.pone.0012336).
+
 
 ```{r limma-example, warning=FALSE}
 
 # Get example data
 library(microbiome, quietly = TRUE)
-data.directory <- system.file("extdata", package = "microbiome")
-l2.log.simulated <- read.profiling(level = "L2", 
-                             data.dir = data.directory, log10 = TRUE)
-hitchip.matrix <- l2.log.simulated  
+
+# Define here your own HITChip data folder
+#data.directory <- system.file("extdata", package = "microbiome")
+data.directory <- "~/R/x86_64-pc-linux-gnu-library/3.0/microbiome/extdata"
+
+# Read HITChip data
+hitchip.matrix <- read.profiling(level = "L2", 
+                       data.dir = data.directory, log10 = TRUE)
+
 
 # Define two random groups for demonstration purpose
 g1 <- sample(colnames(hitchip.matrix), 10)

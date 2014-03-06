@@ -23,8 +23,8 @@ data.directory <- system.file("extdata", package = "microbiome")
 genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "frpa", data.dir = data.directory, log10 = TRUE)  
 
 # Read simulated metadata
-metadata.example.file <- paste(data.directory, "/metadata.tab", sep = "")
-metadata.simulated <- read.csv(metadata.example.file, sep = "\t", as.is = TRUE)
+library(gdata)
+metadata.simulated <- read.xls("metadata.xls", as.is = TRUE)
 
 ```
 
