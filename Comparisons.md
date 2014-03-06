@@ -5,11 +5,8 @@ Limma is the recommended method for pairwise comparisons. See the separate [limm
 
 # Wilcoxon test
 
-Examples on comparing two sample groups based on simulated data. 
-See [read.profiling](reading) to use your own data files:
-
-
-### Graphical user interface 
+Examples on comparing two sample groups based on simulated data.  See
+[read.profiling](reading) on how to use your own data.
 
 Compare two sample groups and return adjusted p-values for each phylotype. This test uses unpaired Wilcoxon test with BH correction. For more options, see the command line version below.
 
