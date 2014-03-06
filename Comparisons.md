@@ -3,7 +3,7 @@
 ## Group-wise comparisons
 
 Let us first read simulated example data.  See
-[read.profiling](reading) on how to use your own data.
+[read.profiling](reading) on how to use your own data. 
 
 
 ```r
@@ -12,7 +12,7 @@ library(microbiome)
 
 # Load data (here simulated example data)
 data.directory <- system.file("extdata", package = "microbiome")
-dat <- read.profiling(level = "L2", method = "frpa", data.dir = data.directory, 
+hitchip.data <- read.profiling(level = "L2", method = "frpa", data.dir = data.directory, 
     log10 = TRUE)
 
 # Read simulated example metadata
@@ -22,7 +22,7 @@ metadata <- read.xls(metadata.file, as.is = TRUE)
 rownames(metadata) <- metadata$sampleID
 
 # Ensure that the samples are in the same order in HITChip data and metadata
-metadata <- metadata[colnames(dat), ]
+metadata <- metadata[colnames(hitchip.data), ]
 head(metadata)
 ```
 
@@ -37,33 +37,9 @@ head(metadata)
 ```
 
 
-### Two-group comparison (Wilcoxon test)
+### Comparing of two or more groups with a parametric test (linear model; ANOVA)
 
-Compare males and females in simulated toy data. The sampleIDs in G1
-and G2 must match with input matrix columns. Compare two sample groups
-and return adjusted p-values for each phylotype. This test uses
-unpaired Wilcoxon test with BH correction.
-
-
-```r
-# Define your sample groups
-males <- subset(metadata, gender == "M")$sampleID
-females <- subset(metadata, gender == "F")$sampleID
-
-# Calculate Wilcoxon test with BH p-value correction for genus.matrix
-pval <- check.wilcoxon(dat, G1 = males, G2 = females, p.adjust.method = "BH", 
-    sort = TRUE)
-
-# Investigate the top findings
-head(pval)
-```
-
-
-
-### Comparison of multiple groups (ANOVA)
-
-If you have more than two groups, use ANOVA. NOTE: the HITChip data
-(dat) must be at log10 scale!
+NOTE: the HITChip data (hitchip.data) must be at log10 scale!
 
 
 ```r
@@ -72,7 +48,7 @@ group <- metadata$diet
 names(group) <- metadata$sampleID
 
 # Calculate p-values for multi-group comparison
-pvals <- check.anova(dat, group, p.adjust.method = "BH", sort = FALSE)
+pvals <- check.anova(hitchip.data, group, p.adjust.method = "BH", sort = TRUE)
 
 # Write the results to a table
 write.table(pvals, file = "myfile.tab", quote = F)
@@ -80,7 +56,29 @@ write.table(pvals, file = "myfile.tab", quote = F)
 
 
 
-## Limma
+### Wilcoxon test (only for two-group comparison)
 
-Limma is the another method for pairwise comparisons. See the separate
-[limma page](limma).
+If the data remarkably violates Gaussian assumptions, you need to use
+non-parametric test, Wilcoxon is one option for two group
+comparison. Here we compare males and females in simulated toy
+data. The sampleIDs in G1 and G2 must match with input matrix
+columns. Compare two sample groups and return adjusted p-values for
+each phylotype. This test uses unpaired Wilcoxon test with BH
+correction.
+
+
+```r
+# Define your sample groups
+males <- subset(metadata, gender == "M")$sampleID
+females <- subset(metadata, gender == "F")$sampleID
+
+# Calculate Wilcoxon test with BH p-value correction for genus.matrix
+pval <- check.wilcoxon(hitchip.data, G1 = males, G2 = females, p.adjust.method = "BH", 
+    sort = TRUE)
+
+# Investigate the top findings
+head(pval)
+```
+
+
+
