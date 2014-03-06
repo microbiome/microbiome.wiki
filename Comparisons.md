@@ -19,6 +19,7 @@ dat <- read.profiling(level = "L2", method = "frpa", data.dir = data.directory,
 library(gdata)
 metadata.file <- paste(data.directory, "/metadata.xls", sep = "")
 metadata <- read.xls(metadata.file, as.is = TRUE)
+rownames(metadata) <- metadata$sampleID
 
 # Ensure that the samples are in the same order in HITChip data and metadata
 metadata <- metadata[colnames(dat), ]
@@ -26,13 +27,13 @@ head(metadata)
 ```
 
 ```
-##      sampleID time age bmi subjectID group gender diet  X
-## NA       <NA>   NA  NA  NA      <NA>  <NA>   <NA> <NA> NA
-## NA.1     <NA>   NA  NA  NA      <NA>  <NA>   <NA> <NA> NA
-## NA.2     <NA>   NA  NA  NA      <NA>  <NA>   <NA> <NA> NA
-## NA.3     <NA>   NA  NA  NA      <NA>  <NA>   <NA> <NA> NA
-## NA.4     <NA>   NA  NA  NA      <NA>  <NA>   <NA> <NA> NA
-## NA.5     <NA>   NA  NA  NA      <NA>  <NA>   <NA> <NA> NA
+##          sampleID time   age   bmi   subjectID   group gender      diet  X
+## Sample.1 Sample.1    1 85.84 32.29 subjectID-1 group-3      M Beverages NA
+## Sample.2 Sample.2    2 94.63 23.11 subjectID-2 group-1      M Beverages NA
+## Sample.3 Sample.3    3 99.95 36.19 subjectID-3 group-1      F   Carrots NA
+## Sample.4 Sample.4    4 20.31 31.64 subjectID-4 group-3      M   Carrots NA
+## Sample.5 Sample.5    1 23.24 28.47 subjectID-1 group-2      F  Apricots NA
+## Sample.6 Sample.6    2 58.36 28.22 subjectID-2 group-1      F  Apricots NA
 ```
 
 

@@ -17,6 +17,7 @@ dat <- read.profiling(level = "L2", method = "frpa", data.dir = data.directory, 
 library(gdata)
 metadata.file <- paste(data.directory, "/metadata.xls", sep = "")
 metadata <- read.xls(metadata.file, as.is = TRUE)
+rownames(metadata) <- metadata$sampleID
 
 # Ensure that the samples are in the same order in 
 # HITChip data and metadata
