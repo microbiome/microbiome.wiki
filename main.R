@@ -22,6 +22,7 @@ fs <- c("Comparisons.Rmd")
 #fs <- c("Installation.Rmd")
 #fs <- c("ROC.Rmd")
 #fs <- c("limma.Rmd")
+fs <- c("Phylogeny.Rmd")
 
 for (f in setdiff(fs, "Installation.Rmd")) { 
     print(f)
