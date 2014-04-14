@@ -11,7 +11,8 @@ l2.log10.simulated <- t(peerj32$microbes)
 
 # Pick example data and visualize
 x <- l2.log10.simulated[,1]
-p <- phylo.barplot(x, color.level = "L1", title = "My title")
+phylogeny.info <- GetPhylogeny("HITChip")
+p <- phylo.barplot(x, color.level = "L1", title = "My title", phylogeny.info = phylogeny.info)
 ```
 
 
