@@ -13,7 +13,7 @@ genus.matrix.log10.simulated <- read.profiling(level = "oligo",
 			     	      	       log10 = TRUE)  
 
 # Stability: 
-stability <- calculate.stability(genus.matrix.log10.simulated)$stability
+stability <- estimate.stability(genus.matrix.log10.simulated)$stability
 ```
 
 ### Stability analysis in time

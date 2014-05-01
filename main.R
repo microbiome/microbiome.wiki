@@ -6,7 +6,7 @@ fs <- sample(list.files(pattern = ".Rmd$"))
 #fs <- "SQL.Rmd"
 #fs <- "Heatmap.Rmd"
 #fs <- c("RDA.Rmd", "LatentClassAnalysis.Rmd", "NetResponse.Rmd")
-fs <- c("Barplots.Rmd")
+#fs <- c("Barplots.Rmd")
 #fs <- c("RPA.Rmd")
 #fs <- c("Clustering.Rmd")
 #fs <- c("wurcomputer.Rmd")
@@ -14,7 +14,7 @@ fs <- c("Barplots.Rmd")
 #fs <- c("RDA.Rmd")
 fs <- c("Comparisons.Rmd")
 #fs <- c("RPAtest.Rmd")
-#fs <- c("Stability.Rmd")
+fs <- c("Stability.Rmd")
 #fs <- "Diversity.Rmd"
 #fs <- "RDA.Rmd"
 #fs <- "Density.Rmd"
