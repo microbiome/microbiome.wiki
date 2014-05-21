@@ -14,7 +14,8 @@ fs <- sample(list.files(pattern = ".Rmd$"))
 #fs <- c("RDA.Rmd")
 fs <- c("Comparisons.Rmd")
 #fs <- c("RPAtest.Rmd")
-fs <- c("Stability.Rmd")
+#fs <- c("Stability.Rmd")
+fs <- c("Core.Rmd")
 #fs <- "Diversity.Rmd"
 #fs <- "RDA.Rmd"
 #fs <- "Density.Rmd"

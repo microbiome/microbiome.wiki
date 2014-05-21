@@ -5,10 +5,9 @@ Examples on determining the common core microbiota for the given profiling data 
 
 ```r
 library(microbiome)
-data.directory <- system.file("extdata", package = "microbiome")
-genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "frpa", 
-    data.dir = data.directory, log10 = TRUE)
-core <- createCore(genus.matrix.log10.simulated, I.thr = 1.8)
+data(peerj32)
+mydata <- t(peerj32$microbes)
+core <- createCore(mydata)
 ```
 
 
@@ -25,10 +24,17 @@ tmp <- Core3D(core)
 ```r
 
 # Core 2D visualization
-tmp <- Core2D(core, colnum = 3)
+tmp <- Core2D(core)
 ```
 
 ![plot of chunk core-example2](figure/core-example22.png) 
+
+```r
+
+tmp <- core_heatmap(mydata)
+```
+
+![plot of chunk core-example2](figure/core-example23.png) 
 
 
 
@@ -36,6 +42,9 @@ tmp <- Core2D(core, colnum = 3)
 ### Bootstrap, cumulative plot and core frequencies 
 
 <pre><code>bs <- bootstrap.microbes(dat, Nsample = ncol(dat), minPrev = 2, I.thr = low.thresh, Nboot = nb, ncore = 1)
+# Load Phylogeny
+phylogeny.info <- GetPhylogeny("HITChip")
+# Plotting
 fnam <- plot_cumulative(bs, writedir, nam, ylim = c(-1,1), phylogeny.info = phylogeny.info)
 write.table(bs, file = "CoreFrequencies", sep = "\t", row.names = F, quote = F)
 </pre></code>

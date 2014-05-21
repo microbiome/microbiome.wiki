@@ -4,9 +4,9 @@ Examples on determining the common core microbiota for the given profiling data 
 
 ```{r core-example, message=FALSE, warning=FALSE}
 library(microbiome)
-data.directory <- system.file("extdata", package = "microbiome")
-genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "frpa", data.dir = data.directory, log10 = TRUE)  
-core <- createCore(genus.matrix.log10.simulated, I.thr = 1.8)
+data(peerj32); 
+mydata <- t(peerj32$microbes)
+core <- createCore(mydata)
 ```
 
 ### Visualize the core
@@ -16,7 +16,9 @@ core <- createCore(genus.matrix.log10.simulated, I.thr = 1.8)
 tmp <- Core3D(core)
 
 # Core 2D visualization
-tmp <- Core2D(core, colnum = 3)
+tmp <- Core2D(core)
+
+tmp <- core_heatmap(mydata)
 ```
 
 
