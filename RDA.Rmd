@@ -57,6 +57,6 @@ y <- factor(annot$time); names(y) <- rownames(annot)
 Bag.res <- Bagged.RDA.Feature.Selection(t(l2), y, sig.thresh=0.05, nboot=100)
 
 # Visualize
-plot.bagged.RDA(Bag.res, y)
+PlotBaggedRDA(Bag.res, y)
 ```
 

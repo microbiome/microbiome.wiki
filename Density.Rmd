@@ -38,7 +38,7 @@ set.seed(423542)
 proj <- microbiome::project.data(dat1[, sample(ncol(dat1), 10)], type = "PCA")
 
 # Produce the plot
-p <- density.plot(proj)
+p <- densityplot(proj)
 
 # Visualize
 print(p)
