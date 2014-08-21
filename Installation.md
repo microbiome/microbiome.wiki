@@ -16,11 +16,8 @@ Open R. Then Install dependencies from the Tools panel, or run the following com
 
 ```r
 source("http://www.bioconductor.org/biocLite.R")
-biocLite(c("ade4", "fastcluster", "df2json", "rjson", "gplots", "devtools", 
-    "ggplot2", "MASS", "methods", "minet", "mixOmics", "plyr", "qvalue", "reshape2", 
-    "RPA", "svDialogs", "vegan", "WGCNA"))
+biocLite(c("ade4", "fastcluster", "df2json", "rjson", "gplots", "devtools", "ggplot2","MASS","minet","mixOmics", "plyr","qvalue","reshape2","RPA","svDialogs","vegan","WGCNA"))
 ```
-
 
 If some of these installations fail, ensure from the tools panel that
 you have access to CRAN and Bioconductor repositories, then return to
@@ -35,12 +32,11 @@ The microbiome package contains general data analysis routines. Install the pack
 
 
 ```r
-library(devtools)  # Load the devtools package
-install_github(repo = "microbiome", username = "microbiome")  # Install the package
+library(devtools) # Load the devtools package
+install_github(repo = "microbiome", username = "microbiome") # Install the package
 # Test installation by loading the microbiome package in R
 library("microbiome")
 ```
-
 
 Try out [examples](analysis)!
 
@@ -51,13 +47,12 @@ The HITChipDB package contains additional routines to fetch and preprocess HITCh
 
 
 ```r
-library(devtools)  # Load the devtools package
-install_github(repo = "HITChipDB", username = "microbiome")  # Install the package
-# Also install RMySQL, multicore and tcltk !  Test installation by loading
-# the microbiome package in R
+library(devtools) # Load the devtools package
+install_github(repo = "HITChipDB", username = "microbiome") # Install the package
+# Also install RMySQL, multicore and tcltk !
+# Test installation by loading the microbiome package in R
 library("HITChipDB")
 ```
-
 
 Try out [examples](analysis)!
 
