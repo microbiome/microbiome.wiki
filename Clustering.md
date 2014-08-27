@@ -65,6 +65,8 @@ plot(density(mydata[unimodal,]), main = unimodal)
 plot(density(mydata[bimodal,]), main = bimodal)
 ```
 
+![plot of chunk bimodality](figure/bimodality.png) 
+
 ## Save clustering image to a file
 
 Save in PDF:
