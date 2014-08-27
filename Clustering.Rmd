@@ -41,6 +41,23 @@ To retrieve all clusters that exceed a given threshold, including nested groups,
 all.clusters <- get.hclust.groups(mydata, corr.th = 0.8, recursive = TRUE, min.size = 2, metric = "pearson") 
 ```
 
+## Bimodality quantification
+
+Calculate coefficients of bimodality (used in [Shade et
+al.](http://mbio.asm.org/content/5/4/e01371-14)) for taxa in an
+example data set, and plot the taxa with the lowest and highest score:
+
+```{r bimodality, message=FALSE, warning=FALSE, eval=FALSE}
+library(microbiome)
+data(peerj32); 
+mydata <- t(peerj32$microbes)
+bs <- apply(mydata, 1, coefficient.of.bimodality)
+unimodal <- names(which.min(bs))
+bimodal <- names(which.max(bs))
+par(mfrow = c(1,2))
+plot(density(mydata[unimodal,]), main = unimodal)
+plot(density(mydata[bimodal,]), main = bimodal)
+```
 
 ## Save clustering image to a file
 
