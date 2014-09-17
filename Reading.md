@@ -10,29 +10,32 @@ has systematically outperformed sum and ave in benchmarking tests.
 
 ```r
 # Load the package
-library(microbiome, quietly = TRUE)
+library(microbiome, quietly = TRUE)  
 
-# Same but specify the data on command line.  Replace the data.directory
-# with the directory where your own data is stored.
+# Same but specify the data on command line. 
+# Replace the data.directory with the directory where your own data is stored.
 data.directory <- system.file("extdata", package = "microbiome")
-genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "frpa", 
-    data.dir = data.directory, log10 = TRUE)
+hitchip.data <- read.profiling(level = "L2", method = "frpa", 
+			  data.dir = data.directory, log10 = TRUE)  
 
-# Oligo level data in original domain: specifying the data directory on
-# command line
-oligo.matrix.nolog.simulated <- read.profiling(level = "oligo", data.dir = data.directory, 
-    log10 = FALSE)
+# Oligo level data in original domain: specifying the data directory on command line
+oligo.data <- read.profiling(level = "oligo", 
+			     data.dir = data.directory, log10 = FALSE)  
 
 # Oligo-phylogeny mapping table
-phylogeny.info <- read.profiling(level = "phylogeny.full", data.dir = data.directory)
+phylogeny.info <- read.profiling(level = "phylogeny.full", 
+	       	  		       data.dir = data.directory)
+
+# Oligo-phylogeny mapping table also accessible with
+phylogeny.info.full <- GetPhylogeny("HITChip", "full")
+phylogeny.info.filtered <- GetPhylogeny("HITChip", "filtered")
 ```
 
-
-## Read metadata from file
+## Reading metadata from Excel file
 
 An easy way to provide sample metadata is to create a tab-separated 
 metadata file. You can create the file in Excel, export 
-it to tab-separated csv format. The standard (and self-explanatory) field names include 'sampleID', 'time', 'subjectID', 'group', 'gender', 'diet', 'age'. You can leave these out include further fields. See this [example file](https://raw.github.com/microbiome/microbiome/master/inst/extdata/metadata.tab). 
+it to tab-separated csv format. The standard (and self-explanatory) field names include 'sampleID', 'time', 'subjectID', 'group', 'gender', 'diet', 'age'. You can leave these out include further fields. See this [example file](https://raw.github.com/microbiome/microbiome/master/inst/extdata/metadata.xls). 
 
 The example metadata file can be read from the microbiome package with:
 
@@ -42,12 +45,13 @@ library(microbiome, quietly = TRUE)
 
 # Path to example data. You can replace this with your own directory.
 data.directory <- system.file("extdata", package = "microbiome")
-metadata.example.file <- paste(data.directory, "/metadata.tab", sep = "")
 
-# Read the file
-metadata.simulated <- read.csv(metadata.example.file, sep = "\t", as.is = TRUE)
+# Read simulated example metadata
+library(gdata)
+metadata.file <- paste(data.directory, "/metadata.xls", sep = "")
+metadata <- read.xls(metadata.file, as.is = TRUE)
+rownames(metadata) <- metadata$sampleID
 ```
-
 
 
 ## Read data from old profiling script versions
@@ -58,12 +62,7 @@ metadata.simulated <- read.csv(metadata.example.file, sep = "\t", as.is = TRUE)
 library(microbiome, quietly = TRUE)
 
 # Read L2 sum in log10
-L2.log10 <- read.profiling(level = "L2", method = "sum", data.dir = "data.directory/", 
-    log10 = TRUE)
-
-# Oligo level data in original domain
-oligo.nolog <- read.profiling(level = "oligo", data.dir = "data.directory/", 
-    log10 = FALSE)
+hitchip.data <- read.profiling(level = "L2", method = "sum", 
+	    			 data.dir = "data.directory/", log10 = TRUE)  
 ```
-
 

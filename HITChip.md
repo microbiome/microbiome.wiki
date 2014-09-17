@@ -14,20 +14,18 @@ instructions, contact the [admins](contact).
 
 
 ```r
-# First update the HITChipDB package
+# First update the HITChipDB package 
 library(devtools)
 install_github(repo = "HITChipDB", username = "microbiome")
 
 # Load the package
 library(HITChipDB)
 
-# Run profiling script over FTP NOTE: need to ssh port forwarding for
-# localhost first - detailed instructions from the admins!  NOTE: request
-# the correct dbpwd and port from the admins (see above)
-params <- run.profiling.script(dbuser = "root", dbpwd = "array", dbname = "Phyloarray", 
-    host = "127.0.0.1", port = ask.correct.port.number.from.admins)
+# Run profiling script over FTP
+# NOTE: need to ssh port forwarding for localhost first - detailed instructions from the admins!
+# NOTE: request the correct dbpwd and port from the admins (see above)
+params <- run.profiling.script(dbuser = "root", dbpwd = "array", dbname = "Phyloarray", host = '127.0.0.1', port = ask.correct.port.number.from.admins) 
 ```
-
 
 This prompts you through profiling options described in [full instructions](protocol).
 

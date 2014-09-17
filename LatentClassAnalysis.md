@@ -10,24 +10,23 @@ library(netresponse)
 res <- generate.toydata(Dim = 2)
 D <- res$data
 component.means <- res$means
-component.sds <- res$sds
+component.sds   <- res$sds
 
 # Fit the mixture
 m <- mixture.model(D, mixture.method = "vdp", pca.basis = FALSE)
 
-# Plot the data, and indicate estimated modes with colors.  If data
-# dimensionality exceeds 2, the results are visualized on PCA projection
-# (with pca.basis = TRUE the data is projected on PCA coordinates; without
-# loss of information. This trick can help to avoid overlearning as the
-# variational mixture relies on diagonal covariance matrices, so the
-# ellipsoidal axes of the Gaussian modes are parallel to the coordinate
-# axes.)
-p <- PlotMixtureMultivariate(D, means = m$mu, sds = m$sd, ws = m$w, modes = apply(m$qofz, 
-    1, which.max))
+# Plot the data, and indicate estimated modes with colors. 
+# If data dimensionality exceeds 2, 
+# the results are visualized on PCA projection
+# (with pca.basis = TRUE the data is projected on PCA coordinates;
+# without loss of information. This trick can help to avoid overlearning 
+# as the variational mixture relies
+# on diagonal covariance matrices, so the ellipsoidal axes of the 
+# Gaussian modes are parallel to the coordinate axes.)
+p <- PlotMixtureMultivariate(D, means = m$mu, sds = m$sd, ws = m$w, modes = apply(m$qofz,1,which.max))
 ```
 
 ![plot of chunk LCA2](figure/LCA2.png) 
-
 
 ### Univariate (infinite) Gaussian mixture model
 
@@ -41,17 +40,15 @@ library(netresponse)
 x <- c(rnorm(200), rnorm(200, mean = 5))
 
 # Variational Dirichlet process univariate Gaussian mixture
-m <- mixture.model(x, mixture.method = "vdp", max.responses = 10)
+m <- mixture.model(x, mixture.method = "vdp", max.responses = 10) 
 
 # Plot the data and estimated modes
-p <- PlotMixtureUnivariate(x, means = m$mu, sds = m$sd, ws = m$w, binwidth = 0.1, 
-    qofz = m$qofz)
+p <- PlotMixtureUnivariate(x, means = m$mu, sds = m$sd, ws = m$w, binwidth = 0.1, qofz = m$qofz)
 
 print(p)
 ```
 
 ![plot of chunk LCA1](figure/LCA1.png) 
-
 
 
 ### Version information
@@ -62,47 +59,47 @@ sessionInfo()
 ```
 
 ```
-## R version 2.15.3 (2013-03-01)
+## R version 3.1.1 (2014-07-10)
 ## Platform: x86_64-pc-linux-gnu (64-bit)
 ## 
 ## locale:
 ##  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
 ##  [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
 ##  [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
-##  [7] LC_PAPER=C                 LC_NAME=C                 
+##  [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
 ##  [9] LC_ADDRESS=C               LC_TELEPHONE=C            
 ## [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 ## 
 ## attached base packages:
-##  [1] grid      splines   parallel  stats     graphics  grDevices utils    
-##  [8] datasets  methods   base     
+## [1] grid      parallel  stats     graphics  grDevices utils     datasets 
+## [8] methods   base     
 ## 
 ## other attached packages:
-##  [1] netresponse_1.13.10 Rgraphviz_2.2.1     RColorBrewer_1.0-5 
-##  [4] mclust_4.1          graph_1.36.2        igraph_0.6.5-2     
-##  [7] dmt_0.8.10          Matrix_1.0-12       mvtnorm_0.9-9994   
-## [10] ade4_1.5-2          microbiome_0.4.25   WGCNA_1.27-1       
-## [13] doParallel_1.0.1    iterators_1.0.6     foreach_1.4.0      
-## [16] reshape_0.8.4       cluster_1.14.4      Hmisc_3.10-1.1     
-## [19] survival_2.37-4     flashClust_1.01-2   dynamicTreeCut_1.21
-## [22] impute_1.32.0       vegan_2.0-7         permute_0.7-0      
-## [25] svDialogs_0.9-54    svGUI_0.9-54        RPA_1.15.41        
-## [28] affydata_1.11.17    affy_1.36.1         Biobase_2.18.0     
-## [31] BiocGenerics_0.4.0  reshape2_1.2.2      qvalue_1.32.0      
-## [34] plyr_1.8            mixOmics_4.1-4      pheatmap_0.7.4     
-## [37] lattice_0.20-15     rgl_0.93.935        igraph0_0.5.7      
-## [40] minet_3.12.0        infotheo_1.1.1      MASS_7.3-23        
-## [43] ggplot2_0.9.3.1     fastcluster_1.1.11  knitr_1.2          
+##  [1] netresponse_1.16.0 Rgraphviz_2.8.1    RColorBrewer_1.0-5
+##  [4] qvalue_1.38.0      minet_3.20.1       mclust_4.3        
+##  [7] graph_1.42.0       infotheo_1.2.0     igraph_0.7.1      
+## [10] dmt_0.8.20         MASS_7.3-34        mvtnorm_1.0-0     
+## [13] gdata_2.13.3       ggplot2_1.0.0      microbiome_0.99.0 
+## [16] reshape_0.8.5      vegan_2.0-10       lattice_0.20-29   
+## [19] permute_0.8-3      e1071_1.6-4        knitr_1.6         
 ## 
 ## loaded via a namespace (and not attached):
-##  [1] affyio_1.26.0         BiocInstaller_1.8.3   codetools_0.2-8      
-##  [4] colorspace_1.2-2      dichromat_2.0-0       digest_0.6.3         
-##  [7] evaluate_0.4.3        formatR_0.7           gtable_0.1.2         
-## [10] labeling_0.1          munsell_0.4           preprocessCore_1.20.0
-## [13] proto_0.3-10          scales_0.2.3          stats4_2.15.3        
-## [16] stringr_0.6.2         tcltk_2.15.3          tools_2.15.3         
-## [19] zlibbioc_1.4.0
+##  [1] acepack_1.3-3.3     BiocGenerics_0.10.0 class_7.3-11       
+##  [4] cluster_1.15.3      codetools_0.2-9     colorspace_1.2-4   
+##  [7] df2json_0.0.2       digest_0.6.4        doParallel_1.0.8   
+## [10] dynamicTreeCut_1.62 evaluate_0.5.5      fastcluster_1.1.13 
+## [13] flashClust_1.01-2   foreach_1.4.2       foreign_0.8-61     
+## [16] formatR_1.0         Formula_1.1-2       gtable_0.1.2       
+## [19] gtools_3.4.1        Hmisc_3.14-5        impute_1.38.1      
+## [22] iterators_1.0.7     labeling_0.3        latticeExtra_0.6-26
+## [25] Matrix_1.1-4        matrixStats_0.10.0  mixOmics_5.0-3     
+## [28] munsell_0.4.2       nnet_7.3-8          pheatmap_0.7.7     
+## [31] plyr_1.8.1          proto_0.3-10        Rcpp_0.11.2        
+## [34] reshape2_1.4        RGCCA_2.0           rgl_0.94.1131      
+## [37] rjson_0.2.14        R.methodsS3_1.6.1   rpart_4.1-8        
+## [40] scales_0.2.4        splines_3.1.1       stats4_3.1.1       
+## [43] stringr_0.6.2       survival_2.37-7     tcltk_3.1.1        
+## [46] tools_3.1.1         WGCNA_1.41-1
 ```
-
 
 

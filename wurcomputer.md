@@ -22,10 +22,9 @@ To extract MITChip data, give the command in R:
 
 
 ```r
-library(HITChipDB)
+library(HITChipDB) 
 params <- run.profiling.script(dbuser = "mit", dbpwd = "passu", dbname = "phyloarray_mit")
 ```
-
 
 This prompts you through profiling options described in [full
 instructions](protocol).
@@ -37,10 +36,9 @@ To extract PITChip data (older chip), give the command in R:
 
 
 ```r
-library(HITChipDB)
+library(HITChipDB) 
 params <- run.profiling.script(dbuser = "pit", dbpwd = "passu", dbname = "phyloarray_pit")
 ```
-
 
 This prompts you through profiling options described in [full
 instructions](protocol).
@@ -53,10 +51,9 @@ To extract PITChip data (new chip), give the command in R:
 
 
 ```r
-library(HITChipDB)
+library(HITChipDB) 
 params <- run.profiling.script(dbuser = "pit", dbpwd = "passu", dbname = "pitchipdb")
 ```
-
 
 This prompts you through profiling options described in [full
 instructions](protocol).
@@ -68,10 +65,9 @@ To extract ChickChip data (older chip), give the command in R:
 
 
 ```r
-library(HITChipDB)
+library(HITChipDB) 
 params <- run.profiling.script(dbuser = "mit", dbpwd = "passu", dbname = "chickchipdb")
 ```
-
 
 This prompts you through profiling options described in [full
 instructions](protocol).

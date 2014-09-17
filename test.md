@@ -11,18 +11,16 @@
 
 
 
-
 ### Obtaining the data
 
 Read the JSON data file
 
 
 ```r
-qplot(c(1, 2, 3))
+qplot(c(1,2,3))
 ```
 
 ```
 ## Error: $ operator is invalid for atomic vectors
 ```
-
 

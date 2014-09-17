@@ -4,25 +4,20 @@ A basic example of ROC/AUC analysis with simulated random data.
 
 
 ```r
-
 # Get example data
 library(microbiome, quietly = TRUE)
 data.directory <- system.file("extdata", package = "microbiome")
-l2.log.simulated <- read.profiling(level = "L2", data.dir = data.directory, 
-    log10 = TRUE)
+l2.log.simulated <- read.profiling(level = "L2", 
+                             data.dir = data.directory, log10 = TRUE)
 ```
 
 ```
-## Reading
-## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/L2-frpa.tab
-```
-
-```
+## Reading /home/lei/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/L2-frpa.tab
 ## Logarithmizing the data
 ```
 
 ```r
-hitchip.matrix <- l2.log.simulated
+hitchip.matrix <- l2.log.simulated  
 
 # Define two random groups for demonstration purpose
 g1 <- sample(colnames(hitchip.matrix), 10)
@@ -31,18 +26,16 @@ g2 <- setdiff(colnames(hitchip.matrix), g1)
 # Compare the two groups with t-test
 pvalues <- c()
 for (tax in rownames(hitchip.matrix)) {
-    pvalues[[tax]] <- t.test(hitchip.matrix[tax, g1], hitchip.matrix[tax, g2])$p.value
+  pvalues[[tax]] <- t.test(hitchip.matrix[tax, g1], hitchip.matrix[tax, g2])$p.value
 }
 
 # Order the taxa based on the p-values
 ordered.results <- names(sort(pvalues))
 
-# Assume there are some known true positives (here just randomly picked
-# for demonstration)
+# Assume there are some known true positives (here just randomly picked for demonstration)
 true.positives <- sample(rownames(hitchip.matrix), 10)
 
-# Overall ROC analysis (this will give the cumulative TPR and FPR along
-# the ordered list)
+# Overall ROC analysis (this will give the cumulative TPR and FPR along the ordered list)
 res <- roc(ordered.results, true.positives)
 
 # Calculate ROC/AUC value
@@ -51,15 +44,13 @@ print(auc)
 ```
 
 ```
-## [1] 0.4883
+## [1] 0.4583
 ```
 
 ```r
-
 # Plot ROC curve
 roc.plot(ordered.results, true.positives, line = TRUE)
 ```
 
 ![plot of chunk roc-example](figure/roc-example.png) 
-
 

@@ -8,12 +8,11 @@ Let us first read simulated example data.  See
 
 ```r
 # Load the package
-library(microbiome)
+library(microbiome)  
 
-# Load data (here simulated example data)
+# Load data (here simulated example data) 
 data.directory <- system.file("extdata", package = "microbiome")
-hitchip.data <- read.profiling(level = "L2", method = "frpa", data.dir = data.directory, 
-    log10 = TRUE)
+hitchip.data <- read.profiling(level = "L2", method = "frpa", data.dir = data.directory, log10 = TRUE)  
 
 # Read simulated example metadata
 library(gdata)
@@ -21,8 +20,9 @@ metadata.file <- paste(data.directory, "/metadata.xls", sep = "")
 metadata <- read.xls(metadata.file, as.is = TRUE)
 rownames(metadata) <- metadata$sampleID
 
-# Ensure that the samples are in the same order in HITChip data and metadata
-metadata <- metadata[colnames(hitchip.data), ]
+# Ensure that the samples are in the same order in 
+# HITChip data and metadata
+metadata <- metadata[colnames(hitchip.data),]
 head(metadata)
 ```
 
@@ -35,7 +35,6 @@ head(metadata)
 ## Sample.5 Sample.5    1 23.24 28.47 subjectID-1 group-2      F  Apricots NA
 ## Sample.6 Sample.6    2 58.36 28.22 subjectID-2 group-1      F  Apricots NA
 ```
-
 
 ### Comparing of two or more groups with a parametric test (linear model; ANOVA)
 
@@ -55,7 +54,6 @@ write.table(pvals, file = "myfile.tab", quote = F)
 ```
 
 
-
 ### Wilcoxon test (only for two-group comparison)
 
 If the data remarkably violates Gaussian assumptions, you need to use
@@ -73,12 +71,10 @@ males <- subset(metadata, gender == "M")$sampleID
 females <- subset(metadata, gender == "F")$sampleID
 
 # Calculate Wilcoxon test with BH p-value correction for genus.matrix
-pval <- check.wilcoxon(hitchip.data, G1 = males, G2 = females, p.adjust.method = "BH", 
-    sort = TRUE)
+pval <- check.wilcoxon(hitchip.data, G1 = males, G2 = females, p.adjust.method = "BH", sort = TRUE)  
 
 # Investigate the top findings
 head(pval)
 ```
-
 
 

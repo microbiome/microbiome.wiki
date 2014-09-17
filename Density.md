@@ -9,12 +9,10 @@ Load (and install if needed) the necessary R libraries:
 
 
 ```r
-# Microbiome package, see: https://github.com/microbiome/microbiome To
-# install the package, use: library(devtools, quietly = TRUE);
-# install_github('microbiome', 'microbiome', ref = 'master')
+# Microbiome package, see: https://github.com/microbiome/microbiome To install the package, use:
+#library(devtools, quietly = TRUE); install_github("microbiome", "microbiome", ref = "master") 
 library(microbiome, quietly = TRUE)
 ```
-
 
 ### Get example data
 
@@ -24,12 +22,11 @@ metabolism based on data from [Lahti et al. PeerJ 1:e32,
 
 
 ```r
-data(peerj32)  # From https://peerj.com/articles/32/
-dat1 <- peerj32$lipids  # Lipids (44 samples x 389 lipids)
-dat2 <- peerj32$microbes  # Microbiota (44 samples x 130 bacteria)
+data(peerj32) # From https://peerj.com/articles/32/
+dat1 <- peerj32$lipids # Lipids (44 samples x 389 lipids)
+dat2 <- peerj32$microbes # Microbiota (44 samples x 130 bacteria)
 meta <- peerj32$meta
 ```
-
 
 
 
@@ -39,8 +36,7 @@ Visualize deviation of all bacteria from their population mean (smaller: blue; h
 
 
 ```r
-# Project data on 2D display with PCA (visualize subjects based on 20 random
-# features)
+# Project data on 2D display with PCA (visualize subjects based on 20 random features)
 set.seed(423542)
 proj <- microbiome::project.data(dat1[, sample(ncol(dat1), 10)], type = "PCA")
 
@@ -53,17 +49,15 @@ print(p)
 
 ![plot of chunk density](figure/density.png) 
 
-
 ### Same with ggplot2
 
 The above example gives a shortcut for the following:
 
 
 ```r
-
 # Arrange projected data onto a data frame
 coms <- intersect(rownames(proj), rownames(meta))
-df <- as.data.frame(cbind(proj[coms, ], meta[coms, ]))
+df <- as.data.frame(cbind(proj[coms,], meta[coms,]))
 names(df) <- c("x", "y", colnames(meta))
 df$time <- factor(df$time)
 
@@ -74,15 +68,14 @@ bw <- c(bandwidth.nrd(df[["x"]]), bandwidth.nrd(df[["y"]]))
 # Construct the figure with ggplot2
 library(ggplot2)
 theme_set(theme_bw(15))
-p <- ggplot(df)
+p <- ggplot(df) 
 
 # Add densities
-p <- p + stat_density2d(aes(x = x, y = y, fill = ..density..), geom = "raster", 
-    stat_params = list(h = bw, contour = F), geom_params = list())
-p <- p + scale_fill_gradient(low = "white", high = "black")
+p <- p + stat_density2d(aes(x = x, y = y, fill=..density..), geom="raster", stat_params = list(h = bw, contour = F), geom_params = list()) 
+p <- p + scale_fill_gradient(low="white", high="black") 
 
 # Add points
-p <- p + geom_point(aes(x = x, y = y, color = subject), size = 1.5)
+p <- p + geom_point(aes(x = x, y = y, color = subject), size = 1.5) 
 
 # Add labels
 p <- p + xlab("PCA 1") + ylab("PCA 2") + ggtitle("Density plot")
@@ -93,6 +86,5 @@ print(p)
 ```
 
 ![plot of chunk density2](figure/density2.png) 
-
 
 

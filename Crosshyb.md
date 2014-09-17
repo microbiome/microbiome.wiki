@@ -14,22 +14,22 @@ res <- PlotCrosshyb(tax.level = "L1", rounding = 1, show.plot = FALSE)
 ```
 
 ```
-## Reading
-## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/phylogeny.filtered.tab
+## Reading /home/lei/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/phylogeny.filtered.tab
+## No cross-hybriziation at L1 level
 ```
 
 ```r
-
 # Pick the crosshyb table and figure
 crosshyb.table <- res$data
 p <- res$plot
 
-# Plot the figure
+# Plot the figure    
 print(p)
 ```
 
-![plot of chunk chyb](figure/chyb.png) 
-
+```
+## NULL
+```
 
 
 ### Further examples
@@ -39,28 +39,28 @@ Investigate species-species cross-hybridization within the Dialister L2 group
 
 ```r
 # Pick the phylogeny which was used to summarize probes to species level
-phylogeny.info <- GetPhylogeny("HITChip", "filtered")
+phylogeny.info <- GetPhylogeny("HITChip", "filtered") 
 ```
 
 ```
-## Reading
-## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/phylogeny.filtered.tab
+## Reading /home/lei/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/phylogeny.filtered.tab
 ```
 
 ```r
-
 # Select species belonging to Dialister L2 group
 mytaxa <- levelmap("Dialister", level.from = "L2", level.to = "species", phylogeny.info = phylogeny.info)[[1]]
 
 # Check cross-hyb between Dialister species
-res <- PlotCrosshyb(tax.level = "species", selected.taxa = mytaxa, rounding = 0, 
-    phylogeny.info = phylogeny.info)
+res <- PlotCrosshyb(tax.level = "species", selected.taxa = mytaxa, rounding = 0, phylogeny.info = phylogeny.info)
+```
+
+```
+## Reading /home/lei/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/phylogeny.filtered.tab
 ```
 
 ![plot of chunk chyb2](figure/chyb2.png) 
 
 ```r
-
 # Check the cross-hyb data as well
 head(res$data)
 ```
@@ -74,5 +74,4 @@ head(res$data)
 ## 5              uncultured bacterium MG10      Dialister invisus     0.00
 ## 6                      Dialister invisus Dialister pneumosintes    33.33
 ```
-
 

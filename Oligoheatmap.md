@@ -8,39 +8,23 @@ Reproduce and modify the oligo heatmap of the [run.profiling.script](profiling).
 data.directory <- system.file("extdata", package = "microbiome")
 
 # Read Oligo level data in original domain
-oligo.matrix.log10.simulated <- read.profiling(level = "oligo", data.dir = data.directory, 
-    log10 = TRUE)
+oligo.matrix.log10.simulated <- read.profiling(level = "oligo", 
+			              data.dir = data.directory, log10 = TRUE)
 ```
 
 ```
-## Reading
-## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/oligoprofile.tab
-```
-
-```
+## Reading /home/lei/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/oligoprofile.tab
 ## Logarithmizing the data
 ```
 
 ```r
-
 # Read Oligo-phylogeny mapping table (two methods):
-phylogeny.info <- GetPhylogeny("HITChip")
+phylogeny.info <- GetPhylogeny("HITChip", "full")
 ```
 
 ```
-## Reading
-## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/phylogeny.full.tab
+## Reading /home/lei/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/phylogeny.full.tab
 ```
-
-```r
-phylogeny.info <- read.profiling(level = "phylogeny.info", data.dir = data.directory)
-```
-
-```
-## Reading
-## /home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata/phylogeny.full.tab
-```
-
 
 Save the image in a file (too large to be opened directly in
 R). To prevent ordering of the rows, use hclust.method = NULL in the
@@ -50,11 +34,15 @@ function call:
 ```r
 library(microbiome)
 ppcm <- 150
-png(filename = "oligoprofileClustering.png", width = max(trunc(ppcm * 21), trunc(ppcm * 
-    21 * ncol(oligo.matrix.log10.simulated)/70)), height = trunc(ppcm * 29.7))
-tmp <- PlotPhylochipHeatmap(oligo.matrix.log10.simulated, phylogeny.info, level = "L1", 
-    metric = "pearson")
+png(filename = "oligoprofileClustering.png", 
+     width = max(trunc(ppcm*21), 
+                 trunc(ppcm*21*ncol(oligo.matrix.log10.simulated)/70)), 
+     height = trunc(ppcm*29.7))
+
+
+library(HITChipDB)
+tmp <- PlotPhylochipHeatmap(oligo.matrix.log10.simulated, 
+				phylogeny.info, level = "L1", metric = "pearson")
 dev.off()
 ```
-
 

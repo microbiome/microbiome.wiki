@@ -1,19 +1,24 @@
 ### Coloured Barplots
 
-The following example picks 20 random species from a species data vector and visualizes them as ordered barplot colored according to the L2 group. 
+The following example picks 20 random species from a species data vector and visualizes them as ordered barplot colored according to the L2 group. Here with simulated example data. See [read.profiling](reading) to use your own data files.
 
 
 ```r
 library(microbiome, quietly = TRUE)
-x <- read.profiling(level = "species", data.dir = system.file("extdata", package = "microbiome"), 
-    log10 = TRUE)[, 1]
-x <- sample(x, 20)
-p <- phylo.barplot(x, color.level = "L2", title = "My title")
+
+# Microbiota profiling data. Read as: bacteria x samples matrix
+data(peerj32)  # From https://peerj.com/articles/32/
+l2.log10.simulated <- t(peerj32$microbes)
+
+# Pick example data and visualize
+x <- l2.log10.simulated[,1]
+phylogeny.info <- GetPhylogeny("HITChip")
+p <- phylo.barplot(x, color.level = "L1", title = "My title", phylogeny.info = phylogeny.info)
 ```
 
-![plot of chunk barplot-example](figure/barplot-example.png) 
-
-
+```
+## Error: object 'x.level' not found
+```
 
 
 ### A longer version with source code
@@ -22,52 +27,40 @@ The following example picks 20 random species and visualizes the HITChip signal 
 
 
 ```r
-# Load the package
-library(microbiome)
+# Load Phylogeny
+phylogeny.info <- GetPhylogeny("HITChip")
 
-# Load simulated oligo-level data:
+# Get example data 
 data.directory <- system.file("extdata", package = "microbiome")
-species.matrix.log.simulated <- read.profiling(level = "species", data.dir = data.directory, 
-    log10 = TRUE)
-phylogeny.info <- read.profiling(level = "phylogeny.full", data.dir = data.directory)
+species.log10.simulated <- read.profiling(level = "species", method = "frpa", data.dir = data.directory, log10 = TRUE)  
 
 # Pick 20 species from first sample at random
-species <- rownames(species.matrix.log.simulated)[sample(1033, 20)]
+taxa <- rownames(species.log10.simulated)[sample(nrow(species.log10.simulated), 20)]
 
-# Signal of the selected species at first sample
-signal <- species.matrix.log.simulated[species, 1]
+# Signal of the selected taxa at first sample
+signal <- species.log10.simulated[taxa,1]
 
-# Higher-level taxonomic groups for the species
-l2 <- droplevels(levelmap(species, level.from = "species", level.to = "L2", 
-    phylogeny.info = phylogeny.info)$L2)
+# Higher-level taxonomic groups for the taxa
+l2 <- droplevels(levelmap(taxa, level.from = "taxa", level.to = "L2", phylogeny.info = phylogeny.info)$L2)
 ```
 
 ```
-## Error: $ operator is invalid for atomic vectors
-```
-
-```r
-l1 <- droplevels(levelmap(species, level.from = "species", level.to = "L1", 
-    phylogeny.info = phylogeny.info)$L1)
-```
-
-```
-## Error: $ operator is invalid for atomic vectors
+## Error: object 'sl' not found
 ```
 
 ```r
+l1 <- droplevels(levelmap(taxa, level.from = "taxa", level.to = "L1", phylogeny.info = phylogeny.info)$L1)
+```
 
+```
+## Error: object 'sl' not found
+```
+
+```r
 # Collect all into a data.frame
 df <- list()
-df$species <- species
+df$taxa <- taxa
 df$L2 <- l2
-```
-
-```
-## Error: object 'l2' not found
-```
-
-```r
 df$L1 <- l1
 ```
 
@@ -78,7 +71,13 @@ df$L1 <- l1
 ```r
 df$signal <- signal
 df <- data.frame(df)
+```
 
+```
+## Error: arguments imply differing number of rows: 20, 44
+```
+
+```r
 # Define colors for L1/L2 groups
 l2.colors <- rainbow(length(unique(df$L2)))
 names(l2.colors) <- as.character(unique(df$L2))
@@ -90,21 +89,47 @@ names(l1.colors) <- as.character(unique(df$L1))
 m <- melt(df)
 
 # Sort by signal (ie. change order of factors for plot)
-df <- within(df, species <- factor(species, levels = species[order(abs(signal))]))
+df <- within(df, taxa <- factor(taxa, levels = taxa[order(abs(signal))]))
 
 # Plot the image
-p <- ggplot(aes(x = species, y = signal, fill = L2), data = df)
-p <- p + scale_fill_manual(values = l2.colors[as.character(levels(df$L2))])
+p <- ggplot(aes(x = taxa, y = signal, fill = L2), data = df) 
+```
 
-p <- p + geom_bar(position = "identity", stat = "identity") + theme_bw() + coord_flip()
+```
+## Error: ggplot2 doesn't know how to deal with data of class list
+```
+
+```r
+p <- p + scale_fill_manual(values = l2.colors[as.character(levels(df$L2))])
+```
+
+```
+## Error: non-numeric argument to binary operator
+```
+
+```r
+p <- p + geom_bar(position="identity", stat = "identity") + theme_bw() + coord_flip()
+```
+
+```
+## Error: non-numeric argument to binary operator
+```
+
+```r
 p <- p + ylab("Fold change") + xlab("") + ggtitle("My barplot")
-p <- p + theme(legend.position = "right")
-p <- p + theme(panel.border = element_rect())
+```
+
+```
+## Error: non-numeric argument to binary operator
+```
+
+```r
+p <- p + theme(legend.position="right")
+p <- p + theme(panel.border=element_rect())
 
 print(p)
 ```
 
 ```
-## Error: object 'L2' not found
+## NULL
 ```
-
