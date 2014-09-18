@@ -5,11 +5,10 @@ Examples on determining the common core microbiota for the given profiling data 
 
 ```r
 library(microbiome)
-data(peerj32)
+data(peerj32); 
 mydata <- t(peerj32$microbes)
 core <- createCore(mydata)
 ```
-
 
 ### Visualize the core
 
@@ -19,23 +18,22 @@ core <- createCore(mydata)
 tmp <- Core3D(core)
 ```
 
-![plot of chunk core-example2](figure/core-example21.png) 
+```
+## Error: could not find function "Core3D"
+```
 
 ```r
-
 # Core 2D visualization
 tmp <- Core2D(core)
 ```
 
-![plot of chunk core-example2](figure/core-example22.png) 
+![plot of chunk core-example2](figure/core-example21.png) 
 
 ```r
-
 tmp <- core_heatmap(mydata)
 ```
 
-![plot of chunk core-example2](figure/core-example23.png) 
-
+![plot of chunk core-example2](figure/core-example22.png) 
 
 
 <!--

@@ -16,7 +16,7 @@ Project high-dimensional data on two-dimensional plane by various methods includ
 library(microbiome, quietly = TRUE)
 data.directory <- system.file("extdata", package = "microbiome")
 genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "frpa", 
-    data.dir = data.directory, log10 = TRUE)
+			              data.dir = data.directory, log10 = TRUE)
 
 # Note: transpose the data matrix into samples x features
 proj <- project.data(t(genus.matrix.log10.simulated), type = "MDS.nonmetric")
@@ -35,15 +35,13 @@ proj <- project.data(t(genus.matrix.log10.simulated), type = "MDS.nonmetric")
 ```
 
 ```r
-
 # Plot the projection
-library(ggplot2)
+library(ggplot2); 
 theme_set(theme_bw(15))
 ggplot(aes(x = Comp.1, y = Comp.2), data = proj) + geom_point()
 ```
 
 ![plot of chunk visu-example](figure/visu-example.png) 
-
 
 Plot the projection with sample names:
 
@@ -55,7 +53,6 @@ ggplot(aes(x = Comp.1, y = Comp.2, label = rownames(proj)), data = proj) + geom_
 ![plot of chunk visu-example2](figure/visu-example2.png) 
 
 
-
 ### Plotting trends
 
 Plot subject age versus phylotype abundance with smoothed confidence intervals:
@@ -65,13 +62,12 @@ Plot subject age versus phylotype abundance with smoothed confidence intervals:
 library(microbiome)
 N <- 250
 df <- data.frame(age = sort(runif(N, 0, 100)), hitchip = rnorm(N))
-p <- vwReg(hitchip ~ age, df, shade = TRUE, mweight = TRUE, verbose = FALSE)
-p <- p + xlab("Age (y)") + ylab("HITChip Signal")
+p <- vwReg(hitchip~age, df, shade = TRUE, mweight = TRUE, verbose = FALSE)
+p <- p + xlab("Age (y)") + ylab("HITChip Signal") 
 print(p)
 ```
 
 ![plot of chunk visu-example3](figure/visu-example3.png) 
-
 
 ### Visualization utilities
 
@@ -85,46 +81,47 @@ sessionInfo()
 ```
 
 ```
-## R version 2.15.3 (2013-03-01)
+## R version 3.1.1 (2014-07-10)
 ## Platform: x86_64-pc-linux-gnu (64-bit)
 ## 
 ## locale:
 ##  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
 ##  [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
 ##  [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
-##  [7] LC_PAPER=C                 LC_NAME=C                 
+##  [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
 ##  [9] LC_ADDRESS=C               LC_TELEPHONE=C            
 ## [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 ## 
 ## attached base packages:
-##  [1] grid      splines   parallel  stats     graphics  grDevices utils    
-##  [8] datasets  methods   base     
+## [1] grid      parallel  stats     graphics  grDevices utils     datasets 
+## [8] methods   base     
 ## 
 ## other attached packages:
-##  [1] googleVis_0.4.2     netresponse_1.13.07 Rgraphviz_2.2.1    
-##  [4] RColorBrewer_1.0-5  mclust_4.1          graph_1.36.2       
-##  [7] dmt_0.8.10          Matrix_1.0-12       mvtnorm_0.9-9994   
-## [10] microbiome_0.4.18   WGCNA_1.27-1        doParallel_1.0.1   
-## [13] iterators_1.0.6     foreach_1.4.0       reshape_0.8.4      
-## [16] cluster_1.14.4      Hmisc_3.10-1.1      survival_2.37-4    
-## [19] flashClust_1.01-2   dynamicTreeCut_1.21 impute_1.32.0      
-## [22] vegan_2.0-7         permute_0.7-0       svDialogs_0.9-54   
-## [25] svGUI_0.9-54        RPA_1.15.38         affydata_1.11.17   
-## [28] affy_1.36.1         Biobase_2.18.0      BiocGenerics_0.4.0 
-## [31] reshape2_1.2.2      qvalue_1.32.0       plyr_1.8           
-## [34] mixOmics_4.1-4      pheatmap_0.7.4      lattice_0.20-15    
-## [37] rgl_0.93.935        igraph0_0.5.7       minet_3.12.0       
-## [40] infotheo_1.1.1      MASS_7.3-23         ggplot2_0.9.3.1    
-## [43] fastcluster_1.1.9   knitr_1.2          
+##  [1] limma_3.20.9       gdata_2.13.3       googleVis_0.5.5   
+##  [4] netresponse_1.16.0 Rgraphviz_2.8.1    RColorBrewer_1.0-5
+##  [7] qvalue_1.38.0      minet_3.20.1       mclust_4.4        
+## [10] graph_1.42.0       infotheo_1.2.0     igraph_0.7.1      
+## [13] dmt_0.8.20         MASS_7.3-34        mvtnorm_1.0-0     
+## [16] ggplot2_1.0.0      microbiome_0.99.2  reshape_0.8.5     
+## [19] vegan_2.0-10       lattice_0.20-29    permute_0.8-3     
+## [22] e1071_1.6-4        knitr_1.6         
 ## 
 ## loaded via a namespace (and not attached):
-##  [1] affyio_1.26.0         BiocInstaller_1.8.3   codetools_0.2-8      
-##  [4] colorspace_1.2-2      dichromat_2.0-0       digest_0.6.3         
-##  [7] evaluate_0.4.3        formatR_0.7           gtable_0.1.2         
-## [10] labeling_0.1          munsell_0.4           preprocessCore_1.20.0
-## [13] proto_0.3-10          RJSONIO_1.0-3         scales_0.2.3         
-## [16] stats4_2.15.3         stringr_0.6.2         tcltk_2.15.3         
-## [19] tools_2.15.3          zlibbioc_1.4.0
+##  [1] acepack_1.3-3.3     BiocGenerics_0.10.0 class_7.3-11       
+##  [4] cluster_1.15.3      codetools_0.2-9     colorspace_1.2-4   
+##  [7] df2json_0.0.2       digest_0.6.4        doParallel_1.0.8   
+## [10] dynamicTreeCut_1.62 evaluate_0.5.5      fastcluster_1.1.13 
+## [13] flashClust_1.01-2   foreach_1.4.2       foreign_0.8-61     
+## [16] formatR_1.0         Formula_1.1-2       gtable_0.1.2       
+## [19] gtools_3.4.1        Hmisc_3.14-5        impute_1.38.1      
+## [22] iterators_1.0.7     labeling_0.3        latticeExtra_0.6-26
+## [25] Matrix_1.1-4        matrixStats_0.10.0  mixOmics_5.0-3     
+## [28] munsell_0.4.2       nnet_7.3-8          pheatmap_0.7.7     
+## [31] plyr_1.8.1          proto_0.3-10        Rcpp_0.11.2        
+## [34] reshape2_1.4        RGCCA_2.0           rgl_0.94.1131      
+## [37] rjson_0.2.14        RJSONIO_1.3-0       R.methodsS3_1.6.1  
+## [40] rpart_4.1-8         scales_0.2.4        splines_3.1.1      
+## [43] stats4_3.1.1        stringr_0.6.2       survival_2.37-7    
+## [46] tcltk_3.1.1         tools_3.1.1         WGCNA_1.41-1
 ```
-
 

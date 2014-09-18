@@ -12,7 +12,8 @@ If you provide sample metadata in the standard format described below, you will 
 # Load the package
 library(microbiome)
 
-# Define file path for the simulated data (replace this with your own)
+# Define file path for the simulated data
+# (replace this with your own)
 data.directory <- system.file("extdata", package = "microbiome")
 metadata.example.file <- paste(data.directory, "/metadata.tab", sep = "")
 
@@ -20,7 +21,7 @@ metadata.example.file <- paste(data.directory, "/metadata.tab", sep = "")
 metadata.simulated <- read.csv(metadata.example.file, sep = "\t", as.is = TRUE)
 
 # Check the first metadata entries
-print(head(metadata.simulated))
+print(head(metadata.simulated)) 
 ```
 
 ```
@@ -34,30 +35,32 @@ print(head(metadata.simulated))
 ```
 
 
-
 The metadata needs to contain the following fields: sampleID, subjectID, group, and time. Additional fields, such as age, gender, diet, etc. can be included. To create your own metadata, define the data.frame. Here we show an example with the simulated data:
 
 
 
 ```r
 # Define data directory where the files can be found
-data.directory <- system.file("extdata", package = "microbiome")
+data.directory <- system.file("extdata", package = "microbiome")  
 
 # Read logarithmized L2-nmf data (phylotypes vs. samples):
 genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "frpa", 
-    data.dir = data.directory, log10 = TRUE)
+			             data.dir = data.directory, log10 = TRUE)  
 
 # Determine sample size
 N <- ncol(genus.matrix.log10.simulated)
 
 # Create some random sample information for the metadata
-metadata.simulated <- data.frame(list(sampleID = colnames(genus.matrix.log10.simulated), 
-    subjectID = paste("subjectID", rep(1:4, 5)), group = sample(paste("group", 
-        rep(1:4, 5))), time = paste("group", rep(1:4, 5)), age = runif(N, 0, 
-        100), gender = sample(c("M", "F"), N, replace = TRUE), diet = sample(c("Apricots", 
-        "Beverages", "Carrots"), N, replace = TRUE)))
+metadata.simulated <- data.frame(list(
+              sampleID = colnames(genus.matrix.log10.simulated),
+	      subjectID = paste("subjectID", rep(1:4, 5)),
+	      group = sample(paste("group", rep(1:4, 5))),
+	      time = paste("group", rep(1:4, 5)),
+              age = runif(N, 0, 100),
+              gender = sample(c("M", "F"), N, replace = TRUE),
+              diet = sample(c("Apricots", "Beverages", "Carrots"), 
+	      N, replace = TRUE)))
 ```
-
 
 
 We can also add functions to read metadata directly from a text file. Kindly provide an example data set, and we can work it out..
@@ -73,7 +76,6 @@ output.dir <- GenerateSimulatedData(output.dir = ".")
 ```
 
 
-
 The simulated data files are available as part of this package. Check the simulated data directory as follows:
 
 
@@ -82,6 +84,5 @@ print(system.file("extdata", package = "microbiome"))
 ```
 
 ```
-## [1] "/home/lei/R/x86_64-pc-linux-gnu-library/2.15/microbiome/extdata"
+## [1] "/home/antagomir/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata"
 ```
-

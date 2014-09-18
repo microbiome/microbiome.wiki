@@ -18,14 +18,13 @@ library(microbiome)
 data.directory <- system.file("extdata", package = "microbiome")
 metadata.example.file <- paste(data.directory, "/metadata.tab", sep = "")
 metadata.simulated <- read.csv(metadata.example.file, sep = "\t", as.is = TRUE)
-splitted.data <- pick.training.samples(metadata.simulated, training.fraction = 0.8, 
-    rseed = 1463)
+splitted.data <- pick.training.samples(metadata.simulated, 
+	      	 			training.fraction = 0.80, rseed = 1463)
 ```
 
 ```
 ## Error: could not find function "pick.training.samples"
 ```
-
 
 
 
