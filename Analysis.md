@@ -21,7 +21,7 @@ report any problems to [the admins](contact).
 
 ### Analysis 
 [Clustering](clustering)  
-[Core microbiota](core)  
+[Core microbiota](https://github.com/microbiome/microbiome/blob/master/vignettes/vignette.md)  
 [Correlation analysis](metrics)  
 [Cross-hybridization](crosshyb)  
 [Diversity analysis](diversity)  
@@ -53,7 +53,4 @@ report any problems to [the admins](contact).
 [Utilities](utilities)  
 [Experimental code](experimental)  
 
-### Data
-[Data sets](data)  
-[Generate toy data](data)
 
