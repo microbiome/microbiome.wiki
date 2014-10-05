@@ -46,7 +46,11 @@ cc <- cross.correlate(metadata.simulated, t(l2.log10.simulated),
 ```
 
 ```
+<<<<<<< HEAD
 ## Error: 'x' and 'y' must have the same length
+=======
+## Error: object 'metadata.simulated' not found
+>>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ```
 
 ```r
@@ -54,7 +58,11 @@ print(head(cc))
 ```
 
 ```
+<<<<<<< HEAD
 ## Error: error in evaluating the argument 'x' in selecting a method for function 'head': Error: object 'cc' not found
+=======
+## Error: object 'cc' not found
+>>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ```
 
 
@@ -67,7 +75,11 @@ cc <- cross.correlate(metadata.simulated, t(l2.log10.simulated), mode = "matrix"
 ```
 
 ```
+<<<<<<< HEAD
 ## Error: 'x' and 'y' must have the same length
+=======
+## Error: object 'metadata.simulated' not found
+>>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ```
 
 ```r

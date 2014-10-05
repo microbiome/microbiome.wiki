@@ -13,7 +13,11 @@ oligo.matrix.log10.simulated <- read.profiling(level = "oligo",
 ```
 
 ```
+<<<<<<< HEAD
 ## Reading /home/lei/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/oligoprofile.tab
+=======
+## Reading /home/antagomir/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/oligoprofile.tab
+>>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ## Logarithmizing the data
 ```
 
@@ -23,7 +27,11 @@ phylogeny.info <- GetPhylogeny("HITChip", "full")
 ```
 
 ```
+<<<<<<< HEAD
 ## Reading /home/lei/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/phylogeny.full.tab
+=======
+## Reading /home/antagomir/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/phylogeny.full.tab
+>>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ```
 
 Save the image in a file (too large to be opened directly in

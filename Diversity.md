@@ -11,7 +11,11 @@ oligo.matrix.nolog <- read.profiling(level = "oligo",
 ```
 
 ```
+<<<<<<< HEAD
 ## Reading /home/lei/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/oligoprofile.tab
+=======
+## Reading /home/antagomir/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/oligoprofile.tab
+>>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ```
 
 ```r
@@ -81,7 +85,11 @@ oligo.matrix.nolog <- read.profiling(level = "oligo",
 ```
 
 ```
+<<<<<<< HEAD
 ## Reading /home/lei/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/oligoprofile.tab
+=======
+## Reading /home/antagomir/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/oligoprofile.tab
+>>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ```
 
 ```r
@@ -90,7 +98,11 @@ phylogeny.info <- GetPhylogeny("HITChip", "filtered")
 ```
 
 ```
+<<<<<<< HEAD
 ## Reading /home/lei/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/phylogeny.filtered.tab
+=======
+## Reading /home/antagomir/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/phylogeny.filtered.tab
+>>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ```
 
 ```r

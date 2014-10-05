@@ -52,6 +52,7 @@ topTable(fit, coef = coef.index)
 ```
 
 ```
+<<<<<<< HEAD
 ##                                     logFC AveExpr       t   P.Value
 ## Clostridium thermocellum et rel.   -1.966   2.641 -50.174 2.936e-22
 ## Megamonas hypermegale et rel.      -1.972   3.109 -48.124 6.636e-22
@@ -74,6 +75,30 @@ topTable(fit, coef = coef.index)
 ## Veillonella                        9.059e-08  9.690
 ## Ruminococcus obeum et rel.         9.269e-08  9.544
 ## Megasphaera elsdenii et rel.       5.049e-07  7.675
+=======
+##                                logFC AveExpr      t   P.Value adj.P.Val
+## Xanthomonadaceae              -2.030   3.040 -47.80 7.576e-22 5.801e-20
+## Corynebacterium               -2.059   3.142 -47.40 8.924e-22 5.801e-20
+## Aeromonas                     -2.005   2.694 -43.94 3.915e-21 1.696e-19
+## Bacillus                      -2.053   3.176 -43.25 5.337e-21 1.735e-19
+## Haemophilus                   -2.103   2.988 -34.28 4.902e-19 1.275e-17
+## Lactococcus                   -1.944   3.178 -28.50 1.742e-17 3.774e-16
+## Prevotella ruminicola et rel. -1.958   3.070 -24.98 2.181e-16 4.051e-15
+## Escherichia coli et rel.      -2.330   3.974 -13.65 1.678e-11 2.727e-10
+## Akkermansia                   -2.025   4.339 -12.61 6.898e-11 9.964e-10
+## Bacteroides stercoris et rel. -1.784   3.809 -11.80 2.195e-10 2.853e-09
+##                                   B
+## Xanthomonadaceae              40.31
+## Corynebacterium               40.14
+## Aeromonas                     38.65
+## Bacillus                      38.34
+## Haemophilus                   33.73
+## Lactococcus                   30.05
+## Prevotella ruminicola et rel. 27.44
+## Escherichia coli et rel.      15.74
+## Akkermansia                   14.26
+## Bacteroides stercoris et rel. 13.06
+>>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ```
 
 ```r
@@ -99,8 +124,13 @@ print(sort(pvalues.limma[pvalues.limma < 0.05]))
 ```
 
 ```
+<<<<<<< HEAD
 ##  [1] 3.816e-20 4.313e-20 7.741e-20 1.427e-17 1.599e-14 8.478e-11 1.430e-09
 ##  [8] 9.059e-08 9.269e-08 5.049e-07 2.150e-02
+=======
+##  [1] 5.801e-20 5.801e-20 1.696e-19 1.735e-19 1.275e-17 3.774e-16 4.051e-15
+##  [8] 2.727e-10 9.964e-10 2.853e-09 3.248e-02 3.248e-02
+>>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ```
 
 ### Comparison between limma and t-test

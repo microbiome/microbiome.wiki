@@ -93,6 +93,7 @@ df <- within(df, taxa <- factor(taxa, levels = taxa[order(abs(signal))]))
 
 # Plot the image
 p <- ggplot(aes(x = taxa, y = signal, fill = L2), data = df) 
+<<<<<<< HEAD
 ```
 
 ```
@@ -100,6 +101,8 @@ p <- ggplot(aes(x = taxa, y = signal, fill = L2), data = df)
 ```
 
 ```r
+=======
+>>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 p <- p + scale_fill_manual(values = l2.colors[as.character(levels(df$L2))])
 ```
 
@@ -107,6 +110,7 @@ p <- p + scale_fill_manual(values = l2.colors[as.character(levels(df$L2))])
 ## Error: non-numeric argument to binary operator
 ```
 
+<<<<<<< HEAD
 ```r
 p <- p + geom_bar(position="identity", stat = "identity") + theme_bw() + coord_flip()
 ```
@@ -124,6 +128,10 @@ p <- p + ylab("Fold change") + xlab("") + ggtitle("My barplot")
 ```
 
 ```r
+=======
+p <- p + geom_bar(position="identity", stat = "identity") + theme_bw() + coord_flip()
+p <- p + ylab("Fold change") + xlab("") + ggtitle("My barplot")
+>>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 p <- p + theme(legend.position="right")
 p <- p + theme(panel.border=element_rect())
 

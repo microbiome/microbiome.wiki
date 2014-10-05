@@ -72,12 +72,21 @@ correlation.table <- microbiome::cmat2table(correlations)
 
 ```
 ## Error: object 'correlations' not found
+<<<<<<< HEAD
 ```
 
 ```r
 head(correlation.table)
 ```
 
+=======
+```
+
+```r
+head(correlation.table)
+```
+
+>>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ```
 ## Error: error in evaluating the argument 'x' in selecting a method for function 'head': Error: object 'correlation.table' not found
 ```
@@ -99,8 +108,9 @@ p <- microbiome::correlation.heatmap(correlation.table, "X1", "X2", fill = "Corr
 print(p)
 ```
 
-![plot of chunk heatmap-example-stars3](figure/heatmap-example-stars3.png) 
-
+```
+## Error: object 'L2' not found
+```
 
 ### Heatmaps with ggplot2
 
@@ -142,6 +152,7 @@ subtable <- subset(correlation.table, p.adj < 0.05)
 # Arrange the figure
 p <- ggplot(subtable, aes(x = X1, y = X2, fill = Correlation))
 ```
+<<<<<<< HEAD
 
 ```
 ## Error: object 'subtable' not found
@@ -157,6 +168,23 @@ p <- p + opts(axis.text.x=theme_text(angle = 90)) + xlab("") + ylab("")
 ```
 
 ```
+=======
+
+```
+## Error: object 'subtable' not found
+```
+
+```r
+p <- p + geom_tile() 
+p <- p + scale_fill_gradientn("Correlation", 
+       	 		       breaks = seq(from = -1, to = 1, by = 0.2), 
+			       colours = c("darkblue", "blue", "white", "red", "darkred"), 
+			       limits = c(-1,1)) 
+p <- p + opts(axis.text.x=theme_text(angle = 90)) + xlab("") + ylab("")
+```
+
+```
+>>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ## Error: Use 'theme' instead. (Defunct; last used in version 0.9.1)
 ```
 
@@ -176,7 +204,11 @@ print(p)
 ```
 
 ```
+<<<<<<< HEAD
 ## Error: arguments imply differing number of rows: 44, 400
+=======
+## Error: object 'L2' not found
+>>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ```
 
 ### Heatmap with text
@@ -223,6 +255,7 @@ df$X2 <- factor(df$X2)
 ```
 ## Error: replacement has 0 rows, data has 20
 ```
+<<<<<<< HEAD
 
 ```r
 p <- ggplot(df, aes(X1, X2, group=X2)) 
@@ -234,6 +267,19 @@ p <- p + theme(axis.text.x = element_text(angle = 60, vjust = 0.5)) + xlab("") +
 print(p)
 ```
 
+=======
+
+```r
+p <- ggplot(df, aes(X1, X2, group=X2)) 
+p <- p + geom_tile(aes(fill = Correlation)) 
+p <- p + geom_text(aes(fill = df$Correlation, label = round(df$Correlation, 1))) 
+#p <- p + scale_fill_gradient(low = "white", high = "red") 
+p <- p + scale_fill_gradientn("Correlation", breaks = seq(from = -1, to = 1,  by = 0.1), colours = c("blue", "white", "red"), limits = c(-1, 1))
+p <- p + theme(axis.text.x = element_text(angle = 60, vjust = 0.5)) + xlab("") + ylab("")
+print(p)
+```
+
+>>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ```
 ## Error: object 'Correlation' not found
 ```

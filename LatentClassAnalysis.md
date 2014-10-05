@@ -75,6 +75,7 @@ sessionInfo()
 ## [8] methods   base     
 ## 
 ## other attached packages:
+<<<<<<< HEAD
 ##  [1] netresponse_1.16.0 Rgraphviz_2.8.1    RColorBrewer_1.0-5
 ##  [4] qvalue_1.38.0      minet_3.20.1       mclust_4.3        
 ##  [7] graph_1.42.0       infotheo_1.2.0     igraph_0.7.1      
@@ -82,6 +83,16 @@ sessionInfo()
 ## [13] gdata_2.13.3       ggplot2_1.0.0      microbiome_0.99.0 
 ## [16] reshape_0.8.5      vegan_2.0-10       lattice_0.20-29   
 ## [19] permute_0.8-3      e1071_1.6-4        knitr_1.6         
+=======
+##  [1] limma_3.20.9       gdata_2.13.3       googleVis_0.5.5   
+##  [4] netresponse_1.16.0 Rgraphviz_2.8.1    RColorBrewer_1.0-5
+##  [7] qvalue_1.38.0      minet_3.20.1       mclust_4.4        
+## [10] graph_1.42.0       infotheo_1.2.0     igraph_0.7.1      
+## [13] dmt_0.8.20         MASS_7.3-34        mvtnorm_1.0-0     
+## [16] ggplot2_1.0.0      microbiome_0.99.2  reshape_0.8.5     
+## [19] vegan_2.0-10       lattice_0.20-29    permute_0.8-3     
+## [22] e1071_1.6-4        knitr_1.6         
+>>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ## 
 ## loaded via a namespace (and not attached):
 ##  [1] acepack_1.3-3.3     BiocGenerics_0.10.0 class_7.3-11       
@@ -96,10 +107,17 @@ sessionInfo()
 ## [28] munsell_0.4.2       nnet_7.3-8          pheatmap_0.7.7     
 ## [31] plyr_1.8.1          proto_0.3-10        Rcpp_0.11.2        
 ## [34] reshape2_1.4        RGCCA_2.0           rgl_0.94.1131      
+<<<<<<< HEAD
 ## [37] rjson_0.2.14        R.methodsS3_1.6.1   rpart_4.1-8        
 ## [40] scales_0.2.4        splines_3.1.1       stats4_3.1.1       
 ## [43] stringr_0.6.2       survival_2.37-7     tcltk_3.1.1        
 ## [46] tools_3.1.1         WGCNA_1.41-1
+=======
+## [37] rjson_0.2.14        RJSONIO_1.3-0       R.methodsS3_1.6.1  
+## [40] rpart_4.1-8         scales_0.2.4        splines_3.1.1      
+## [43] stats4_3.1.1        stringr_0.6.2       survival_2.37-7    
+## [46] tcltk_3.1.1         tools_3.1.1         WGCNA_1.41-1
+>>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ```
 
 
