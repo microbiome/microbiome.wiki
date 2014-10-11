@@ -1,17 +1,3 @@
-### Distance matrices
-
-Calculate dissimilarity matrix between input matrix columns. Here with simulated example data. See [read.profiling](reading) to use your own data files.
-
-```{r metrics-example, fig.width=8, fig.height=8, message=FALSE}
-library(microbiome, quietly = TRUE)
-
-# Microbiota profiling data. Read as: bacteria x samples matrix
-data(peerj32)  # From https://peerj.com/articles/32/
-l2.log10.simulated <- t(peerj32$microbes)
-
-d <- distance.matrix(l2.log10.simulated, method = "spearman")
-```
-
 
 ### Correlation analysis
 
