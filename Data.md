@@ -84,5 +84,9 @@ print(system.file("extdata", package = "microbiome"))
 ```
 
 ```
+<<<<<<< HEAD
+## [1] "/home/lei/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata"
+=======
 ## [1] "/home/antagomir/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata"
+>>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ```

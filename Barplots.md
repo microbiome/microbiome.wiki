@@ -61,13 +61,6 @@ l1 <- droplevels(levelmap(taxa, level.from = "taxa", level.to = "L1", phylogeny.
 df <- list()
 df$taxa <- taxa
 df$L2 <- l2
-```
-
-```
-## Error: object 'l2' not found
-```
-
-```r
 df$L1 <- l1
 ```
 
@@ -78,7 +71,13 @@ df$L1 <- l1
 ```r
 df$signal <- signal
 df <- data.frame(df)
+```
 
+```
+## Error: arguments imply differing number of rows: 20, 44
+```
+
+```r
 # Define colors for L1/L2 groups
 l2.colors <- rainbow(length(unique(df$L2)))
 names(l2.colors) <- as.character(unique(df$L2))
@@ -94,10 +93,45 @@ df <- within(df, taxa <- factor(taxa, levels = taxa[order(abs(signal))]))
 
 # Plot the image
 p <- ggplot(aes(x = taxa, y = signal, fill = L2), data = df) 
-p <- p + scale_fill_manual(values = l2.colors[as.character(levels(df$L2))])
+<<<<<<< HEAD
+```
 
+```
+## Error: ggplot2 doesn't know how to deal with data of class list
+```
+
+```r
+=======
+>>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
+p <- p + scale_fill_manual(values = l2.colors[as.character(levels(df$L2))])
+```
+
+```
+## Error: non-numeric argument to binary operator
+```
+
+<<<<<<< HEAD
+```r
+p <- p + geom_bar(position="identity", stat = "identity") + theme_bw() + coord_flip()
+```
+
+```
+## Error: non-numeric argument to binary operator
+```
+
+```r
+p <- p + ylab("Fold change") + xlab("") + ggtitle("My barplot")
+```
+
+```
+## Error: non-numeric argument to binary operator
+```
+
+```r
+=======
 p <- p + geom_bar(position="identity", stat = "identity") + theme_bw() + coord_flip()
 p <- p + ylab("Fold change") + xlab("") + ggtitle("My barplot")
+>>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 p <- p + theme(legend.position="right")
 p <- p + theme(panel.border=element_rect())
 
@@ -105,5 +139,5 @@ print(p)
 ```
 
 ```
-## Error: object 'L2' not found
+## NULL
 ```

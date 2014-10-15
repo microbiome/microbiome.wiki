@@ -49,7 +49,11 @@ genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "frpa",
 ```
 
 ```
+<<<<<<< HEAD
+## Reading /home/lei/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/L2-frpa.tab
+=======
 ## Reading /home/antagomir/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/L2-frpa.tab
+>>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ## Logarithmizing the data
 ```
 

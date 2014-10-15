@@ -52,6 +52,30 @@ topTable(fit, coef = coef.index)
 ```
 
 ```
+<<<<<<< HEAD
+##                                     logFC AveExpr       t   P.Value
+## Clostridium thermocellum et rel.   -1.966   2.641 -50.174 2.936e-22
+## Megamonas hypermegale et rel.      -1.972   3.109 -48.124 6.636e-22
+## Helicobacter                       -1.952   3.339 -45.745 1.786e-21
+## Propionibacterium                  -1.915   3.203 -34.478 4.389e-19
+## Enterobacter aerogenes et rel.     -1.820   3.788 -23.663 6.150e-16
+## Clostridium symbiosum et rel.      -2.397   4.915 -14.802 3.913e-12
+## Parabacteroides distasonis et rel. -2.519   4.160 -12.531 7.701e-11
+## Veillonella                        -1.723   3.512  -9.752 5.575e-09
+## Ruminococcus obeum et rel.         -2.103   5.535  -9.668 6.417e-09
+## Megasphaera elsdenii et rel.       -1.630   3.620  -8.646 3.884e-08
+##                                    adj.P.Val      B
+## Clostridium thermocellum et rel.   3.816e-20 41.260
+## Megamonas hypermegale et rel.      4.313e-20 40.442
+## Helicobacter                       7.741e-20 39.444
+## Propionibacterium                  1.427e-17 33.839
+## Enterobacter aerogenes et rel.     1.599e-14 26.358
+## Clostridium symbiosum et rel.      8.478e-11 17.247
+## Parabacteroides distasonis et rel. 1.430e-09 14.144
+## Veillonella                        9.059e-08  9.690
+## Ruminococcus obeum et rel.         9.269e-08  9.544
+## Megasphaera elsdenii et rel.       5.049e-07  7.675
+=======
 ##                                logFC AveExpr      t   P.Value adj.P.Val
 ## Xanthomonadaceae              -2.030   3.040 -47.80 7.576e-22 5.801e-20
 ## Corynebacterium               -2.059   3.142 -47.40 8.924e-22 5.801e-20
@@ -74,6 +98,7 @@ topTable(fit, coef = coef.index)
 ## Escherichia coli et rel.      15.74
 ## Akkermansia                   14.26
 ## Bacteroides stercoris et rel. 13.06
+>>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ```
 
 ```r
@@ -99,8 +124,13 @@ print(sort(pvalues.limma[pvalues.limma < 0.05]))
 ```
 
 ```
+<<<<<<< HEAD
+##  [1] 3.816e-20 4.313e-20 7.741e-20 1.427e-17 1.599e-14 8.478e-11 1.430e-09
+##  [8] 9.059e-08 9.269e-08 5.049e-07 2.150e-02
+=======
 ##  [1] 5.801e-20 5.801e-20 1.696e-19 1.735e-19 1.275e-17 3.774e-16 4.051e-15
 ##  [8] 2.727e-10 9.964e-10 2.853e-09 3.248e-02 3.248e-02
+>>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ```
 
 ### Comparison between limma and t-test
