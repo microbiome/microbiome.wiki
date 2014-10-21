@@ -50,7 +50,6 @@ report any problems to [the admins](contact).
 [SQL tools](sql)  
 
 ### Miscellaneous
-[Utilities](utilities)  
 [Experimental code](experimental)  
 
 
