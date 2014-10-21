@@ -45,8 +45,8 @@ report any problems to [the admins](contact).
 [Interactive motionchart](motionchart)  
 
 ### Data preprocessing and I/O
-[Extract data from SQL database (profiling)](profiling)  
-[Read preprocessed data](reading)  
+[Extract data from SQL database (profiling)](https://github.com/microbiome/HITChipDB/blob/master/vignettes/vignette.Rmd)  
+[Read preprocessed data](https://github.com/microbiome/microbiome/blob/master/vignettes/vignette.md)  
 [SQL tools](https://github.com/microbiome/HITChipDB/blob/master/vignettes/vignette.Rmd)  
 
 ### Miscellaneous
