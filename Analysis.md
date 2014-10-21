@@ -29,7 +29,7 @@ report any problems to [the admins](contact).
 [Latent Class Analysis](LatentClassAnalysis)  
 [Limma analysis](limma)  
 [Group-wise comparisons](comparisons)  
-[Phylogeny analysis](phylogeny)  
+[Phylogeny analysis](https://github.com/microbiome/microbiome/blob/master/vignettes/vignette.md)  
 [RDA](rda)  
 [ROC/AUC](roc)  
 [Similarity/Dissimilarity matrices](metrics)  
