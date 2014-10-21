@@ -47,7 +47,7 @@ report any problems to [the admins](contact).
 ### Data preprocessing and I/O
 [Extract data from SQL database (profiling)](profiling)  
 [Read preprocessed data](reading)  
-[SQL tools](sql)  
+[SQL tools](https://github.com/microbiome/HITChipDB/blob/master/vignettes/vignette.Rmd)  
 
 ### Miscellaneous
 [Experimental code](experimental)  
