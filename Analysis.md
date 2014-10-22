@@ -39,10 +39,10 @@ report any problems to [the admins](contact).
 [Barplots](barplots)  
 [Heatmaps](heatmap)  
 [Visualization](visualization)  
-[Density](density)  
+[Density](https://github.com/microbiome/microbiome/blob/master/vignettes/vignette.md)  
 [Hierarchical clustering](clustering)  
-[Histograms, Clusters](LatentClassAnalysis)  
-[Interactive motionchart](motionchart)  
+[Histograms, Clusters](https://github.com/microbiome/microbiome/blob/master/vignettes/vignette.md)  
+[Interactive motionchart](https://github.com/microbiome/microbiome/blob/master/vignettes/Motionchart.Rmd)  
 
 ### Data preprocessing and I/O
 [Extract data from SQL database (profiling)](https://github.com/microbiome/HITChipDB/blob/master/vignettes/vignette.Rmd)  

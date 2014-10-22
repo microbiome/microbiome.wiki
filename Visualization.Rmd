@@ -1,12 +1,3 @@
-### Clustering
-
-[Density](density)  
-[Hierarchical clustering](clustering)  
-[Heatmaps](heatmap)  
-[Interactive motionchart](motionchart)  
-[Histograms, Clusters](LatentClassAnalysis)  
-
-
 ### Data projections
 
 Project high-dimensional data on two-dimensional plane by various methods including PCA, MDS, Sammons mapping etc. (for visualization purposes; see help(project.data) for details):  
@@ -49,10 +40,4 @@ print(p)
 ### Visualization utilities
 
 * theme_bottom_border: ggplot2 theme
-
-### Version information
-
-```{r versioninfo}
-sessionInfo()
-```
 
