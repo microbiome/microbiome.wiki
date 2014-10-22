@@ -13,12 +13,4 @@ email list](contact). A typical workflow is as follows:
  1. [Read preprocessed data](wiki/Reading)
  1. [Analyse the data](wiki/Analysis)
 
-If you have any problems with the package, kindly [contact the
-admins](wiki/Contact).
-
-
-### For developers
-
-* [Complete function list](http://microbiome.github.com/staticdocs/)
-* [Developer instructions](wiki/Develop)
-
+We are currently updating the instructions. 
