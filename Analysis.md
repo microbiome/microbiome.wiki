@@ -38,7 +38,7 @@ report any problems to [the admins](contact).
 ### Visualization
 [Barplots](barplots)  
 [Heatmaps](heatmap)  
-[Visualization](visualization)  
+[Visualization](https://github.com/microbiome/microbiome/blob/master/vignettes/vignette.md)  
 [Density](https://github.com/microbiome/microbiome/blob/master/vignettes/vignette.md)  
 [Hierarchical clustering](clustering)  
 [Histograms, Clusters](https://github.com/microbiome/microbiome/blob/master/vignettes/vignette.md)  
