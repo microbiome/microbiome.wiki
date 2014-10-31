@@ -52,53 +52,28 @@ topTable(fit, coef = coef.index)
 ```
 
 ```
-<<<<<<< HEAD
-##                                     logFC AveExpr       t   P.Value
-## Clostridium thermocellum et rel.   -1.966   2.641 -50.174 2.936e-22
-## Megamonas hypermegale et rel.      -1.972   3.109 -48.124 6.636e-22
-## Helicobacter                       -1.952   3.339 -45.745 1.786e-21
-## Propionibacterium                  -1.915   3.203 -34.478 4.389e-19
-## Enterobacter aerogenes et rel.     -1.820   3.788 -23.663 6.150e-16
-## Clostridium symbiosum et rel.      -2.397   4.915 -14.802 3.913e-12
-## Parabacteroides distasonis et rel. -2.519   4.160 -12.531 7.701e-11
-## Veillonella                        -1.723   3.512  -9.752 5.575e-09
-## Ruminococcus obeum et rel.         -2.103   5.535  -9.668 6.417e-09
-## Megasphaera elsdenii et rel.       -1.630   3.620  -8.646 3.884e-08
-##                                    adj.P.Val      B
-## Clostridium thermocellum et rel.   3.816e-20 41.260
-## Megamonas hypermegale et rel.      4.313e-20 40.442
-## Helicobacter                       7.741e-20 39.444
-## Propionibacterium                  1.427e-17 33.839
-## Enterobacter aerogenes et rel.     1.599e-14 26.358
-## Clostridium symbiosum et rel.      8.478e-11 17.247
-## Parabacteroides distasonis et rel. 1.430e-09 14.144
-## Veillonella                        9.059e-08  9.690
-## Ruminococcus obeum et rel.         9.269e-08  9.544
-## Megasphaera elsdenii et rel.       5.049e-07  7.675
-=======
-##                                logFC AveExpr      t   P.Value adj.P.Val
-## Xanthomonadaceae              -2.030   3.040 -47.80 7.576e-22 5.801e-20
-## Corynebacterium               -2.059   3.142 -47.40 8.924e-22 5.801e-20
-## Aeromonas                     -2.005   2.694 -43.94 3.915e-21 1.696e-19
-## Bacillus                      -2.053   3.176 -43.25 5.337e-21 1.735e-19
-## Haemophilus                   -2.103   2.988 -34.28 4.902e-19 1.275e-17
-## Lactococcus                   -1.944   3.178 -28.50 1.742e-17 3.774e-16
-## Prevotella ruminicola et rel. -1.958   3.070 -24.98 2.181e-16 4.051e-15
-## Escherichia coli et rel.      -2.330   3.974 -13.65 1.678e-11 2.727e-10
-## Akkermansia                   -2.025   4.339 -12.61 6.898e-11 9.964e-10
-## Bacteroides stercoris et rel. -1.784   3.809 -11.80 2.195e-10 2.853e-09
-##                                   B
-## Xanthomonadaceae              40.31
-## Corynebacterium               40.14
-## Aeromonas                     38.65
-## Bacillus                      38.34
-## Haemophilus                   33.73
-## Lactococcus                   30.05
-## Prevotella ruminicola et rel. 27.44
-## Escherichia coli et rel.      15.74
-## Akkermansia                   14.26
-## Bacteroides stercoris et rel. 13.06
->>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
+##                                        logFC AveExpr       t   P.Value
+## Corynebacterium                       -1.972   3.142 -43.557 4.786e-21
+## Peptostreptococcus anaerobius et rel. -2.004   2.688 -42.592 7.404e-21
+## Lactobacillus plantarum et rel.       -1.999   3.964 -24.243 3.953e-16
+## Sutterella wadsworthia et rel.        -2.068   3.880 -16.868 3.627e-13
+## Uncultured Mollicutes                 -2.110   3.977 -11.872 2.003e-10
+## Clostridium nexile et rel.            -2.092   4.437 -11.447 3.766e-10
+## Serratia                              -1.826   2.870 -10.744 1.112e-09
+## Megasphaera elsdenii et rel.          -2.054   3.620  -9.976 3.858e-09
+## Streptococcus mitis et rel.           -1.824   4.358  -8.305 7.332e-08
+## Uncultured Clostridiales I            -2.008   4.515  -7.456 3.757e-07
+##                                       adj.P.Val      B
+## Corynebacterium                       4.812e-19 38.460
+## Peptostreptococcus anaerobius et rel. 4.812e-19 38.020
+## Lactobacillus plantarum et rel.       1.713e-14 26.854
+## Sutterella wadsworthia et rel.        1.179e-11 19.767
+## Uncultured Mollicutes                 5.207e-09 13.194
+## Clostridium nexile et rel.            8.159e-09 12.537
+## Serratia                              2.065e-08 11.411
+## Megasphaera elsdenii et rel.          6.269e-08 10.118
+## Streptococcus mitis et rel.           1.059e-06  7.064
+## Uncultured Clostridiales I            4.885e-06  5.374
 ```
 
 ```r
@@ -124,13 +99,8 @@ print(sort(pvalues.limma[pvalues.limma < 0.05]))
 ```
 
 ```
-<<<<<<< HEAD
-##  [1] 3.816e-20 4.313e-20 7.741e-20 1.427e-17 1.599e-14 8.478e-11 1.430e-09
-##  [8] 9.059e-08 9.269e-08 5.049e-07 2.150e-02
-=======
-##  [1] 5.801e-20 5.801e-20 1.696e-19 1.735e-19 1.275e-17 3.774e-16 4.051e-15
-##  [8] 2.727e-10 9.964e-10 2.853e-09 3.248e-02 3.248e-02
->>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
+##  [1] 4.812e-19 4.812e-19 1.713e-14 1.179e-11 5.207e-09 8.159e-09 2.065e-08
+##  [8] 6.269e-08 1.059e-06 4.885e-06
 ```
 
 ### Comparison between limma and t-test

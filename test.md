@@ -18,16 +18,9 @@ Read the JSON data file
 
 ```r
 qplot(c(1,2,3))
-<<<<<<< HEAD
 ```
 
 ```
 ## Error: $ operator is invalid for atomic vectors
 ```
 
-=======
-```
-
-![plot of chunk word_vs_time](figure/word_vs_time.png) 
-
->>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc

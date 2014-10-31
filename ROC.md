@@ -12,11 +12,7 @@ l2.log.simulated <- read.profiling(level = "L2",
 ```
 
 ```
-<<<<<<< HEAD
 ## Reading /home/lei/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/L2-frpa.tab
-=======
-## Reading /home/antagomir/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/L2-frpa.tab
->>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ## Logarithmizing the data
 ```
 
@@ -48,11 +44,7 @@ print(auc)
 ```
 
 ```
-<<<<<<< HEAD
-## [1] 0.4583
-=======
-## [1] 0.6117
->>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
+## [1] 0.5917
 ```
 
 ```r

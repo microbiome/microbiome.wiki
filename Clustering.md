@@ -36,6 +36,10 @@ with Benjamini-Hochberg method.
 significant.clusters <- hclust.significance(t(mydata), R = 1e3, min.size = 2, corr.th = 0.5, metric = "pearson", pvalue.threshold = 0.05) 
 ```
 
+```
+## Error: could not find function "hclust.significance"
+```
+
 
 ## Picking all groups that are higher than threshold (including nested groups)
 

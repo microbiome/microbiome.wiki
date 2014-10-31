@@ -33,7 +33,7 @@ The microbiome package contains general data analysis routines. Install the pack
 
 ```r
 library(devtools) # Load the devtools package
-install_github(repo = "microbiome", username = "microbiome") # Install the package
+install_github("microbiome/microbiome") # Install the package
 # Test installation by loading the microbiome package in R
 library("microbiome")
 ```
@@ -48,7 +48,7 @@ The HITChipDB package contains additional routines to fetch and preprocess HITCh
 
 ```r
 library(devtools) # Load the devtools package
-install_github(repo = "HITChipDB", username = "microbiome") # Install the package
+install_github("HITChipDB/microbiome") # Install the package
 # Also install RMySQL, multicore and tcltk !
 # Test installation by loading the microbiome package in R
 library("HITChipDB")

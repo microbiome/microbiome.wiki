@@ -1,18 +1,3 @@
-### Distance matrices
-
-Calculate dissimilarity matrix between input matrix columns. Here with simulated example data. See [read.profiling](reading) to use your own data files.
-
-
-```r
-library(microbiome, quietly = TRUE)
-
-# Microbiota profiling data. Read as: bacteria x samples matrix
-data(peerj32)  # From https://peerj.com/articles/32/
-l2.log10.simulated <- t(peerj32$microbes)
-
-d <- distance.matrix(l2.log10.simulated, method = "spearman")
-```
-
 
 ### Correlation analysis
 
@@ -46,11 +31,7 @@ cc <- cross.correlate(metadata.simulated, t(l2.log10.simulated),
 ```
 
 ```
-<<<<<<< HEAD
 ## Error: 'x' and 'y' must have the same length
-=======
-## Error: object 'metadata.simulated' not found
->>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ```
 
 ```r
@@ -58,11 +39,7 @@ print(head(cc))
 ```
 
 ```
-<<<<<<< HEAD
 ## Error: error in evaluating the argument 'x' in selecting a method for function 'head': Error: object 'cc' not found
-=======
-## Error: object 'cc' not found
->>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ```
 
 
@@ -75,11 +52,7 @@ cc <- cross.correlate(metadata.simulated, t(l2.log10.simulated), mode = "matrix"
 ```
 
 ```
-<<<<<<< HEAD
 ## Error: 'x' and 'y' must have the same length
-=======
-## Error: object 'metadata.simulated' not found
->>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ```
 
 ```r

@@ -52,11 +52,7 @@ permutest(rdatest) # RDA significance test
 ## Call: rda(formula = l2 ~ annot$time + Condition(annot$subject))
 ## Permutation test for all constrained eigenvalues
 ## Pseudo-F:	 0.9226 (with 1, 21 Degrees of Freedom)
-<<<<<<< HEAD
-## Significance:	 0.49 
-=======
 ## Significance:	 0.45 
->>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ## Based on 99 permutations under reduced model.
 ```
 

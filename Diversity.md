@@ -11,11 +11,7 @@ oligo.matrix.nolog <- read.profiling(level = "oligo",
 ```
 
 ```
-<<<<<<< HEAD
 ## Reading /home/lei/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/oligoprofile.tab
-=======
-## Reading /home/antagomir/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/oligoprofile.tab
->>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ```
 
 ```r
@@ -25,11 +21,35 @@ my.data <- oligo.matrix.nolog
 # This will return a samples x indices table with 
 # richness, evenness and diversity collected in one table
 div.table <- estimate.diversity(my.data, diversity.index = "shannon")  
+```
 
+```
+## Error: could not find function "estimate.diversity"
+```
+
+```r
 # Estimate richness, evenness, and diversity separately
 di <- diversity(my.data, diversity.index = "shannon")
+```
+
+```
+## Error: unused argument (diversity.index = "shannon")
+```
+
+```r
 ri <- richness(my.data, det.th = NULL)
+```
+
+```
+## Error: could not find function "richness"
+```
+
+```r
 ev <- evenness(my.data, det.th = NULL)
+```
+
+```
+## Error: could not find function "evenness"
 ```
 
 
@@ -51,13 +71,26 @@ sample.groups$Group2 <- colnames(my.data)[4:6]
 res <- diversity.boxplot(my.data, sample.groups, diversity.index = "shannon")
 ```
 
-![plot of chunk diversity-example2](figure/diversity-example2.png) 
+```
+## Error: could not find function "diversity.boxplot"
+```
 
 ```r
 # The function also returns the sample groups and diversity values 
 # used for the plot
 sample.groups <- res$sample.groups
+```
+
+```
+## Error: object 'res' not found
+```
+
+```r
 div.table <- res$diversity.table 
+```
+
+```
+## Error: object 'res' not found
 ```
 
 Writing diversity table into file:
@@ -67,6 +100,10 @@ Writing diversity table into file:
 output.dir <- "./"
 write.table(div.table,
 	file = paste(output.dir, "/DiversityTable.tab", sep=""), sep = "\t")
+```
+
+```
+## Error: object 'div.table' not found
 ```
 
 
@@ -85,11 +122,7 @@ oligo.matrix.nolog <- read.profiling(level = "oligo",
 ```
 
 ```
-<<<<<<< HEAD
 ## Reading /home/lei/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/oligoprofile.tab
-=======
-## Reading /home/antagomir/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/oligoprofile.tab
->>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ```
 
 ```r
@@ -98,16 +131,16 @@ phylogeny.info <- GetPhylogeny("HITChip", "filtered")
 ```
 
 ```
-<<<<<<< HEAD
 ## Reading /home/lei/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/phylogeny.filtered.tab
-=======
-## Reading /home/antagomir/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/phylogeny.filtered.tab
->>>>>>> 19a59384b85504870f957ca3ff3e9be41803e8fc
 ```
 
 ```r
 # Produce phylotypes vs. samples diversity table
 divtab <- diversity.table(oligo.matrix.nolog, phylogeny.info, level.from = "L1", level.to = "oligo", diversity.index = "shannon") 
+```
+
+```
+## Error: could not find function "diversity.table"
 ```
 
 ### Estimating relative abundancies
