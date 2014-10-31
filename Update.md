@@ -3,7 +3,7 @@
 Run the following commands in R to get the latest version:
 
 <pre><code>library(devtools)
-install_github(repo = "microbiome", username = "microbiome")
+install_github("microbiome/microbiome")
 library(microbiome)
 </pre></code>
 
@@ -12,7 +12,7 @@ library(microbiome)
 Run the following commands in R to get the latest version:
 
 <pre><code>library(devtools)
-install_github(repo = "HITChipDB", username = "microbiome")
+install_github("HITChipDB/microbiome")
 library(HITChipDB)
 </pre></code>
 
