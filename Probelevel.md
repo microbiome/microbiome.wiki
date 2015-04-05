@@ -36,7 +36,7 @@ dat <- summarize.probesets(phylogeny.info,
 ```
 
 ```
-## Error: could not find function "summarize.probesets"
+## Error in eval(expr, envir, enclos): could not find function "summarize.probesets"
 ```
 
 

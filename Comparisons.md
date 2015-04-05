@@ -27,13 +27,20 @@ head(metadata)
 ```
 
 ```
-##          sampleID time   age   bmi   subjectID   group gender      diet  X
-## Sample.1 Sample.1    1 85.84 32.29 subjectID-1 group-3      M Beverages NA
-## Sample.2 Sample.2    2 94.63 23.11 subjectID-2 group-1      M Beverages NA
-## Sample.3 Sample.3    3 99.95 36.19 subjectID-3 group-1      F   Carrots NA
-## Sample.4 Sample.4    4 20.31 31.64 subjectID-4 group-3      M   Carrots NA
-## Sample.5 Sample.5    1 23.24 28.47 subjectID-1 group-2      F  Apricots NA
-## Sample.6 Sample.6    2 58.36 28.22 subjectID-2 group-1      F  Apricots NA
+##          sampleID time      age      bmi   subjectID   group gender
+## Sample.1 Sample.1    1 85.84339 32.28638 subjectID-1 group-3      M
+## Sample.2 Sample.2    2 94.62583 23.11057 subjectID-2 group-1      M
+## Sample.3 Sample.3    3 99.95209 36.18861 subjectID-3 group-1      F
+## Sample.4 Sample.4    4 20.30884 31.63783 subjectID-4 group-3      M
+## Sample.5 Sample.5    1 23.24289 28.46594 subjectID-1 group-2      F
+## Sample.6 Sample.6    2 58.36422 28.22124 subjectID-2 group-1      F
+##               diet  X
+## Sample.1 Beverages NA
+## Sample.2 Beverages NA
+## Sample.3   Carrots NA
+## Sample.4   Carrots NA
+## Sample.5  Apricots NA
+## Sample.6  Apricots NA
 ```
 
 ### Comparing of two or more groups with a parametric test (linear model; ANOVA)

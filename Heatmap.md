@@ -41,10 +41,17 @@ Visualize deviation of all bacteria from their population mean (smaller: blue; h
 ```r
 dat <- t(scale(dat2)) # Shift mean to zero for each bacteria
 hm <- heatmap(dat) # Find visually appealing order for rows and columns
+```
+
+![plot of chunk heatmapexample](figure/heatmapexample-1.png) 
+
+```r
 tmp <- microbiome::PlotMatrix(dat[hm$rowInd, hm$colInd], type = "twoway", mar = c(5, 12, 1, 1), cex.axis = 0.5)
 ```
 
-![plot of chunk heatmapexample](figure/heatmapexample.png) 
+```
+## Error: 'PlotMatrix' is not an exported object from 'namespace:microbiome'
+```
 
 ### Cross-correlating data sets
 
@@ -59,8 +66,7 @@ correlations <- microbiome::cross.correlate(dat1, dat2,
 ```
 
 ```
-## Error: 'arg' should be one of "holm", "hochberg", "hommel", "bonferroni",
-## "BH", "BY", "fdr", "none"
+## Error in match.arg(method): 'arg' should be one of "holm", "hochberg", "hommel", "bonferroni", "BH", "BY", "fdr", "none"
 ```
 
 Arrange the results in handy table format: 
@@ -71,7 +77,7 @@ correlation.table <- microbiome::cmat2table(correlations)
 ```
 
 ```
-## Error: object 'correlations' not found
+## Error in microbiome::cmat2table(correlations): object 'correlations' not found
 ```
 
 ```r
@@ -79,7 +85,7 @@ head(correlation.table)
 ```
 
 ```
-## Error: object 'correlation.table' not found
+## Error in head(correlation.table): error in evaluating the argument 'x' in selecting a method for function 'head': Error: object 'correlation.table' not found
 ```
 
 ### Correlation heatmaps
@@ -92,14 +98,14 @@ p <- microbiome::correlation.heatmap(correlation.table, "X1", "X2", fill = "Corr
 ```
 
 ```
-## Error: object 'correlation.table' not found
+## Error in microbiome::correlation.heatmap(correlation.table, "X1", "X2", : object 'correlation.table' not found
 ```
 
 ```r
 print(p)
 ```
 
-![plot of chunk heatmap-example-stars3](figure/heatmap-example-stars3.png) 
+![plot of chunk heatmap-example-stars3](figure/heatmap-example-stars3-1.png) 
 
 
 ### Heatmaps with ggplot2
@@ -113,7 +119,7 @@ correlation.table$X1 <- factor(correlation.table$X1, levels = unique(as.characte
 ```
 
 ```
-## Error: object 'correlation.table' not found
+## Error in factor(correlation.table$X1, levels = unique(as.character(correlation.table$X1))): object 'correlation.table' not found
 ```
 
 ```r
@@ -121,7 +127,7 @@ correlation.table$X2 <- factor(correlation.table$X2, levels = unique(as.characte
 ```
 
 ```
-## Error: object 'correlation.table' not found
+## Error in factor(correlation.table$X2, levels = unique(as.character(correlation.table$X2))): object 'correlation.table' not found
 ```
 
 ```r
@@ -135,7 +141,7 @@ subtable <- subset(correlation.table, p.adj < 0.05)
 ```
 
 ```
-## Error: object 'correlation.table' not found
+## Error in subset(correlation.table, p.adj < 0.05): error in evaluating the argument 'x' in selecting a method for function 'subset': Error: object 'correlation.table' not found
 ```
 
 ```r
@@ -144,7 +150,7 @@ p <- ggplot(subtable, aes(x = X1, y = X2, fill = Correlation))
 ```
 
 ```
-## Error: object 'subtable' not found
+## Error in ggplot(subtable, aes(x = X1, y = X2, fill = Correlation)): object 'subtable' not found
 ```
 
 ```r
@@ -167,7 +173,7 @@ p <- p + geom_text(data = subset(correlation.table, p.adj < 0.02),
 ```
 
 ```
-## Error: object 'correlation.table' not found
+## Error in subset(correlation.table, p.adj < 0.02): error in evaluating the argument 'x' in selecting a method for function 'subset': Error: object 'correlation.table' not found
 ```
 
 
@@ -176,7 +182,7 @@ print(p)
 ```
 
 ```
-## Error: object 'x' not found
+## Error in eval(expr, envir, enclos): object 'y' not found
 ```
 
 ### Heatmap with text
@@ -195,8 +201,7 @@ correlations <- microbiome::cross.correlate(dat1, dat2,
 ```
 
 ```
-## Error: 'arg' should be one of "holm", "hochberg", "hommel", "bonferroni",
-## "BH", "BY", "fdr", "none"
+## Error in match.arg(method): 'arg' should be one of "holm", "hochberg", "hommel", "bonferroni", "BH", "BY", "fdr", "none"
 ```
 
 ```r
@@ -205,7 +210,7 @@ df <- correlations
 ```
 
 ```
-## Error: object 'correlations' not found
+## Error in eval(expr, envir, enclos): object 'correlations' not found
 ```
 
 ```r
@@ -213,7 +218,7 @@ df$X1 <- factor(df$X1)
 ```
 
 ```
-## Error: replacement has 0 rows, data has 44
+## Error in `$<-.data.frame`(`*tmp*`, "X1", value = structure(integer(0), .Label = character(0), class = "factor")): replacement has 0 rows, data has 20
 ```
 
 ```r
@@ -221,7 +226,7 @@ df$X2 <- factor(df$X2)
 ```
 
 ```
-## Error: replacement has 0 rows, data has 44
+## Error in `$<-.data.frame`(`*tmp*`, "X2", value = structure(integer(0), .Label = character(0), class = "factor")): replacement has 0 rows, data has 20
 ```
 
 ```r
@@ -235,7 +240,7 @@ print(p)
 ```
 
 ```
-## Error: object 'Correlation' not found
+## Error in eval(expr, envir, enclos): object 'Correlation' not found
 ```
 
 
@@ -262,5 +267,5 @@ hc.params <- add.heatmap(log10(oligodata), output.dir = ".", phylogeny.info = ph
 ```
 
 ```
-## Error: could not find function "add.heatmap"
+## Error in eval(expr, envir, enclos): could not find function "add.heatmap"
 ```

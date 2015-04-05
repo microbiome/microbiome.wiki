@@ -32,7 +32,7 @@ subnet.id <- names(get.subnets(res))[[1]]
 vis <- plot.responses(res, subnet.id, plot.mode = "pca")
 ```
 
-![plot of chunk NetResponse2](figure/NetResponse2.png) 
+![plot of chunk NetResponse2](figure/NetResponse2-1.png) 
 
 ### Network visualization
 
@@ -41,7 +41,7 @@ vis <- plot.responses(res, subnet.id, plot.mode = "pca")
 vis <- plot.responses(res, subnet.id, plot.mode = "network")
 ```
 
-![plot of chunk NetResponse3](figure/NetResponse3.png) 
+![plot of chunk NetResponse3](figure/NetResponse3-1.png) 
 
 ### Heatmap visualization
 
@@ -50,7 +50,7 @@ vis <- plot.responses(res, subnet.id, plot.mode = "network")
 vis <- plot.responses(res, subnet.id, plot.mode = "heatmap")
 ```
 
-![plot of chunk NetResponse4](figure/NetResponse4.png) 
+![plot of chunk NetResponse4](figure/NetResponse4-1.png) 
 
 ### Boxplot visualization
 
@@ -59,7 +59,7 @@ vis <- plot.responses(res, subnet.id, plot.mode = "heatmap")
 vis <- plot.responses(res, subnet.id, plot.mode = "boxplot.data")
 ```
 
-![plot of chunk NetResponse5](figure/NetResponse5.png) 
+![plot of chunk NetResponse5](figure/NetResponse5-1.png) 
 
 ### Barplot visualization
 
@@ -69,7 +69,7 @@ vis <- plot.responses(res, subnet.id, plot.mode = "response.barplot")
 ```
 
 ```
-## Error: could not find function "ddply"
+## Error in qobj$qval: $ operator is invalid for atomic vectors
 ```
 
 ### Color scale
@@ -79,4 +79,4 @@ vis <- plot.responses(res, subnet.id, plot.mode = "response.barplot")
 plot.scale(vis$breaks, vis$palette, two.sided = TRUE)
 ```
 
-![plot of chunk NetResponse7](figure/NetResponse7.png) 
+![plot of chunk NetResponse7](figure/NetResponse7-1.png) 

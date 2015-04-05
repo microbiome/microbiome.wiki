@@ -23,7 +23,7 @@ splitted.data <- pick.training.samples(metadata.simulated,
 ```
 
 ```
-## Error: could not find function "pick.training.samples"
+## Error in eval(expr, envir, enclos): could not find function "pick.training.samples"
 ```
 
 

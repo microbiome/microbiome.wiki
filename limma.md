@@ -32,7 +32,18 @@ hitchip.matrix[altered.taxa, g1] <- hitchip.matrix[altered.taxa, g1] + 2
 
 # Compare the two groups with limma
 library(limma)
+```
 
+```
+## 
+## Attaching package: 'limma'
+## 
+## The following object is masked from 'package:BiocGenerics':
+## 
+##     plotMA
+```
+
+```r
 # Prepare the design matrix which states the groups for each sample
 # in the hitchip.matrix
 design <- cbind(intercept=1, Grp2vs1=c(rep(0, length(g1)), rep(1, length(g2))))
@@ -52,28 +63,28 @@ topTable(fit, coef = coef.index)
 ```
 
 ```
-##                                        logFC AveExpr       t   P.Value
-## Corynebacterium                       -1.972   3.142 -43.557 4.786e-21
-## Peptostreptococcus anaerobius et rel. -2.004   2.688 -42.592 7.404e-21
-## Lactobacillus plantarum et rel.       -1.999   3.964 -24.243 3.953e-16
-## Sutterella wadsworthia et rel.        -2.068   3.880 -16.868 3.627e-13
-## Uncultured Mollicutes                 -2.110   3.977 -11.872 2.003e-10
-## Clostridium nexile et rel.            -2.092   4.437 -11.447 3.766e-10
-## Serratia                              -1.826   2.870 -10.744 1.112e-09
-## Megasphaera elsdenii et rel.          -2.054   3.620  -9.976 3.858e-09
-## Streptococcus mitis et rel.           -1.824   4.358  -8.305 7.332e-08
-## Uncultured Clostridiales I            -2.008   4.515  -7.456 3.757e-07
-##                                       adj.P.Val      B
-## Corynebacterium                       4.812e-19 38.460
-## Peptostreptococcus anaerobius et rel. 4.812e-19 38.020
-## Lactobacillus plantarum et rel.       1.713e-14 26.854
-## Sutterella wadsworthia et rel.        1.179e-11 19.767
-## Uncultured Mollicutes                 5.207e-09 13.194
-## Clostridium nexile et rel.            8.159e-09 12.537
-## Serratia                              2.065e-08 11.411
-## Megasphaera elsdenii et rel.          6.269e-08 10.118
-## Streptococcus mitis et rel.           1.059e-06  7.064
-## Uncultured Clostridiales I            4.885e-06  5.374
+##                                          logFC  AveExpr          t
+## Enterococcus                         -1.993060 3.639457 -18.984725
+## Staphylococcus                       -1.987411 3.034007 -17.915202
+## Sutterella wadsworthia et rel.       -1.911379 3.880271 -15.708770
+## Escherichia coli et rel.             -2.233451 3.974374 -12.503740
+## Bacteroides intestinalis et rel.     -1.787386 3.046715 -12.045981
+## Bryantella formatexigens et rel.     -1.688698 4.517741 -10.745548
+## Outgrouping clostridium cluster XIVa -1.607647 4.522179 -10.424691
+## Streptococcus mitis et rel.          -1.896266 4.358083  -8.538229
+## Dialister                            -1.590073 3.835916  -6.451302
+## Clostridium cellulosi et rel.        -1.389375 4.993224  -5.599463
+##                                           P.Value    adj.P.Val         B
+## Enterococcus                         4.379982e-14 5.693977e-12 22.475525
+## Staphylococcus                       1.286608e-13 8.362952e-12 21.389845
+## Sutterella wadsworthia et rel.       1.441083e-12 6.244692e-11 18.941680
+## Escherichia coli et rel.             8.552334e-11 2.779509e-09 14.771663
+## Bacteroides intestinalis et rel.     1.639490e-10 4.262675e-09 14.104498
+## Bryantella formatexigens et rel.     1.161546e-09 2.516683e-08 12.094529
+## Outgrouping clostridium cluster XIVa 1.933879e-09 3.591489e-08 11.570731
+## Streptococcus mitis et rel.          4.921547e-08 7.997513e-07  8.243655
+## Dialister                            3.001523e-06 4.335534e-05  4.027652
+## Clostridium cellulosi et rel.        1.894202e-05 2.462462e-04  2.148827
 ```
 
 ```r
@@ -82,14 +93,14 @@ qqt(fit$t[, coef.index], df = fit$df.residual + fit$df.prior)
 abline(0,1)
 ```
 
-![plot of chunk limma-example](figure/limma-example1.png) 
+![plot of chunk limma-example](figure/limma-example-1.png) 
 
 ```r
 # Volcano plot
 volcanoplot(fit, coef = coef.index, highlight = coef.index)
 ```
 
-![plot of chunk limma-example](figure/limma-example2.png) 
+![plot of chunk limma-example](figure/limma-example-2.png) 
 
 ```r
 # Adjusted p-values; show all significant ones
@@ -99,8 +110,13 @@ print(sort(pvalues.limma[pvalues.limma < 0.05]))
 ```
 
 ```
-##  [1] 4.812e-19 4.812e-19 1.713e-14 1.179e-11 5.207e-09 8.159e-09 2.065e-08
-##  [8] 6.269e-08 1.059e-06 4.885e-06
+##  [1] 5.693977e-12 8.362952e-12 6.244692e-11 2.779509e-09 4.262675e-09
+##  [6] 2.516683e-08 3.591489e-08 7.997513e-07 4.335534e-05 2.462462e-04
+## [11] 3.263960e-03 5.800803e-03 7.890524e-03 8.133217e-03 1.733520e-02
+## [16] 1.962103e-02 1.975852e-02 1.975852e-02 2.832729e-02 2.832729e-02
+## [21] 2.832729e-02 2.832729e-02 2.832729e-02 2.832729e-02 2.832729e-02
+## [26] 2.832729e-02 3.511232e-02 4.068461e-02 4.226957e-02 4.484571e-02
+## [31] 4.625066e-02 4.625066e-02
 ```
 
 ### Comparison between limma and t-test
@@ -127,10 +143,10 @@ plot(pvalues.ttest[taxa], pvalues.limma[taxa])
 ```
 
 ```
-## Error: need finite 'ylim' values
+## Error in plot.window(...): need finite 'ylim' values
 ```
 
-![plot of chunk limma-compairson](figure/limma-compairson.png) 
+![plot of chunk limma-compairson](figure/limma-compairson-1.png) 
 
 ```r
 abline(0,1,lty = 2)

@@ -47,7 +47,7 @@ p <- densityplot(proj)
 print(p)
 ```
 
-![plot of chunk density](figure/density.png) 
+![plot of chunk density](figure/density-1.png) 
 
 ### Same with ggplot2
 
@@ -85,6 +85,6 @@ p <- p + scale_colour_discrete(name = "Subject")
 print(p)
 ```
 
-![plot of chunk density2](figure/density2.png) 
+![plot of chunk density2](figure/density2-1.png) 
 
 

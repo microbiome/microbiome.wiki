@@ -24,7 +24,7 @@ div.table <- estimate.diversity(my.data, diversity.index = "shannon")
 ```
 
 ```
-## Error: could not find function "estimate.diversity"
+## Error in eval(expr, envir, enclos): could not find function "estimate.diversity"
 ```
 
 ```r
@@ -33,7 +33,7 @@ di <- diversity(my.data, diversity.index = "shannon")
 ```
 
 ```
-## Error: unused argument (diversity.index = "shannon")
+## Error in diversity(my.data, diversity.index = "shannon"): unused argument (diversity.index = "shannon")
 ```
 
 ```r
@@ -41,7 +41,7 @@ ri <- richness(my.data, det.th = NULL)
 ```
 
 ```
-## Error: could not find function "richness"
+## Error in eval(expr, envir, enclos): could not find function "richness"
 ```
 
 ```r
@@ -49,7 +49,7 @@ ev <- evenness(my.data, det.th = NULL)
 ```
 
 ```
-## Error: could not find function "evenness"
+## Error in eval(expr, envir, enclos): could not find function "evenness"
 ```
 
 
@@ -72,25 +72,14 @@ res <- diversity.boxplot(my.data, sample.groups, diversity.index = "shannon")
 ```
 
 ```
-## Error: could not find function "diversity.boxplot"
+## Error in eval(expr, envir, enclos): could not find function "diversity.boxplot"
 ```
 
 ```r
 # The function also returns the sample groups and diversity values 
 # used for the plot
 sample.groups <- res$sample.groups
-```
-
-```
-## Error: object 'res' not found
-```
-
-```r
 div.table <- res$diversity.table 
-```
-
-```
-## Error: object 'res' not found
 ```
 
 Writing diversity table into file:
@@ -100,10 +89,6 @@ Writing diversity table into file:
 output.dir <- "./"
 write.table(div.table,
 	file = paste(output.dir, "/DiversityTable.tab", sep=""), sep = "\t")
-```
-
-```
-## Error: object 'div.table' not found
 ```
 
 
@@ -140,7 +125,7 @@ divtab <- diversity.table(oligo.matrix.nolog, phylogeny.info, level.from = "L1",
 ```
 
 ```
-## Error: could not find function "diversity.table"
+## Error in eval(expr, envir, enclos): could not find function "diversity.table"
 ```
 
 ### Estimating relative abundancies
@@ -153,7 +138,8 @@ rel <- relative.abundance(my.data, det.th = NULL)
 ```
 
 ```
-## Warning: Applying detection threshold at 0.8 quantile: 232.026771597465
+## Warning in relative.abundance(my.data, det.th = NULL): Applying detection
+## threshold at 0.8 quantile: 232.026771597465
 ```
 
 

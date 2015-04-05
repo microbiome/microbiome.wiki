@@ -20,7 +20,7 @@ hc <- calculate.hclust(mydata, method = "complete", metric = metric)
 plot(hc, hang=-1, main = paste("Hierarchical clustering (", metric, ")", sep = ""), las = 1, xlab = "")
 ```
 
-![plot of chunk clustering-example](figure/clustering-example.png) 
+![plot of chunk clustering-example](figure/clustering-example-1.png) 
 
 ## Cluster significance testing
 
@@ -37,7 +37,7 @@ significant.clusters <- hclust.significance(t(mydata), R = 1e3, min.size = 2, co
 ```
 
 ```
-## Error: could not find function "hclust.significance"
+## Error in eval(expr, envir, enclos): could not find function "hclust.significance"
 ```
 
 
@@ -69,7 +69,7 @@ plot(density(mydata[unimodal,]), main = unimodal)
 plot(density(mydata[bimodal,]), main = bimodal)
 ```
 
-![plot of chunk bimodality](figure/bimodality.png) 
+![plot of chunk bimodality](figure/bimodality-1.png) 
 
 ## Save clustering image to a file
 

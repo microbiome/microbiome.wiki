@@ -58,7 +58,7 @@ res <- PlotCrosshyb(tax.level = "species", selected.taxa = mytaxa, rounding = 0,
 ## Reading /home/lei/R/x86_64-pc-linux-gnu-library/3.1/microbiome/extdata/phylogeny.filtered.tab
 ```
 
-![plot of chunk chyb2](figure/chyb2.png) 
+![plot of chunk chyb2](figure/chyb2-1.png) 
 
 ```r
 # Check the cross-hyb data as well
@@ -66,12 +66,12 @@ head(res$data)
 ```
 
 ```
-##                                   Taxon1                 Taxon2 crosshyb
-## 1                      Dialister invisus      Dialister invisus     0.00
-## 2                 Dialister pneumosintes      Dialister invisus    20.00
-## 3 Uncultured bacterium clone Eldhufec089      Dialister invisus   100.00
-## 4 Uncultured bacterium clone Eldhufec093      Dialister invisus   100.00
-## 5              uncultured bacterium MG10      Dialister invisus     0.00
-## 6                      Dialister invisus Dialister pneumosintes    33.33
+##                                   Taxon1                 Taxon2  crosshyb
+## 1                      Dialister invisus      Dialister invisus   0.00000
+## 2                 Dialister pneumosintes      Dialister invisus  20.00000
+## 3 Uncultured bacterium clone Eldhufec089      Dialister invisus 100.00000
+## 4 Uncultured bacterium clone Eldhufec093      Dialister invisus 100.00000
+## 5              uncultured bacterium MG10      Dialister invisus   0.00000
+## 6                      Dialister invisus Dialister pneumosintes  33.33333
 ```
 

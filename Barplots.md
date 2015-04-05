@@ -16,9 +16,7 @@ phylogeny.info <- GetPhylogeny("HITChip")
 p <- phylo.barplot(x, color.level = "L1", title = "My title", phylogeny.info = phylogeny.info)
 ```
 
-```
-## Error: object 'x.level' not found
-```
+![plot of chunk barplot-example](figure/barplot-example-1.png) 
 
 
 ### A longer version with source code
@@ -45,7 +43,8 @@ l2 <- droplevels(levelmap(taxa, level.from = "taxa", level.to = "L2", phylogeny.
 ```
 
 ```
-## Error: object 'sl' not found
+## Error in droplevels(levelmap(taxa, level.from = "taxa", level.to = "L2", : error in evaluating the argument 'x' in selecting a method for function 'droplevels': Error in levelmap(taxa, level.from = "taxa", level.to = "L2", phylogeny.info = phylogeny.info) : 
+##   object 'sl' not found
 ```
 
 ```r
@@ -53,7 +52,8 @@ l1 <- droplevels(levelmap(taxa, level.from = "taxa", level.to = "L1", phylogeny.
 ```
 
 ```
-## Error: object 'sl' not found
+## Error in droplevels(levelmap(taxa, level.from = "taxa", level.to = "L1", : error in evaluating the argument 'x' in selecting a method for function 'droplevels': Error in levelmap(taxa, level.from = "taxa", level.to = "L1", phylogeny.info = phylogeny.info) : 
+##   object 'sl' not found
 ```
 
 ```r
@@ -64,7 +64,7 @@ df$L2 <- l2
 ```
 
 ```
-## Error: object 'l2' not found
+## Error in eval(expr, envir, enclos): object 'l2' not found
 ```
 
 ```r
@@ -72,7 +72,7 @@ df$L1 <- l1
 ```
 
 ```
-## Error: object 'l1' not found
+## Error in eval(expr, envir, enclos): object 'l1' not found
 ```
 
 ```r
@@ -94,16 +94,54 @@ df <- within(df, taxa <- factor(taxa, levels = taxa[order(abs(signal))]))
 
 # Plot the image
 p <- ggplot(aes(x = taxa, y = signal, fill = L2), data = df) 
+```
+
+```
+## Error in eval(expr, envir, enclos): could not find function "ggplot"
+```
+
+```r
 p <- p + scale_fill_manual(values = l2.colors[as.character(levels(df$L2))])
+```
 
+```
+## Error in eval(expr, envir, enclos): could not find function "scale_fill_manual"
+```
+
+```r
 p <- p + geom_bar(position="identity", stat = "identity") + theme_bw() + coord_flip()
-p <- p + ylab("Fold change") + xlab("") + ggtitle("My barplot")
-p <- p + theme(legend.position="right")
-p <- p + theme(panel.border=element_rect())
+```
 
+```
+## Error in eval(expr, envir, enclos): could not find function "geom_bar"
+```
+
+```r
+p <- p + ylab("Fold change") + xlab("") + ggtitle("My barplot")
+```
+
+```
+## Error in eval(expr, envir, enclos): could not find function "ylab"
+```
+
+```r
+p <- p + theme(legend.position="right")
+```
+
+```
+## Error in eval(expr, envir, enclos): could not find function "theme"
+```
+
+```r
+p <- p + theme(panel.border=element_rect())
+```
+
+```
+## Error in eval(expr, envir, enclos): could not find function "theme"
+```
+
+```r
 print(p)
 ```
 
-```
-## Error: object 'L2' not found
-```
+![plot of chunk barplot-example2](figure/barplot-example2-1.png) 

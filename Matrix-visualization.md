@@ -21,7 +21,9 @@ genus.matrix.log10.simulated <- read.profiling(level = "L2", method = "frpa",
 tmp <- PlotMatrix(genus.matrix.log10.simulated, type = "twoway")
 ```
 
-![plot of chunk matvisu-example](figure/matvisu-example.png) 
+```
+## Error in eval(expr, envir, enclos): could not find function "PlotMatrix"
+```
 
 
 Project high-dimensional data on two-dimensional plane by various methods 

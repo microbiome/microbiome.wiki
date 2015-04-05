@@ -7,7 +7,13 @@ Cross-correlate input variables between two data sets (samples x features matric
 ```r
 # Determine sample size
 N <- ncol(l2.log10.simulated)
+```
 
+```
+## Error in ncol(l2.log10.simulated): error in evaluating the argument 'x' in selecting a method for function 'ncol': Error: object 'l2.log10.simulated' not found
+```
+
+```r
 # Create some random sample information for the metadata
 metadata.simulated <- data.frame(list(
               sampleID = colnames(l2.log10.simulated),
@@ -21,7 +27,7 @@ metadata.simulated <- data.frame(list(
 ```
 
 ```
-## Error: arguments imply differing number of rows: 44, 20
+## Error in colnames(l2.log10.simulated): error in evaluating the argument 'x' in selecting a method for function 'colnames': Error: object 'l2.log10.simulated' not found
 ```
 
 ```r
@@ -31,7 +37,7 @@ cc <- cross.correlate(metadata.simulated, t(l2.log10.simulated),
 ```
 
 ```
-## Error: 'x' and 'y' must have the same length
+## Error in t(l2.log10.simulated): error in evaluating the argument 'x' in selecting a method for function 't': Error: object 'l2.log10.simulated' not found
 ```
 
 ```r
@@ -39,7 +45,7 @@ print(head(cc))
 ```
 
 ```
-## Error: error in evaluating the argument 'x' in selecting a method for function 'head': Error: object 'cc' not found
+## Error in head(cc): error in evaluating the argument 'x' in selecting a method for function 'head': Error: object 'cc' not found
 ```
 
 
@@ -52,7 +58,7 @@ cc <- cross.correlate(metadata.simulated, t(l2.log10.simulated), mode = "matrix"
 ```
 
 ```
-## Error: 'x' and 'y' must have the same length
+## Error in t(l2.log10.simulated): error in evaluating the argument 'x' in selecting a method for function 't': Error: object 'l2.log10.simulated' not found
 ```
 
 ```r
@@ -60,5 +66,5 @@ tmp <- PlotMatrix(t(cc$cor), type = "twoway")
 ```
 
 ```
-## Error: object 'cc' not found
+## Error in eval(expr, envir, enclos): could not find function "PlotMatrix"
 ```
